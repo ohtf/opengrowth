@@ -327,15 +327,19 @@ fn same_secret(sent: &[u8], expected: &[u8]) -> bool {
     std::hint::black_box(difference) == 0
 }
 
-/// The open health check. Unlike the pinned server's `/`, it does not return
-/// the OpenAPI document (`spec/standard.md` section 7.4).
+/// The open health check: the server's name and version, that it is up, and
+/// where the API reference is. Unlike the pinned server's `/`, it does not
+/// return the OpenAPI document (`spec/standard.md` section 7.4).
 async fn root() -> Response {
+    let status = StatusCode::OK;
     let mut response = json_response(
-        StatusCode::OK,
+        status,
         &json!({
             "name": response::API_SERVER_NAME,
             "version": crate::ENGINE_VERSION,
-            "detail": "The API does not serve its OpenAPI document: `opengrowth openapi` prints it, and https://ohtf.github.io/opengrowth/api/reference/ publishes it.",
+            "healthcheck": "ok",
+            "status": status.as_u16(),
+            "api_reference": response::API_REFERENCE,
         }),
     );
     response.headers_mut().insert(

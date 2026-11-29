@@ -23,6 +23,10 @@ use crate::server::validate::{FieldError, LocItem, ObservationFields};
 /// The server's own name in provenance.
 pub const API_SERVER_NAME: &str = "opengrowth-server";
 
+/// Where the documentation publishes the API reference, which the health
+/// check names.
+pub const API_REFERENCE: &str = "https://ohtf.github.io/opengrowth/api/reference/";
+
 /// The server's identity in provenance, which it adds to the engine's
 /// (`spec/provenance.md` section 5).
 pub const API_SERVER: Identity = Identity {

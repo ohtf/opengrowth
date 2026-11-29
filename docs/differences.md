@@ -20,7 +20,7 @@ The RCPCH server's `chart-coordinates` and `utilities/mid-parental-height` respo
 
 ### `/` is a health check
 
-The RCPCH server answers `/` with its OpenAPI document. opengrowth answers with its name and version, and publishes its document with this documentation instead ([API reference](api/reference.md)).
+The RCPCH server answers `/` with its OpenAPI document. opengrowth answers with its name, its version, and the address of its API reference, where this documentation publishes the document instead ([API reference](api/reference.md)).
 
 ### Request bodies are limited to 2 MiB
 

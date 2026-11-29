@@ -124,7 +124,7 @@ fn root_item() -> Value {
         "get": {
             "tags": ["health"],
             "summary": "Health check",
-            "description": "The server's name and version, with the commit it was built from in the `x-git-revision` header. It never needs a token. Unlike the RCPCH server, opengrowth does not return its OpenAPI document here; the documentation publishes it.",
+            "description": "The server's name and version, that it is up, and the address of the API reference, with the commit it was built from in the `x-git-revision` header. It never needs a token. Unlike the RCPCH server, opengrowth does not return its OpenAPI document here; the documentation publishes it.",
             "operationId": "root__get",
             "security": [],
             "responses": {
@@ -143,9 +143,11 @@ fn root_item() -> Value {
                                 "properties": {
                                     "name": { "type": "string", "const": response::API_SERVER_NAME },
                                     "version": { "type": "string" },
-                                    "detail": { "type": "string" },
+                                    "healthcheck": { "type": "string", "const": "ok" },
+                                    "status": { "type": "integer", "const": 200 },
+                                    "api_reference": { "type": "string", "format": "uri", "const": response::API_REFERENCE },
                                 },
-                                "required": ["name", "version", "detail"],
+                                "required": ["name", "version", "healthcheck", "status", "api_reference"],
                             },
                         },
                     },

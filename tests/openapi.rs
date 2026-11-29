@@ -333,6 +333,32 @@ fn captured(node: &Value, into: &mut Vec<Value>) {
 /// operation, opengrowth's responses to requests captured from the pinned
 /// server match the response schema, provenance included: a field the
 /// server sends that the schema omits is a bug (`spec/provenance.md`).
+/// `GET /` answers as the document says, so that the two cannot drift apart;
+/// the test below checks the POST operations.
+#[tokio::test]
+async fn the_health_check_matches_the_document() {
+    let document = ours();
+    let app = router(Arc::new(AppState::new(ReferenceStore::empty(), None)));
+    let request = Request::builder()
+        .uri("/")
+        .header("host", "testserver")
+        .body(Body::empty())
+        .expect("request");
+    let response = app.oneshot(request).await.expect("response");
+    assert_eq!(response.status(), StatusCode::OK);
+    let bytes = http_body_util::BodyExt::collect(response.into_body())
+        .await
+        .expect("body")
+        .to_bytes();
+    let sent: Value = serde_json::from_slice(&bytes).expect("a JSON response");
+    let schema =
+        &document["paths"]["/"]["get"]["responses"]["200"]["content"]["application/json"]["schema"];
+    let mut found = Vec::new();
+    mismatches(&document, schema, &sent, "GET / body", &mut found);
+    assert!(found.is_empty(), "{}", found.join("\n"));
+    assert_eq!(sent["version"], env!("CARGO_PKG_VERSION"));
+}
+
 #[cfg(feature = "embedded-data")]
 #[tokio::test]
 async fn every_response_matches_the_document() {

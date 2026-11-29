@@ -42,7 +42,17 @@ opengrowth serve --bind 127.0.0.1:8000
 
 The tables are compiled into the program, and each is checked against its recorded checksum when it is first read. `opengrowth data status` shows which are in use.
 
-`GET /` is a health check that never needs the token. It answers with the server's name and version, and the commit it was built from in the `x-git-revision` header.
+`GET /` is a health check that never needs the token. It answers with the server's name and version and the address of the API reference, and gives the commit it was built from in the `x-git-revision` header:
+
+```json
+{
+  "name": "opengrowth-server",
+  "version": "0.1.0",
+  "healthcheck": "ok",
+  "status": 200,
+  "api_reference": "https://ohtf.github.io/opengrowth/api/reference/"
+}
+```
 
 !!! danger "The key is a secret"
 
