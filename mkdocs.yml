@@ -30,8 +30,8 @@ theme:
   logo: assets/ohtf-avatar.svg
   favicon: assets/ohtf-avatar.svg
   font:
-    text: Inter
-    code: JetBrains Mono
+    text: Atkinson Hyperlegible Next
+    code: Atkinson Hyperlegible Mono
   icon:
     repo: fontawesome/brands/github
   features:
