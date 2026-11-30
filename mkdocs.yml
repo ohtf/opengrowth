@@ -29,9 +29,9 @@ theme:
   language: en
   logo: assets/ohtf-avatar.svg
   favicon: assets/ohtf-avatar.svg
-  font:
-    text: Atkinson Hyperlegible Next
-    code: Atkinson Hyperlegible Mono
+  # Atkinson Hyperlegible Next and Mono are self-hosted by the fonts.css in
+  # extra_css; false stops the theme loading them from Google Fonts.
+  font: false
   icon:
     repo: fontawesome/brands/github
   features:
@@ -61,6 +61,7 @@ theme:
         name: Switch to light mode
 
 extra_css:
+  - stylesheets/fonts.css
   - stylesheets/extra.css
 
 extra:
