@@ -11,7 +11,7 @@ Each query names the item that **resolves** it and the items it **blocks**. Thes
 ## Q1 - May UK90-derived tables be redistributed?
 
 **Resolved by:** UKRI's response to the pending licence application, recorded through `R2`. Not resolvable inside this repository.
-**Blocks:** embedding UK90-derived tables in any public artefact (crates, release binaries, container images, Python wheels). Does **not** block implementation, because the runtime-supplied path in `standard.md` section 7.2 works under either answer.
+**Blocks:** publishing to a package registry (crates.io, Homebrew, PyPI), and publishing container images with UK90-derived tables. Release binaries on GitHub embed them, by the maintainer decision of 2026-12-01 below. Does **not** block implementation, because the runtime-supplied path in `standard.md` section 7.2 works under either answer.
 
 **Background:** UK90 was produced under the Medical Research Council. Since 2018 the MRC's functions sit within UK Research and Innovation, which now owns the data. UK-WHO depends on UK90 for preterm infants and from 4 to 20 years, so without UK90 there is no UK-WHO. WHO and CDC data are open. The Trisomy 21 and Turner tables have their own terms, determined in `R2`.
 
@@ -26,6 +26,8 @@ Possible outcomes:
 **Working assumption (superseded):** UK90-derived tables are runtime-supplied in every public artefact, and are not committed to this repository.
 
 **Maintainer decision, 2026-11-18:** the UK90 tables are committed to this public repository (`data/`) and embedded in the binary by default, for pre-alpha research and development. The reasoning: the same files are already publicly distributed in the `rcpchgrowth` package and its public repository, and opengrowth is not in production use. This is onward redistribution of data whose owner, UKRI, has not yet granted a licence; the maintainer accepts that, and **no opengrowth release will be used for patient care, or declared conformant (`R43`), until UKRI grants a licence.** The files carry `LicenseRef-UK90` terms saying so, and the README says so.
+
+**Maintainer decision, 2026-12-01:** release binaries on GitHub embed the UK90 tables as well, for the same reason: the files are already public in RCPCH's repositories and the `rcpchgrowth` package. Every release says plainly whose they are. Its notes, and `NOTICE.md` and `LICENSES/LicenseRef-UK90.txt`, which ship in every archive, state that UKRI owns the data, that opengrowth holds no licence for it and can grant none, and that using UK-WHO needs a licence from UKRI. Package registries and published container images still wait for UKRI's answer.
 
 Still open: UKRI's answer. If it is a refusal, or a licence that does not permit redistribution, the tables are removed from `data/` and from public artefacts, and the import path, which is tested, becomes the only route. The package is `publish = false` until this is settled.
 ---

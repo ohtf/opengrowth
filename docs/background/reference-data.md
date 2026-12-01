@@ -27,7 +27,7 @@ Because every file must match its recorded checksum, an import cannot change ope
 
 ## UK90
 
-The UK90 tables, which UK-WHO uses up to 42 weeks' gestation and from 4 years, belong to UK Research and Innovation. opengrowth includes them for research and development only, while a licence application to UKRI is pending ([Licences](../about/licences.md)). If UKRI refuses, they will come out of the program, and anyone who holds a licence for UK90 will import their own copy, for example from the `data_tables` directory of an installed `rcpchgrowth` 4.6.5:
+The UK90 tables, which UK-WHO uses up to 42 weeks' gestation and from 4 years, belong to UK Research and Innovation. opengrowth includes them for research and development only, while a licence application to UKRI is pending, and holds no licence for them: to use them, you need one from UKRI ([Licences](../about/licences.md)). If UKRI refuses, they will come out of the program, and anyone who holds a licence for UK90 will import their own copy, for example from the `data_tables` directory of an installed `rcpchgrowth` 4.6.5:
 
 ```sh
 opengrowth data import /path/to/rcpchgrowth/data_tables

@@ -20,7 +20,7 @@ The tables are not covered by the code licence. Each keeps its owner's terms, wh
 
 | Tables | Owner | Terms |
 | --- | --- | --- |
-| UK90 preterm and child | UK Research and Innovation, formerly the Medical Research Council | Included for research and development only, while a licence application is pending. No release will be used for patient care until it is granted. |
+| UK90 preterm and child | UK Research and Innovation, formerly the Medical Research Council | Included, and in release binaries, for research and development only, while a licence application is pending. opengrowth holds no licence for them and can grant none: to use UK-WHO, you need a licence from UKRI. No release will be used for patient care until one is granted. |
 | WHO 2006 growth standard, and the WHO 2007 growth reference | World Health Organization | Described upstream as open data; not yet recorded in full. |
 | CDC 2000 growth charts | US Centers for Disease Control and Prevention, National Center for Health Statistics | A US federal government work; not yet recorded in full. |
 | Turner syndrome, UK; Trisomy 21, UK and AAP | Their authors | Not yet recorded. |

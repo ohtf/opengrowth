@@ -12,8 +12,13 @@ application to UKRI is pending.
 These files are copied unmodified from the rcpchgrowth Python package
 (version 4.6.5, published on PyPI by the Royal College of Paediatrics and
 Child Health), where they are already publicly distributed. They are
-included in opengrowth for pre-alpha research and development only, by
-decision of the project maintainer recorded in spec/queries.md (Q1).
+included in opengrowth, and embedded in its release binaries, for pre-alpha
+research and development only, by decision of the project maintainer
+recorded in spec/queries.md (Q1).
+
+opengrowth and the Open Health Technology Foundation do not own these data
+and cannot license them. To use them, including through opengrowth's UK-WHO
+calculations, you need a licence from UKRI.
 
 They must not be used to calculate values for the care of any patient until
 a licence has been obtained. The opengrowth software licence

@@ -4,7 +4,7 @@ opengrowth calculates the standard deviation score (SDS) and centile of a child'
 
 !!! warning "Experimental: not for clinical use"
 
-    opengrowth is pre-alpha software. Do not use it for anything clinical. Its quality management system is not yet in force, and the UK90 tables that UK-WHO depends on are included for research and development only, while a licence application to UK Research and Innovation is pending.
+    opengrowth is pre-alpha software. Do not use it for anything clinical. Its quality management system is not yet in force, and the UK90 tables that UK-WHO depends on are included for research and development only, while a licence application to UK Research and Innovation is pending. opengrowth does not own them and cannot license them: to use UK-WHO, you need a licence from UKRI.
 
 ## What it calculates
 

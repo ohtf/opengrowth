@@ -17,11 +17,11 @@ This notice satisfies AGPL-3.0 section 5(a). opengrowth is not an RCPCH project 
 
 ## Third-party data
 
-The reference tables in `data/` are copied unmodified from `rcpchgrowth` 4.6.5 and verified against the checksums in `src/store/manifest.rs`. Their own terms apply ([`LICENSES/`](LICENSES/)), not the code licence. Every table is embedded unless its owner requires its removal; where terms are not yet recorded, `R2` records them. UK90 is included for research and development only, pending a licence from UKRI.
+The reference tables in `data/` are copied unmodified from `rcpchgrowth` 4.6.5 and verified against the checksums in `src/store/manifest.rs`. Their own terms apply ([`LICENSES/`](LICENSES/)), not the code licence. Every table is embedded unless its owner requires its removal; where terms are not yet recorded, `R2` records them. UK90 is included for research and development only, pending a licence from UKRI. opengrowth does not own it and cannot license it: to use UK-WHO, which depends on it, you need a licence from UKRI.
 
 | Table | Owner | Terms |
 | --- | --- | --- |
-| UK90 preterm, UK90 child | UK Research and Innovation (formerly the Medical Research Council) | `LicenseRef-UK90`: included for research only; licence application pending (`spec/queries.md` Q1) |
+| UK90 preterm, UK90 child | UK Research and Innovation (formerly the Medical Research Council) | `LicenseRef-UK90`: included, and in release binaries, for research only; using it needs a licence from UKRI, which opengrowth does not hold (`spec/queries.md` Q1) |
 | WHO 2006 growth standard | World Health Organization | `LicenseRef-WHO-Child-Growth-Standards`; to be recorded in full (`R2`) |
 | WHO 2007 growth reference, 5 to 19 years | World Health Organization | `LicenseRef-WHO-Growth-Reference-2007`; to be recorded in full (`R2`) |
 | WHO 2006 infant, the earlier table (`who/pre_2025`), used by CDC | World Health Organization | `LicenseRef-WHO-Child-Growth-Standards`; to be recorded in full (`R2`) |
