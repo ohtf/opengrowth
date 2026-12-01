@@ -4,10 +4,29 @@ opengrowth is one program, `opengrowth`, with a short alias, `og`. There are no 
 
 ## Install
 
-You need [rustup](https://rustup.rs/), which installs the Rust version the repository pins the first time you build.
+Install the latest release with its installer, on Linux or macOS:
+
+```sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/ohtf/opengrowth/releases/latest/download/opengrowth-installer.sh | sh
+```
+
+or on Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/ohtf/opengrowth/releases/latest/download/opengrowth-installer.ps1 | iex"
+```
+
+The [releases page](https://github.com/ohtf/opengrowth/releases) also has each platform's archive, with its checksum. Every release contains every reference table, the UK90 tables included, which belong to UK Research and Innovation: to use UK-WHO, you need a licence from UKRI ([Licences](about/licences.md)). The conformance suite, which checks results against the Python implementation digit for digit, runs on Linux on x86-64; on other systems, a result may differ in its last digit.
+
+To build from source instead, you need [rustup](https://rustup.rs/), which installs the Rust version the repository pins the first time you build:
 
 ```sh
 cargo install --locked --git https://github.com/ohtf/opengrowth
+```
+
+Then:
+
+```sh
 opengrowth            # lists the commands
 ```
 

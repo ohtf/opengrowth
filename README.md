@@ -44,6 +44,8 @@ Every table records its own provenance and terms, enforced by a test. See [spec/
 
 ## Quick start
 
+Install a [release](https://github.com/ohtf/opengrowth/releases) as [Getting started](https://ohtf.github.io/opengrowth/getting-started/#install) shows, or build from a checkout:
+
 ```sh
 cargo install --locked --path .   # installs `opengrowth` and its short alias `og`
 
