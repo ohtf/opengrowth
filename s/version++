@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Release opengrowth: the one release action (house-style distribution.md).
+#
+#   s/version++ [patch|minor|major] [--direct|--pr]
+#
+# Checks the tree, bumps the version in Cargo.toml (patch unless told
+# otherwise), regenerates what records it (Cargo.lock, docs/api/openapi.json)
+# and CHANGELOG.md, commits `chore(release): vX.Y.Z` with a DCO sign-off, and
+# lands it on main: pushed directly, or as a release PR when main is
+# protected. auto-tag.yml then tags it and runs the release workflow, which
+# builds the binaries and publishes the GitHub Release.
+#
+# A clinical change needs at least a minor release, and its own section in the
+# changelog entry (spec/versioning.md section 3). Needs cargo-edit (for
+# `cargo set-version`), git-cliff, and gh.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+bump="patch"
+mode="auto"
+usage() {
+  echo "usage: s/version++ [patch|minor|major] [--direct|--pr]" >&2
+}
+while (($#)); do
+  case "$1" in
+    patch|minor|major) bump="$1" ;;
+    --direct) mode="direct" ;;
+    --pr) mode="pr" ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage; exit 2 ;;
+  esac
+  shift
+done
+
+for tool in git-cliff gh; do
+  command -v "$tool" >/dev/null || { echo "$tool not found: install it first" >&2; exit 1; }
+done
+cargo set-version --help >/dev/null 2>&1 || { echo "cargo set-version not found: cargo install cargo-edit" >&2; exit 1; }
+[[ "$(git branch --show-current)" == main ]] || { echo "check out main first" >&2; exit 1; }
+[[ -z "$(git status --porcelain)" ]] || { echo "the working tree is not clean" >&2; exit 1; }
+git fetch --quiet origin main
+[[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] \
+  || { echo "main is not the same as origin/main: pull or push first" >&2; exit 1; }
+
+if [[ "$mode" == auto ]]; then
+  repo="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
+  if gh api "repos/$repo/branches/main/protection" >/dev/null 2>&1; then mode="pr"; else mode="direct"; fi
+fi
+
+echo "Checking the tree before releasing..." >&2
+s/lint
+s/test
+
+cargo set-version --bump "$bump"
+cargo update --workspace --quiet
+version="$(awk -F'"' '/^version = / { print $2; exit }' Cargo.toml)"
+[[ -n "$version" ]] || { echo "could not read the new version from Cargo.toml" >&2; exit 1; }
+s/openapi
+git cliff --tag "v$version" --output CHANGELOG.md
+
+if [[ "$mode" == pr ]]; then
+  git switch -c "release/v$version"
+fi
+git add Cargo.toml Cargo.lock CHANGELOG.md docs/api/openapi.json
+git commit --quiet -s -m "chore(release): v$version"
+
+if [[ "$mode" == pr ]]; then
+  git push --quiet -u origin "release/v$version"
+  gh pr create --base main --head "release/v$version" --title "chore(release): v$version" \
+    --body "Release v$version. Merge with a merge commit, so that auto-tag.yml finds the release commit."
+  echo "Opened the release PR for v$version; merging it releases it." >&2
+else
+  git push --quiet origin main
+  echo "Pushed the release commit for v$version; auto-tag.yml releases it." >&2
+fi

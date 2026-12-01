@@ -64,6 +64,41 @@ http-body-util = "0.1.5"
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 tower = { version = "0.5.3", default-features = false, features = ["util"] }
 
+# Release binaries (house-style distribution.md): s/version++ lands a release
+# commit on main, auto-tag.yml tags it, and dispatches release.yml, which
+# cargo-dist generates from the settings below (`dist generate`).
+[package.metadata.dist]
+# Released as binaries on GitHub, though not to crates.io (`publish`, above).
+dist = true
+
+[workspace]
+
+[workspace.metadata.dist]
+cargo-dist-version = "0.34.0"
+ci = "github"
+installers = ["shell", "powershell"]
+targets = [
+    "aarch64-apple-darwin",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+]
+install-path = "CARGO_HOME"
+install-updater = false
+# auto-tag.yml dispatches the release at the tag it has just created.
+dispatch-releases = true
+# Records the commit in every release build, so that results name their code.
+github-build-setup = "../release-build-setup.yml"
+# The terms of the reference tables and of the code the binary includes.
+include = ["NOTICE.md", "LICENSES/"]
+# release.yml is edited after generation to pin its actions to commit SHAs.
+allow-dirty = ["ci"]
+
+[profile.dist]
+inherits = "release"
+lto = "thin"
+
 [lints.rust]
 unsafe_code = "deny"
 missing_debug_implementations = "warn"

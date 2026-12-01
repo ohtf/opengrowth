@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Steps that release.yml runs before each `dist build` (cargo-dist's
+# github-build-setup, set in Cargo.toml). They record the commit being built,
+# which every result's provenance then names; without it, release binaries
+# would report their commit as unknown.
+- name: Record the commit in the build
+  shell: bash
+  run: echo "OPENGROWTH_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"

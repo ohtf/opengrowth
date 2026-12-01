@@ -19,6 +19,7 @@
 | `s/cli-docs` | Regenerates `docs/cli/`, the command-line reference, from the program's own help. `tests/cli_docs.rs` fails while it is out of date. |
 | `s/container` | Builds the container image from the `Dockerfile`, tagged `opengrowth`, recording the commit when the code is committed. Extra arguments go to `docker build`. |
 | `s/check-container` | Smoke-tests a container image: it starts, answers, refuses a request without its key, calculates as documented, and stops cleanly on `docker stop`. CI runs it. |
+| `s/version++` | Releases opengrowth: `s/version++ [patch\|minor\|major]` checks the tree, bumps the version, regenerates `CHANGELOG.md` and `docs/api/openapi.json`, and lands `chore(release): vX.Y.Z` on main, where `auto-tag.yml` tags it and runs the release workflow. |
 | `s/deploy` | Deploys the current commit, once pushed, to the demo server: builds and checks the image, copies it over SSH, restarts the stack in `deploy/`, and checks the public address. See `deploy/README.md`. |
 | `s/setup-server` | Prepares any Ubuntu server for `s/deploy`, or changes who can deploy to it: Docker if it has none, the `deploy` user and its keys, `/srv/opengrowth`, and the host key line for the deploy workflow. |
 | `s/docs` | Serves the documentation site locally with hot reload, on the first free port from 8000. Needs `.venv` set up from `requirements.txt` once. |
