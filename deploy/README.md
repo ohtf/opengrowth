@@ -23,13 +23,41 @@ s/deploy
 
 or run the `deploy` workflow in GitHub Actions, which deploys `main`. Either one builds the image, checks it with `s/check-container`, copies it to the server over SSH, restarts the stack, and waits until the public address answers with the new commit.
 
-To roll back, check out an earlier commit and deploy it. The server keeps the images of its last three deployments.
+The server keeps the images of its last three Growth deployments. To roll back Growth without changing the gateway files or Clincalc access, run `bash apply-compose.sh --growth-commit <previous-growth-sha>` on the server with a retained image. Do not run `s/deploy` from a pre-testbed checkout against a shared deployment; it would overwrite the gateway configuration.
+
+## Private Clincalc evaluation
+
+Clincalc is opt-in on this shared stack. It uses `/clincalc/v1/` behind the same Caddy and standalone APISIX as `/growth/v1/`; Growth keeps its existing public behaviour. Use synthetic data only. Neither backend nor the APISIX Admin API or metrics endpoint is exposed on a host port.
+
+On the server, `/srv/opengrowth/private/` is a `0700` directory. It is not copied or replaced by an opengrowth deploy. It holds these `0600` files:
+
+- `clincalc.commit`: the full source commit matching a locally loaded `clincalc:<commit>` image. Leave this absent to remove the route and stop Clincalc. Build from the exact committed tree and make that source available at the GitHub revision URL advertised in health and OpenAPI before enabling access.
+- `consumers.json`: the list of authorised tester slugs, for example `["alice", "demo-laptop"]`. Use `[]` to disable the route without stopping the backend.
+- `<slug>.key`: a unique 32-byte random key encoded as 64 lowercase hex characters. Generate it with `openssl rand -hex 32` redirected into the file under `umask 077`. Deliver it through an approved secret-sharing channel, never in chat, source control, a query string or a command-line argument.
+
+Edit the list or key files, then run `bash apply-compose.sh` from `/srv/opengrowth`. Use this script rather than `docker compose up` so the generated config is mounted. Do not edit private files while a deploy is in progress. The renderer validates the list, writes a content-addressed config and mounts it read-only. Unchanged input produces the same config, so Compose does not recreate the gateway. A change recreates APISIX and may briefly interrupt both namespaces. The Admin API and etcd stay off. To revoke a tester, remove their slug, apply, confirm the old key no longer works, then remove the unused key file. To roll back Clincalc, change `clincalc.commit` to a retained image and apply, using the current tester list rather than restoring old keys.
+
+For the first cutover, save the live Compose, Caddy and APISIX files and `.env` before copying the shared configuration. Keep the running Growth image pin unchanged. If the gateway cutover fails, restore those files and restart the baseline stack; if only Clincalc fails, remove its pin and reapply. Do not restore a historical tester list or generated gateway snapshot.
+
+Testers send `X-API-Key` as a header. The limit starts at 60 requests per minute per key; calculation bodies are limited to 256 KiB and responses are not cached. The OpenAPI document describes the key header and URL. `/clincalc/v1/healthz` reports the running version and `X-Git-Revision`. All Clincalc routes, including health and OpenAPI, require a key at the gateway.
+
+After a change, verify both namespaces from the deployment directory: `python3 check-testbed.py https://api.openhealthtechnology.org --key-file private/<slug>.key --revision "$(cat private/clincalc.commit)"`. The check uses a synthetic BMI example, does not print the key and does not follow redirects. Use a disposable tester entry to rehearse revocation.
+
+### Rehearsal evidence
+
+On 1 December 2026 the shared stack passed on local Compose and on Hetzner in a separate project bound to loopback. Hetzner ran Clincalc `207228c28ba1480fd000e0e631338906bed41ffc` alongside the live Growth revision `db18a8d177e419acf25ab0c9055946886eb558b1`. Checks covered both namespaces, key enforcement, synthetic BMI, body limits, per-key quotas, private metrics, source revision reporting and reapply without a restart. A forced Growth apply preserved the image pin and private files. Removing the Clincalc pin removed the route and stopped its container; re-enabling retained the current tester list without restoring revoked access. The live Compose files and container IDs did not change. This did not exercise a live TLS cutover or a swap to an older Clincalc image.
 
 ## Rate limits
 
 Each client address can make 600 requests a minute, counted over a sliding window. Beyond that, APISIX answers 429 with a JSON message, until the rate falls. Caddy tells APISIX the client's address, so a client cannot claim another one.
 
-To change the limit, edit `limit-count` in `apisix-routes.yaml` and deploy. API keys, and quotas for each key, would be APISIX consumers in the same file, with the keys themselves kept out of the repository.
+To change Growth's limit, edit `limit-count` in `apisix-routes.yaml` and deploy. Clincalc's separate limit is in `clincalc-route.json`.
+
+## Metrics and future self-service
+
+Clincalc's route enables the APISIX Prometheus exporter. Its endpoint is on the gateway's container loopback, at `http://127.0.0.1:9091/apisix/prometheus/metrics`; it is not public. Use aggregate request rates, status codes and latency rather than body logs. To add a dashboard later, put Prometheus and Grafana on a private Compose network and restrict Grafana to operators. Review the labels and retention before storing any per-consumer measurements.
+
+The Discourse key-management tool could eventually manage consumer records and revocations through a narrow, audited account service. A reconciler should apply that desired state to the gateway. Do not give the forum direct access to the APISIX Admin API or introduce a second source of truth for keys.
 
 ## Looking at it
 

@@ -21,6 +21,13 @@ apisix:
   # have a new address, so opengrowth's is looked up again every 5 seconds.
   dns_resolver_valid: 5
 
+# Scrape from inside the gateway container only. Never route this via Caddy.
+plugin_attr:
+  prometheus:
+    export_addr:
+      ip: 127.0.0.1
+      port: 9091
+
 nginx_config:
   # A warning names the client of every request a plugin refuses, such as
   # one over the rate limit; errors are only failures.

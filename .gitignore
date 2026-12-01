@@ -24,3 +24,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 *.swp
+/deploy/private/
+/deploy/.rendered/
+/deploy/.apply-compose.lock

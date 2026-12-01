@@ -3,13 +3,31 @@
 #
 # The opengrowth demo server (R58): Caddy, for TLS, in front of APISIX, for
 # routing and rate limits, in front of opengrowth. s/deploy copies this
-# directory to the server and writes .env beside it, so that the stack runs
+# directory's tracked configuration to the server and writes the Growth pin
+# to .env beside it, so that the stack runs
 # the image built from the commit being deployed. Every image is pinned:
 # opengrowth by its commit, and Caddy and APISIX by digest, which Dependabot
 # keeps current.
 name: opengrowth
 
 services:
+  clincalc:
+    profiles: [clincalc]
+    image: clincalc:${CLINCALC_COMMIT:-disabled}
+    command: [api, --host, 0.0.0.0, --testbed-base-url, "https://api.openhealthtechnology.org/clincalc/v1"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '1.0'
+    logging:
+      driver: local
+    networks: [internal]
+
   opengrowth:
     image: opengrowth:${OPENGROWTH_COMMIT:?OPENGROWTH_COMMIT must be set in .env; s/deploy writes it}
     restart: unless-stopped
@@ -34,12 +52,12 @@ services:
     environment:
       APISIX_STAND_ALONE: "true"
     labels:
-      # The hash of APISIX's two files, from s/deploy, so that a change to
-      # either restarts APISIX with it.
+      # The hash of the static APISIX settings. A new route snapshot changes
+      # the bind mount path, so either type of change recreates APISIX.
       org.openhealthtechnology.apisix-config-sha256: ${APISIX_CONFIG_SHA256:-}
     volumes:
       - ./apisix-config.yaml:/usr/local/apisix/conf/config.yaml:ro
-      - ./apisix-routes.yaml:/usr/local/apisix/conf/apisix.yaml:ro
+      - ${APISIX_ROUTES_FILE:-./apisix-routes.yaml}:/usr/local/apisix/conf/apisix.yaml:ro
     deploy:
       resources:
         limits:
@@ -63,7 +81,7 @@ services:
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-api.openhealthtechnology.org}
     labels:
-      # The Caddyfile's hash, from s/deploy. Compose cannot see a change to a
+      # The Caddyfile's hash, from apply-compose.sh. Compose cannot see a change to a
       # mounted file, but it restarts Caddy when this label changes.
       org.openhealthtechnology.caddyfile-sha256: ${CADDYFILE_SHA256:-}
     volumes:

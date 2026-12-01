@@ -1,0 +1,23 @@
+{
+  "id": "clincalc-testbed",
+  "uris": ["/clincalc/v1", "/clincalc/v1/*"],
+  "plugins": {
+    "proxy-rewrite": {"regex_uri": ["^/clincalc/v1(?:/(.*))?$", "/$1"]},
+    "key-auth": {"header": "X-API-Key", "query": "apikey", "hide_credentials": true},
+    "limit-count": {
+      "count": 60,
+      "time_window": 60,
+      "key_type": "var",
+      "key": "consumer_name",
+      "policy": "local",
+      "rejected_code": 429
+    },
+    "prometheus": {}
+  },
+  "upstream": {
+    "type": "roundrobin",
+    "timeout": {"connect": 2, "send": 5, "read": 10},
+    "retries": 0,
+    "nodes": {"clincalc:8080": 1}
+  }
+}
