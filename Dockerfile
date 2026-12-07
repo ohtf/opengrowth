@@ -12,7 +12,7 @@
 # rust-toolchain.toml, which the build follows either way. Both base images are
 # pinned by digest, and Dependabot keeps them current.
 
-FROM rust:1.100.0-slim-trixie@sha256:3b199fd6db7d709274df56565b8f4003f9e30d7bfcff9d53148c86053b7855e2 AS build
+FROM rust:1.100.0-slim-trixie@sha256:24516ae4487ab804e3db145c93f7240e58e225587ab9b7c62ea31a218727bf67 AS build
 WORKDIR /src
 
 # The toolchain the repository pins, in a layer of its own.
@@ -28,7 +28,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     && cp target/release/opengrowth /usr/local/bin/opengrowth
 
 # glibc, matching the builder's Debian 13, and nothing else: no shell.
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:46bae1955087b0be4992274c775bbc94896c664fad4a45c0ab0cbbb6d4cf47ea
 ARG OPENGROWTH_COMMIT
 LABEL org.opencontainers.image.title="opengrowth" \
       org.opencontainers.image.description="Growth calculations for children over HTTP. Pre-alpha: not for clinical use." \
