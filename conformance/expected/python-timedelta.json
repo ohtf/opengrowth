@@ -3,7 +3,7 @@
  "command": "s/goldens",
  "description": "CPython date(1759, 4, 11) + timedelta(days=x) for float x; null where CPython raises.",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": null,

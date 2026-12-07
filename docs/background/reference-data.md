@@ -1,6 +1,6 @@
 # Reference tables
 
-opengrowth calculates from each reference's LMS tables, the same files that `rcpchgrowth` 4.6.5 publishes. They are compiled into the program, so it needs no data files to run.
+opengrowth calculates from each reference's LMS tables, the same files that `rcpchgrowth` 4.6.6 publishes. They are compiled into the program, so it needs no data files to run.
 
 ## What is in use
 
@@ -25,9 +25,15 @@ checks every table file in `DIR` against its recorded checksum, and copies them 
 
 Because every file must match its recorded checksum, an import cannot change opengrowth's data: it supplies an identical copy, from a source you are entitled to use. To use a directory directly, without importing it, pass `--data-dir DIR`, or set `OPENGROWTH_REFERENCE_DATA_DIR`.
 
+## Corrected tables
+
+When a table is corrected, its checksum changes, and opengrowth keeps the old checksum as a superseded version. A superseded copy in the data directory is still used, so that the program and its data can be upgraded separately, but `data status`, `calculate`, and `serve` warn about it, and each result's provenance gives the checksum it was calculated from. `data import` never copies a superseded version, so it cannot put an older table in place of a current one. To replace a superseded copy, import the current version, from the source that `data manifest` gives.
+
+One table has been corrected so far. In `who-2006-child`, the girls' height row at day 1,827 held the boys' values, from `rcpchgrowth` 4.5.0 until 4.6.6 corrected it. A 4.6.5 copy is still accepted, with a warning ([hazard 2](https://github.com/ohtf/opengrowth/issues/2)).
+
 ## UK90
 
-The UK90 tables, which UK-WHO uses up to 42 weeks' gestation and from 4 years, belong to UK Research and Innovation. opengrowth includes them for research and development only, while a licence application to UKRI is pending, and holds no licence for them: to use them, you need one from UKRI ([Licences](../about/licences.md)). If UKRI refuses, they will come out of the program, and anyone who holds a licence for UK90 will import their own copy, for example from the `data_tables` directory of an installed `rcpchgrowth` 4.6.5:
+The UK90 tables, which UK-WHO uses up to 42 weeks' gestation and from 4 years, belong to UK Research and Innovation. opengrowth includes them for research and development only, while a licence application to UKRI is pending, and holds no licence for them: to use them, you need one from UKRI ([Licences](../about/licences.md)). If UKRI refuses, they will come out of the program, and anyone who holds a licence for UK90 will import their own copy, for example from the `data_tables` directory of an installed `rcpchgrowth` 4.6.6:
 
 ```sh
 opengrowth data import /path/to/rcpchgrowth/data_tables

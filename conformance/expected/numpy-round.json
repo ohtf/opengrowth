@@ -3,7 +3,7 @@
  "command": "s/goldens",
  "description": "Python round(x, ndigits) on a NumPy float64; round(x) with ndigits null.",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": null,

@@ -4,7 +4,7 @@
 
 # How the calculations work
 
-opengrowth turns a measurement into an SDS and a centile by the LMS method, from the tables of the reference the user chooses. Its command-line tool and its API are two ways in to the same engine. The method is the one `rcpchgrowth` uses, reproduced exactly: for the same inputs, opengrowth's results are identical to the last bit to `rcpchgrowth` 4.6.5's, apart from the [differences](../differences.md) it lists.
+opengrowth turns a measurement into an SDS and a centile by the LMS method, from the tables of the reference the user chooses. Its command-line tool and its API are two ways in to the same engine. The method is the one `rcpchgrowth` uses, reproduced exactly: for the same inputs, opengrowth's results are identical to the last bit to `rcpchgrowth` 4.6.6's, apart from the [differences](../differences.md) it lists.
 
 ## SDS and centiles
 
@@ -79,7 +79,7 @@ Mid-parental height uses UK-WHO, WHO, or CDC. Each parent's height is converted 
 ## How opengrowth is checked
 
 - Against Tim Cole's independent test vectors, the R vectors: all 7,721 UK-WHO SDS agree within 0.001, and every value the vectors leave out, opengrowth leaves out too.
-- Against `rcpchgrowth` 4.6.5: the same 7,721 SDS and centiles, and thousands of other cases, are identical to the last bit.
+- Against `rcpchgrowth` 4.6.6: the same 7,721 SDS and centiles, and thousands of other cases, are identical to the last bit.
 - Against the RCPCH server: every captured request, more than 34,000, gets the same response outside provenance, apart from the listed differences.
 
 The [conformance suite](https://github.com/ohtf/opengrowth/blob/main/conformance/README.md) has the details, and CI runs it on every change.

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Engine conformance cases from rcpchgrowth 4.6.5, for any implementation.
+"""Engine conformance cases from the pinned rcpchgrowth, for any implementation.
 
 One file per growth reference, engine-<reference>.json, with two sections:
 
@@ -41,7 +41,7 @@ from rcpchgrowth import constants as C
 from rcpchgrowth.centile_bands import generate_centile_band_ranges
 from rcpchgrowth.global_functions import lms_value_array_for_measurement_for_reference
 
-from _common import write
+from _common import rcpchgrowth_version, write
 
 METHODS = ("height", "weight", "ofc", "bmi")
 SEXES = ("male", "female")
@@ -83,7 +83,8 @@ BOUNDARIES = {
     "trisomy-21": [
         ("term, where Trisomy 21 data start", C.ZERO_YEARS),
         ("18 years, where head circumference data stop", C.EIGHTEEN_YEARS),
-        ("18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)", 18.82),
+        ("18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable", 18.82),
+        ("18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)", 18.92),
         ("20 years, where Trisomy 21 data stop", C.TWENTY_YEARS),
     ],
     "trisomy-21-aap": [
@@ -336,8 +337,9 @@ def band_cases():
     return cases
 
 
-DESCRIPTION = "rcpchgrowth 4.6.5 at every boundary {reference}'s rules define: sds_for_measurement and centile at whole-day ages (sds), and the Measurement class from dates and gestation (measurement)."
+VERSION = rcpchgrowth_version()
+DESCRIPTION = "rcpchgrowth {version} at every boundary {reference}'s rules define: sds_for_measurement and centile at whole-day ages (sds), and the Measurement class from dates and gestation (measurement)."
 
 for reference in BOUNDARIES:
-    write(f"engine-{reference}.json", "engine_cases.py", DESCRIPTION.format(reference=reference), {"sds": sds_cases(reference), "measurement": measurement_cases(reference)})
-write("engine-centile-bands.json", "engine_cases.py", "rcpchgrowth 4.6.5 centile_band_for_centile either side of every band edge and advisory limit, for every centile format and measurement method.", band_cases())
+    write(f"engine-{reference}.json", "engine_cases.py", DESCRIPTION.format(version=VERSION, reference=reference), {"sds": sds_cases(reference), "measurement": measurement_cases(reference)})
+write("engine-centile-bands.json", "engine_cases.py", f"rcpchgrowth {VERSION} centile_band_for_centile either side of every band edge and advisory limit, for every centile format and measurement method.", band_cases())

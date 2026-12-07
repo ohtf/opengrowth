@@ -8,7 +8,7 @@ Every round answers one question, uses the same inputs for both contestants, and
 
 | Contestant | Build | Process model |
 | --- | --- | --- |
-| **Python** | `digital-growth-charts-server` at a pinned commit, `rcpchgrowth` 4.6.5 | Its production configuration, `s/start-prod-server`: gunicorn with uvicorn workers, one per CPU. **Not** the Dockerfile's `uvicorn --reload`, which is a development setting and would be an unfair strawman. `uvloop` and `httptools` installed. |
+| **Python** | `digital-growth-charts-server` at a pinned commit, with the `rcpchgrowth` that `s/reference-server` installs | Its production configuration, `s/start-prod-server`: gunicorn with uvicorn workers, one per CPU. **Not** the Dockerfile's `uvicorn --reload`, which is a development setting and would be an unfair strawman. `uvloop` and `httptools` installed. |
 | **Python, tuned** | Same, plus whatever a reasonable Python engineer would do in an afternoon: response model caching, `orjson` responses | Same |
 | **Rust** | `opengrowth serve`, release build, pinned commit | One process, Tokio multi-threaded runtime with one worker per CPU |
 

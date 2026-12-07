@@ -1,9 +1,9 @@
 {
  "generator": "conformance/generators/engine_cases.py",
  "command": "s/goldens",
- "description": "rcpchgrowth 4.6.5 at every boundary trisomy-21's rules define: sds_for_measurement and centile at whole-day ages (sds), and the Measurement class from dates and gestation (measurement).",
+ "description": "rcpchgrowth 4.6.6 at every boundary trisomy-21's rules define: sds_for_measurement and centile at whole-day ages (sds), and the Measurement class from dates and gestation (measurement).",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": null,
@@ -1591,8 +1591,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height male | 6873 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height male | 6873 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -1607,8 +1607,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height male | 6873 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height male | 6873 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -1623,8 +1623,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height female | 6873 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height female | 6873 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -1639,8 +1639,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height female | 6873 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height female | 6873 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -1655,8 +1655,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight male | 6873 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight male | 6873 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -1671,8 +1671,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight male | 6873 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight male | 6873 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -1687,8 +1687,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight female | 6873 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight female | 6873 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -1703,8 +1703,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight female | 6873 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight female | 6873 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -1719,8 +1719,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | ofc male | 6873 days | value 45.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | ofc male | 6873 days | value 45.0",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "ofc",
@@ -1733,8 +1733,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | ofc female | 6873 days | value 45.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | ofc female | 6873 days | value 45.0",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "ofc",
@@ -1747,8 +1747,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi male | 6873 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi male | 6873 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
@@ -1763,8 +1763,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi male | 6873 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi male | 6873 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
@@ -1779,8 +1779,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi female | 6873 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi female | 6873 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
@@ -1795,8 +1795,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi female | 6873 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi female | 6873 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
@@ -1811,8 +1811,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height male | 6874 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height male | 6874 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -1827,8 +1827,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height male | 6874 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height male | 6874 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -1843,8 +1843,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height female | 6874 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height female | 6874 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -1859,8 +1859,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height female | 6874 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height female | 6874 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -1875,8 +1875,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight male | 6874 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight male | 6874 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -1891,8 +1891,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight male | 6874 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight male | 6874 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -1907,8 +1907,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight female | 6874 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight female | 6874 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -1923,8 +1923,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight female | 6874 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight female | 6874 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -1939,8 +1939,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | ofc male | 6874 days | value 45.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | ofc male | 6874 days | value 45.0",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "ofc",
@@ -1953,8 +1953,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | ofc female | 6874 days | value 45.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | ofc female | 6874 days | value 45.0",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "ofc",
@@ -1967,8 +1967,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi male | 6874 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi male | 6874 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
@@ -1983,8 +1983,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi male | 6874 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi male | 6874 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
@@ -1999,8 +1999,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi female | 6874 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi female | 6874 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
@@ -2015,8 +2015,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi female | 6874 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi female | 6874 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
@@ -2031,8 +2031,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height male | 6875 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height male | 6875 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -2047,8 +2047,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height male | 6875 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height male | 6875 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -2063,8 +2063,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height female | 6875 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height female | 6875 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -2079,8 +2079,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height female | 6875 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height female | 6875 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -2095,8 +2095,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight male | 6875 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight male | 6875 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -2111,8 +2111,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight male | 6875 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight male | 6875 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -2127,8 +2127,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight female | 6875 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight female | 6875 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -2143,8 +2143,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight female | 6875 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight female | 6875 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -2159,8 +2159,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | ofc male | 6875 days | value 45.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | ofc male | 6875 days | value 45.0",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "ofc",
@@ -2173,8 +2173,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | ofc female | 6875 days | value 45.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | ofc female | 6875 days | value 45.0",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "ofc",
@@ -2187,36 +2187,72 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi male | 6875 days | value 16.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi male | 6875 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
      "sex": "male",
      "age": 18.822724161533195,
-     "observation_value": 16.0
+     "observation_value": 17.19
     },
     "expected": {
-     "error": "Trisomy BMI reference data does not exist > 18.82 y."
+     "sds": -2.2022161985895954,
+     "centile": 1.3825020182103054,
+     "table": "trisomy_21.json"
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi female | 6875 days | value 16.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi male | 6875 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "male",
+     "age": 18.822724161533195,
+     "observation_value": 31.63
+    },
+    "expected": {
+     "sds": 1.3003874052139317,
+     "centile": 90.32658877839384,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi female | 6875 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
      "sex": "female",
      "age": 18.822724161533195,
-     "observation_value": 16.0
+     "observation_value": 16.77
     },
     "expected": {
-     "error": "Trisomy BMI reference data does not exist > 18.82 y."
+     "sds": -2.1991300000115324,
+     "centile": 1.3934339959610098,
+     "table": "trisomy_21.json"
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height male | 6876 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi female | 6875 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "female",
+     "age": 18.822724161533195,
+     "observation_value": 34.8
+    },
+    "expected": {
+     "sds": 1.2997483149218363,
+     "centile": 90.31563774405757,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height male | 6876 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -2231,8 +2267,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height male | 6876 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height male | 6876 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -2247,8 +2283,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height female | 6876 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height female | 6876 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -2263,8 +2299,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | height female | 6876 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | height female | 6876 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "height",
@@ -2279,8 +2315,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight male | 6876 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight male | 6876 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -2295,8 +2331,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight male | 6876 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight male | 6876 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -2311,8 +2347,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight female | 6876 days | SDS -2.2",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight female | 6876 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -2327,8 +2363,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | weight female | 6876 days | SDS +1.3",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | weight female | 6876 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "weight",
@@ -2343,8 +2379,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | ofc male | 6876 days | value 45.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | ofc male | 6876 days | value 45.0",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "ofc",
@@ -2357,8 +2393,8 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | ofc female | 6876 days | value 45.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | ofc female | 6876 days | value 45.0",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "ofc",
@@ -2371,31 +2407,875 @@
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi male | 6876 days | value 16.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi male | 6876 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
      "sex": "male",
      "age": 18.82546201232033,
-     "observation_value": 16.0
+     "observation_value": 17.2
     },
     "expected": {
-     "error": "Trisomy BMI reference data does not exist > 18.82 y."
+     "sds": -2.197308394123085,
+     "centile": 1.3999214283829002,
+     "table": "trisomy_21.json"
     }
    },
    {
-    "name": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82) | bmi female | 6876 days | value 16.0",
-    "purpose": "boundary: 18.82 years, where BMI data stop (trisomy_21.py: age > 18.82)",
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi male | 6876 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "male",
+     "age": 18.82546201232033,
+     "observation_value": 31.63
+    },
+    "expected": {
+     "sds": 1.3000985017460103,
+     "centile": 90.32163944391687,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi female | 6876 days | SDS -2.2",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
     "input": {
      "reference": "trisomy-21",
      "measurement_method": "bmi",
      "sex": "female",
      "age": 18.82546201232033,
+     "observation_value": 16.77
+    },
+    "expected": {
+     "sds": -2.199187965056886,
+     "centile": 1.3932279865812347,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable | bmi female | 6876 days | SDS +1.3",
+    "purpose": "boundary: 18.82 years, where BMI data stopped before rcpchgrowth 4.6.6, so cases cover the two rows it made reachable",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "female",
+     "age": 18.82546201232033,
+     "observation_value": 34.8
+    },
+    "expected": {
+     "sds": 1.2993386253339518,
+     "centile": 90.30861278397172,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height male | 6909 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "male",
+     "age": 18.915811088295687,
+     "observation_value": 143.1
+    },
+    "expected": {
+     "sds": -2.2006813288940483,
+     "centile": 1.387929575559865,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height male | 6909 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "male",
+     "age": 18.915811088295687,
+     "observation_value": 167.06
+    },
+    "expected": {
+     "sds": 1.2997251836464943,
+     "centile": 90.31524121098185,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height female | 6909 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "female",
+     "age": 18.915811088295687,
+     "observation_value": 132.82
+    },
+    "expected": {
+     "sds": -2.1994804435328854,
+     "centile": 1.3921889104385439,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height female | 6909 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "female",
+     "age": 18.915811088295687,
+     "observation_value": 154.62
+    },
+    "expected": {
+     "sds": 1.3004383226756095,
+     "centile": 90.32746087549106,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight male | 6909 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "male",
+     "age": 18.915811088295687,
+     "observation_value": 47.15
+    },
+    "expected": {
+     "sds": -2.1991229600117994,
+     "centile": 1.393459018103876,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight male | 6909 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "male",
+     "age": 18.915811088295687,
+     "observation_value": 79.25
+    },
+    "expected": {
+     "sds": 1.299802806206464,
+     "centile": 90.31657182600522,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight female | 6909 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "female",
+     "age": 18.915811088295687,
+     "observation_value": 37.14
+    },
+    "expected": {
+     "sds": -2.199790498294763,
+     "centile": 1.3910881214116761,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight female | 6909 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "female",
+     "age": 18.915811088295687,
+     "observation_value": 77.18
+    },
+    "expected": {
+     "sds": 1.3002337480374306,
+     "centile": 90.32395664005894,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | ofc male | 6909 days | value 45.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "ofc",
+     "sex": "male",
+     "age": 18.915811088295687,
+     "observation_value": 45.0
+    },
+    "expected": {
+     "error": "Trisomy head circumference reference data does not exist > 18 y"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | ofc female | 6909 days | value 45.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "ofc",
+     "sex": "female",
+     "age": 18.915811088295687,
+     "observation_value": 45.0
+    },
+    "expected": {
+     "error": "Trisomy head circumference reference data does not exist > 18 y"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi male | 6909 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "male",
+     "age": 18.915811088295687,
+     "observation_value": 17.22
+    },
+    "expected": {
+     "sds": -2.1997734441760186,
+     "centile": 1.391148649228131,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi male | 6909 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "male",
+     "age": 18.915811088295687,
+     "observation_value": 31.71
+    },
+    "expected": {
+     "sds": 1.2996812977172212,
+     "centile": 90.3144888538302,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi female | 6909 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "female",
+     "age": 18.915811088295687,
+     "observation_value": 16.77
+    },
+    "expected": {
+     "sds": -2.200907661788521,
+     "centile": 1.3871280712450096,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi female | 6909 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "female",
+     "age": 18.915811088295687,
+     "observation_value": 34.89
+    },
+    "expected": {
+     "sds": 1.2994752477175708,
+     "centile": 90.31095586789408,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height male | 6910 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "male",
+     "age": 18.91854893908282,
+     "observation_value": 143.11
+    },
+    "expected": {
+     "sds": -2.1994837954805604,
+     "centile": 1.3921770059867764,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height male | 6910 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "male",
+     "age": 18.91854893908282,
+     "observation_value": 167.06
+    },
+    "expected": {
+     "sds": 1.2994687054389353,
+     "centile": 90.31084367681692,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height female | 6910 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "female",
+     "age": 18.91854893908282,
+     "observation_value": 132.82
+    },
+    "expected": {
+     "sds": -2.1996896412510085,
+     "centile": 1.3914461123137796,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height female | 6910 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "female",
+     "age": 18.91854893908282,
+     "observation_value": 154.62
+    },
+    "expected": {
+     "sds": 1.3002349244343994,
+     "centile": 90.32397679366714,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight male | 6910 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "male",
+     "age": 18.91854893908282,
+     "observation_value": 47.15
+    },
+    "expected": {
+     "sds": -2.2004467873215905,
+     "centile": 1.3887605702691215,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight male | 6910 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "male",
+     "age": 18.91854893908282,
+     "observation_value": 79.26
+    },
+    "expected": {
+     "sds": 1.3000328570763207,
+     "centile": 90.32051459650434,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight female | 6910 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "female",
+     "age": 18.91854893908282,
+     "observation_value": 37.14
+    },
+    "expected": {
+     "sds": -2.2001898702624056,
+     "centile": 1.38967133498637,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight female | 6910 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "female",
+     "age": 18.91854893908282,
+     "observation_value": 77.18
+    },
+    "expected": {
+     "sds": 1.2999751288271972,
+     "centile": 90.31952532076207,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | ofc male | 6910 days | value 45.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "ofc",
+     "sex": "male",
+     "age": 18.91854893908282,
+     "observation_value": 45.0
+    },
+    "expected": {
+     "error": "Trisomy head circumference reference data does not exist > 18 y"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | ofc female | 6910 days | value 45.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "ofc",
+     "sex": "female",
+     "age": 18.91854893908282,
+     "observation_value": 45.0
+    },
+    "expected": {
+     "error": "Trisomy head circumference reference data does not exist > 18 y"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi male | 6910 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "male",
+     "age": 18.91854893908282,
+     "observation_value": 17.22
+    },
+    "expected": {
+     "sds": -2.200169696526958,
+     "centile": 1.3897428721900975,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi male | 6910 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "male",
+     "age": 18.91854893908282,
+     "observation_value": 31.72
+    },
+    "expected": {
+     "sds": 1.3004512994008361,
+     "centile": 90.327683127227,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi female | 6910 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "female",
+     "age": 18.91854893908282,
+     "observation_value": 16.77
+    },
+    "expected": {
+     "sds": -2.200958554276201,
+     "centile": 1.3869479025326017,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi female | 6910 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "female",
+     "age": 18.91854893908282,
+     "observation_value": 34.9
+    },
+    "expected": {
+     "sds": 1.300487960255152,
+     "centile": 90.32831099561403,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height male | 6911 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "male",
+     "age": 18.921286789869953,
+     "observation_value": 143.11
+    },
+    "expected": {
+     "sds": -2.1997523262960046,
+     "centile": 1.3912236031352534,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height male | 6911 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "male",
+     "age": 18.921286789869953,
+     "observation_value": 167.07
+    },
+    "expected": {
+     "sds": 1.3006681782261997,
+     "centile": 90.33139704508993,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height female | 6911 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "female",
+     "age": 18.921286789869953,
+     "observation_value": 132.82
+    },
+    "expected": {
+     "sds": -2.1999055628016344,
+     "centile": 1.3906797982692947,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height female | 6911 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "female",
+     "age": 18.921286789869953,
+     "observation_value": 154.62
+    },
+    "expected": {
+     "sds": 1.3000250448421242,
+     "centile": 90.32038072438544,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight male | 6911 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "male",
+     "age": 18.921286789869953,
+     "observation_value": 47.16
+    },
+    "expected": {
+     "sds": -2.2000697716231836,
+     "centile": 1.3900972583528675,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight male | 6911 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "male",
+     "age": 18.921286789869953,
+     "observation_value": 79.27
+    },
+    "expected": {
+     "sds": 1.3002475866153202,
+     "centile": 90.32419371562813,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight female | 6911 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "female",
+     "age": 18.921286789869953,
+     "observation_value": 37.14
+    },
+    "expected": {
+     "sds": -2.2006028322179882,
+     "centile": 1.3882076461912416,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight female | 6911 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "female",
+     "age": 18.921286789869953,
+     "observation_value": 77.18
+    },
+    "expected": {
+     "sds": 1.2997076560499907,
+     "centile": 90.31494073228814,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | ofc male | 6911 days | value 45.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "ofc",
+     "sex": "male",
+     "age": 18.921286789869953,
+     "observation_value": 45.0
+    },
+    "expected": {
+     "error": "Trisomy head circumference reference data does not exist > 18 y"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | ofc female | 6911 days | value 45.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "ofc",
+     "sex": "female",
+     "age": 18.921286789869953,
+     "observation_value": 45.0
+    },
+    "expected": {
+     "error": "Trisomy head circumference reference data does not exist > 18 y"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi male | 6911 days | value 16.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "male",
+     "age": 18.921286789869953,
      "observation_value": 16.0
     },
     "expected": {
-     "error": "Trisomy BMI reference data does not exist > 18.82 y."
+     "error": "Trisomy BMI reference data does not exist > 18.92 y."
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi female | 6911 days | value 16.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "female",
+     "age": 18.921286789869953,
+     "observation_value": 16.0
+    },
+    "expected": {
+     "error": "Trisomy BMI reference data does not exist > 18.92 y."
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height male | 6912 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "male",
+     "age": 18.924024640657084,
+     "observation_value": 143.11
+    },
+    "expected": {
+     "sds": -2.2000265560197425,
+     "centile": 1.39025054770294,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height male | 6912 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "male",
+     "age": 18.924024640657084,
+     "observation_value": 167.07
+    },
+    "expected": {
+     "sds": 1.3004011607074295,
+     "centile": 90.32682438353632,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height female | 6912 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "female",
+     "age": 18.924024640657084,
+     "observation_value": 132.82
+    },
+    "expected": {
+     "sds": -2.2001289043213204,
+     "centile": 1.3898875333538083,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | height female | 6912 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "height",
+     "sex": "female",
+     "age": 18.924024640657084,
+     "observation_value": 154.62
+    },
+    "expected": {
+     "sds": 1.2998080128672933,
+     "centile": 90.31666107439116,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight male | 6912 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "male",
+     "age": 18.924024640657084,
+     "observation_value": 47.17
+    },
+    "expected": {
+     "sds": -2.199737761429674,
+     "centile": 1.3912753003929115,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight male | 6912 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "male",
+     "age": 18.924024640657084,
+     "observation_value": 79.27
+    },
+    "expected": {
+     "sds": 1.2997572637765555,
+     "centile": 90.31579114860855,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight female | 6912 days | SDS -2.2",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "female",
+     "age": 18.924024640657084,
+     "observation_value": 37.15
+    },
+    "expected": {
+     "sds": -2.1997465042573006,
+     "centile": 1.3912442679689634,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | weight female | 6912 days | SDS +1.3",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "weight",
+     "sex": "female",
+     "age": 18.924024640657084,
+     "observation_value": 77.19
+    },
+    "expected": {
+     "sds": 1.3000524038741852,
+     "centile": 90.3208495486635,
+     "table": "trisomy_21.json"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | ofc male | 6912 days | value 45.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "ofc",
+     "sex": "male",
+     "age": 18.924024640657084,
+     "observation_value": 45.0
+    },
+    "expected": {
+     "error": "Trisomy head circumference reference data does not exist > 18 y"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | ofc female | 6912 days | value 45.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "ofc",
+     "sex": "female",
+     "age": 18.924024640657084,
+     "observation_value": 45.0
+    },
+    "expected": {
+     "error": "Trisomy head circumference reference data does not exist > 18 y"
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi male | 6912 days | value 16.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "male",
+     "age": 18.924024640657084,
+     "observation_value": 16.0
+    },
+    "expected": {
+     "error": "Trisomy BMI reference data does not exist > 18.92 y."
+    }
+   },
+   {
+    "name": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92) | bmi female | 6912 days | value 16.0",
+    "purpose": "boundary: 18.92 years, where BMI data stop (trisomy_21.py: age > 18.92)",
+    "input": {
+     "reference": "trisomy-21",
+     "measurement_method": "bmi",
+     "sex": "female",
+     "age": 18.924024640657084,
+     "observation_value": 16.0
+    },
+    "expected": {
+     "error": "Trisomy BMI reference data does not exist > 18.92 y."
     }
    },
    {
@@ -2565,7 +3445,7 @@
      "observation_value": 16.0
     },
     "expected": {
-     "error": "Trisomy BMI reference data does not exist > 18.82 y."
+     "error": "Trisomy BMI reference data does not exist > 18.92 y."
     }
    },
    {
@@ -2579,7 +3459,7 @@
      "observation_value": 16.0
     },
     "expected": {
-     "error": "Trisomy BMI reference data does not exist > 18.82 y."
+     "error": "Trisomy BMI reference data does not exist > 18.92 y."
     }
    },
    {
@@ -2749,7 +3629,7 @@
      "observation_value": 16.0
     },
     "expected": {
-     "error": "Trisomy BMI reference data does not exist > 18.82 y."
+     "error": "Trisomy BMI reference data does not exist > 18.92 y."
     }
    },
    {
@@ -2763,7 +3643,7 @@
      "observation_value": 16.0
     },
     "expected": {
-     "error": "Trisomy BMI reference data does not exist > 18.82 y."
+     "error": "Trisomy BMI reference data does not exist > 18.92 y."
     }
    },
    {

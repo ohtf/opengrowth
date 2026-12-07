@@ -4,7 +4,7 @@
 
 //! Chart age grids: the ages at which centile lines are calculated.
 //!
-//! Generated from `rcpchgrowth` 4.6.5 `constants/reference_constants.py` by
+//! Generated from `rcpchgrowth` 4.6.6 `constants/reference_constants.py` by
 //! `conformance/generators/chart_ages.py` (run `s/goldens chart_ages`).
 //! Do not edit by hand. Values are written with Python `repr`, so each
 //! parses to exactly the `f64` the upstream engine uses.
@@ -12,16 +12,16 @@
 /// UK90 preterm: 23 to 42 weeks gestation.
 #[rustfmt::skip]
 pub const UK_90_PRETERM_AGES: [f64; 20] = [
-    -0.325804244, -0.306639288, -0.287474333, -0.268309377, -0.249144422, -0.229979466,
+    -0.3258042436687201, -0.306639288, -0.2874743326488706, -0.268309377, -0.249144422, -0.229979466,
     -0.210814511, -0.191649555, -0.1724846, -0.153319644, -0.134154689, -0.114989733,
     -0.095824778, -0.076659822, -0.057494867, -0.038329911, -0.019164956, 0.0,
-    0.019164956, 0.038329911,
+    0.019164956, 0.038329911019849415,
 ];
 
 /// WHO 2006 under twos, as used for the UK-WHO infant and CDC infant segments.
 #[rustfmt::skip]
 pub const WHO_2006_UNDER_TWOS_AGES: [f64; 36] = [
-    0.038329911, 0.057494867, 0.076659822, 0.083333333, 0.095824778, 0.114989733,
+    0.038329911019849415, 0.057494867, 0.076659822, 0.083333333, 0.095824778, 0.114989733,
     0.134154689, 0.153319644, 0.166666667, 0.1724846, 0.191649555, 0.210814511,
     0.229979466, 0.249144422, 0.25, 0.333333333, 0.416666667, 0.5,
     0.583333333, 0.666666667, 0.75, 0.833333333, 0.916666667, 1.0,

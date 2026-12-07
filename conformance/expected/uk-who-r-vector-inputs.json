@@ -3,9 +3,12 @@
  "command": "s/goldens",
  "description": "rcpchgrowth Measurement output for every input in independent/uk-who-cole-r-vectors.json, by index.",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
+  "fastapi": null,
+  "pydantic": null,
+  "starlette": null,
   "python": "3.13.7",
   "platform": "Linux x86_64"
  },

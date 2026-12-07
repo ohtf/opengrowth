@@ -1,9 +1,9 @@
 {
  "generator": "conformance/generators/engine_cases.py",
  "command": "s/goldens",
- "description": "rcpchgrowth 4.6.5 centile_band_for_centile either side of every band edge and advisory limit, for every centile format and measurement method.",
+ "description": "rcpchgrowth 4.6.6 centile_band_for_centile either side of every band edge and advisory limit, for every centile format and measurement method.",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": null,

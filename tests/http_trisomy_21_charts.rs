@@ -4,7 +4,9 @@
 #![cfg(all(feature = "server", feature = "embedded-data"))]
 
 //! Profile B for `POST /trisomy-21/chart-coordinates`, with the named-format
-//! files regenerated as for UK-WHO.
+//! files regenerated as for UK-WHO. Upstream's stored BMI files predate
+//! `rcpchgrowth` 4.6.6, which continues the BMI lines to 18.92 years, so only
+//! they are stale.
 
 mod common;
 
@@ -30,7 +32,7 @@ async fn trisomy_21_chart_coordinates_match_fastapi_byte_for_byte() {
     common::http::check_chart_golden(
         "expected/http-trisomy-21-charts.json",
         KNOWN_DIFFERENCES,
-        false,
+        common::http::StaleFiles::Method("bmi"),
     )
     .await;
 }

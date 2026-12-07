@@ -3,8 +3,8 @@
 """HTTP goldens for UK Trisomy 21 calculation and bulk-calculation (Profile B, R15, R20).
 
 The shared cases (_http_reference.py), plus the reference's own limits: head
-circumference to 18 years, BMI to 18.82 (two table rows beyond it are
-unreachable), and 20 years; an SDS sweep; and preterm gestations.
+circumference to 18 years, BMI to 18.92 (18.82 before rcpchgrowth 4.6.6, so
+cases straddle both), and 20 years; an SDS sweep; and preterm gestations.
 """
 
 from datetime import date, timedelta
@@ -19,7 +19,7 @@ def extra(call, request, plausible_value):
     birth = date(2004, 5, 1)
     for method in METHODS:
         for sex in ("male", "female"):
-            for days_old in (0, 30, 400, 6574, 6575, 6576, 6870, 6873, 6874, 6875, 6911, 7304, 7305, 7306):
+            for days_old in (0, 30, 400, 6574, 6575, 6576, 6870, 6873, 6874, 6875, 6910, 6911, 7304, 7305, 7306):
                 observed = birth + timedelta(days=days_old)
                 value = plausible_value(method, sex, birth, observed, 40, 0)
                 cases.append(call(f"t21 age {method} {sex} {days_old}d", body=request(birth, observed, method, sex, value), full=False))

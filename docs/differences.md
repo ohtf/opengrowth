@@ -2,7 +2,7 @@
 
 opengrowth answers every request that the RCPCH Digital Growth Charts API answers with the same status and the same bytes, apart from the response's `provenance` and the differences on this page. Each difference is either designed, where opengrowth has to say what it is or records more, or a fix, where the RCPCH server fails with a `500 Internal Server Error` and opengrowth gives a defined answer instead. The conformance tests check that every difference still holds exactly as described, so none can appear or change unnoticed; each is named below with its test cases.
 
-The comparison is with the RCPCH server at commit [29bb4e9](https://github.com/rcpch/digital-growth-charts-server/commit/29bb4e9e9d93a850a63d5233b927472f808fb9a8) (version 5.1.0, 24 September 2026), with `rcpchgrowth` 4.6.5.
+The comparison is with the RCPCH server at commit [29bb4e9](https://github.com/rcpch/digital-growth-charts-server/commit/29bb4e9e9d93a850a63d5233b927472f808fb9a8) (version 5.1.0, 24 September 2026), with `rcpchgrowth` 4.6.6. That commit pins `rcpchgrowth` 4.6.4, and 4.6.6 changes three things: it corrects the WHO girls' height row at day 1,827, continues UK Trisomy 21 BMI from 18.82 to 18.92 years, and starts and ends UK-WHO chart lines at exactly 23, 25, and 42 weeks' gestation. So a server still on 4.6.4 differs from opengrowth in those.
 
 ## Designed differences
 
@@ -32,7 +32,7 @@ CORS controls which websites' pages may call the API from a browser. The RCPCH s
 
 ### Named-format charts are calculated
 
-For a named collection of centile lines, such as the Cole nine-centile format, the RCPCH server sends chart files it last regenerated on 11 January 2025. For UK-WHO, WHO, and CDC these no longer match its own engine: points on the UK-WHO girls' Cole nine-centile height chart, for example, differ by up to 0.0183 cm. opengrowth calculates every chart with the engine that calculates its measurements, so the lines agree with the results plotted on them. The Turner and Trisomy 21 files still match, so those charts are identical. Case: `every named-format chart`, in each chart test.
+For a named collection of centile lines, such as the Cole nine-centile format, the RCPCH server sends chart files it last regenerated on 11 January 2025. For UK-WHO, WHO, and CDC these no longer match its own engine: points on the UK-WHO girls' Cole nine-centile height chart, for example, differ by up to 0.0183 cm, and by up to 0.50 cm at 42 weeks, where `rcpchgrowth` 4.6.6 starts the WHO lines from WHO's own values. opengrowth calculates every chart with the engine that calculates its measurements, so the lines agree with the results plotted on them. The Turner and AAP Trisomy 21 files still match, so those charts are identical, and so do the UK Trisomy 21 files except BMI, whose lines the files stop at 18.75 years and `rcpchgrowth` 4.6.6 continues to 18.92. Case: `every named-format chart`, in each chart test.
 
 ## Fixes where the RCPCH server fails
 
@@ -63,7 +63,6 @@ These concern the engine called directly, not the API, which refuses such reques
 
 Some of the RCPCH server's behaviour looks unintended but changes calculated values, so opengrowth reproduces it exactly until clinicians have reviewed it:
 
-- UK Trisomy 21 BMI data run to 18.92 years, but requests above 18.82 years are refused, so the last two rows for each sex are never used.
 - The WHO chart age grid from 2 to 5 years lists 3.083 years twice, so it is out of order at that point.
 - The Cole nine-centile collection is drawn at SDS rounded to two-thirds only for UK-WHO; for the other references each line is at its centile's exact SDS.
 - WHO SDS lookups interpolate linearly, but WHO's measurement at an SDS does not, so between table ages the two directions are not exact inverses.

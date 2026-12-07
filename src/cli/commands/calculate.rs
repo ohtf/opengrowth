@@ -173,6 +173,11 @@ pub fn run(context: &Context, args: &Args) -> anyhow::Result<ExitCode> {
     if !context.format.print_structured(&report)? {
         print_text(&report);
     }
+    for (file, old) in store.superseded() {
+        if provenance.tables_read.contains(&file.source.id) {
+            super::data::warn_superseded_in_use(file.source, old, &file.location());
+        }
+    }
     if report.chronological.missing_table || report.corrected.missing_table {
         eprintln!(
             "hint: reference tables are read from {} ({}). \

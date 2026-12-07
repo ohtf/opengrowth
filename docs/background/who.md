@@ -4,7 +4,7 @@
 
 # The WHO reference
 
-How opengrowth calculates against the WHO growth standard and growth reference, as `rcpchgrowth` 4.6.5 does, and why a WHO result can differ slightly from a UK-WHO result for the same child in the first months.
+How opengrowth calculates against the WHO growth standard and growth reference, as `rcpchgrowth` 4.6.6 does, and why a WHO result can differ slightly from a UK-WHO result for the same child in the first months.
 
 ## Two datasets
 
@@ -25,6 +25,10 @@ WHO restricts the LMS method in the tails, for weight and BMI at every age, and 
 
 The rule applies only in one direction, from a measurement to its SDS. Centile lines, calculated from an SDS to a measurement, use the plain LMS formula, because WHO's own published centile curves do. So a measurement taken from a line drawn beyond 3 SD does not calculate back to exactly that line's SDS. This asymmetry is deliberate.
 
+## Lying or standing
+
+WHO measures length lying down before 2 years and height standing from 2 years, and converts a measurement taken the other way by 0.7 cm. opengrowth, like `rcpchgrowth`, has no input for the measuring position: it assumes the position WHO expects at the child's age, and never applies the conversion. The independent audit below lists this as a low-severity design limitation. An optional measuring-position input may be added.
+
 ## Between the table's ages
 
 WHO's SDS lookups interpolate linearly between table ages, as WHO's software does, but the measurement at an SDS, for a centile line, interpolates cubically where it can, as for the other references. So between table ages the two directions are not exact inverses. Under 5 years every day has a row, so this matters only from 5 years, between the 2007 reference's monthly rows. It is `rcpchgrowth`'s behaviour, which opengrowth keeps ([Differences](../differences.md#rcpch-behaviour-that-opengrowth-keeps)).
@@ -38,11 +42,12 @@ The two references also correct ages differently: WHO follows the term rule, and
 ## How it is checked
 
 - `rcpchgrowth`'s tests compare its WHO SDS with those of WHO's `anthro` software for 192 cases under 2 years, the largest difference being 1.1 × 10⁻⁶, and its centile lines with WHO's published centile curves at 123,061 points, within 0.1%.
+- An independent audit of open-source WHO growth standard calculators, in December 2026, checked `rcpchgrowth` against WHO's own tables. Every supported value was within 10⁻¹¹ of WHO's wherever the measuring position matched the child's age, and every daily row of the 2006 standard matched WHO's but one: girls' height at day 1,827 held the boys' values. `rcpchgrowth` 4.6.6 corrected that row, and on 4.6.6 the audit's 26,122 test cases changed only there. opengrowth uses the corrected table, and since its WHO results are identical to `rcpchgrowth`'s, the audit's result applies to them ([findings](https://github.com/Frostbyrne/growth-zscore-audit/blob/1a30089b5c09682a449190a942a0f6b20e0e420c/verification/py-rcpchgrowth/FINDINGS.md), [rerun on 4.6.6](https://github.com/rcpch/rcpchgrowth-python/issues/136#issuecomment-7490119235)).
 - opengrowth's WHO responses are identical, outside provenance, to the RCPCH server's for 5,791 of 5,793 captured calculation requests, the other two being [listed fixes](../differences.md#fixes-where-the-rcpch-server-fails), and for every captured chart and fictional child request. Named-format charts are compared with the server's chart files once its own engine has regenerated them, since the files it serves are out of date ([Differences](../differences.md#named-format-charts-are-calculated)).
 
 ## Where the data come from
 
-RCPCH generated the WHO tables in `rcpchgrowth` from WHO's R packages, [anthro](https://github.com/WorldHealthOrganization/anthro) for birth to 5 years and [anthroplus](https://github.com/WorldHealthOrganization/anthroplus) for 5 to 19, using its own branches of them, [`rcpch/anthro`](https://github.com/rcpch/anthro/tree/z-to-measurement) and [`rcpch/anthroplus`](https://github.com/rcpch/anthroplus/tree/precision), which add the measurement at an SDS and control over the precision of SDS values. opengrowth embeds the tables as published in `rcpchgrowth` 4.6.5: `who-2006-infant`, birth to 2 years, `who-2006-child`, 2 to 5 years, and `who-2007-child`, 5 to 19 years, each with its checksum in `opengrowth data manifest`.
+RCPCH generated the WHO tables in `rcpchgrowth` from WHO's R packages, [anthro](https://github.com/WorldHealthOrganization/anthro) for birth to 5 years and [anthroplus](https://github.com/WorldHealthOrganization/anthroplus) for 5 to 19, using its own branches of them, [`rcpch/anthro`](https://github.com/rcpch/anthro/tree/z-to-measurement) and [`rcpch/anthroplus`](https://github.com/rcpch/anthroplus/tree/precision), which add the measurement at an SDS and control over the precision of SDS values. opengrowth embeds the tables as published in `rcpchgrowth` 4.6.6: `who-2006-infant`, birth to 2 years, `who-2006-child`, 2 to 5 years, and `who-2007-child`, 5 to 19 years, each with its checksum in `opengrowth data manifest`. 4.6.6 corrected one row of `who-2006-child`, the girls' height at day 1,827, which had held the boys' values since 4.5.0 ([Reference tables](reference-data.md#corrected-tables)).
 
 !!! info "Adapted from the RCPCH Digital Growth Charts documentation"
 

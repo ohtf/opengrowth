@@ -6,14 +6,15 @@ Used by http_uk_who_charts.py and http_who_charts.py.
 
 The pinned server does not calculate named-format charts: it serves JSON files
 committed to its repository (chart-data/), last regenerated in January 2025,
-which differ from what rcpchgrowth 4.6.5 calculates. opengrowth calculates
-its curves with the same engine as its measurements, so the target is the
-server's response shape and serialisation with curves from 4.6.5.
+which differ from what the pinned rcpchgrowth calculates. opengrowth
+calculates its curves with the same engine as its measurements, so the target
+is the server's response shape and serialisation with curves from the pinned
+rcpchgrowth.
 
 To capture that, this script copies the pinned server to a temporary
-directory, regenerates its UK-WHO chart files with 4.6.5 exactly as the
-server's own generate_and_store_chart_data does, and calls the endpoint with
-TestClient. For each named-format case it also records the digest the
+directory, regenerates the reference's chart files with the installed
+rcpchgrowth exactly as the server's own generate_and_store_chart_data does,
+and calls the endpoint with TestClient. For each named-format case it also records the digest the
 unmodified server returns, so the stale-file difference stays measured.
 """
 
@@ -30,7 +31,7 @@ from pathlib import Path
 
 from rcpchgrowth import chart_functions
 
-from _common import RECORDED_HEADERS, mask_provenance, write
+from _common import RECORDED_HEADERS, mask_provenance, rcpchgrowth_version, write
 
 SERVER = Path(os.environ["OPENGROWTH_REFERENCE_SERVER_SRC"])
 FORMATS = ["cole-nine-centiles", "three-percent-centiles", "five-percent-centiles", "eighty-five-percent-centiles"]
@@ -90,7 +91,7 @@ def generate(reference, label, output, generator, prefix=None):
                 case = route(stale, "stale", {"sex": sex, "measurement_method": method, "centile_format": fmt}, full=False)
                 stale_digests[(fmt, sex, method)] = case["masked_sha256"]
 
-    # A copy with the UK-WHO chart files regenerated from rcpchgrowth 4.6.5.
+    # A copy with the reference's chart files regenerated from the installed rcpchgrowth.
     work = Path(tempfile.mkdtemp(prefix="opengrowth-server-"))
     copy = work / "src"
     shutil.copytree(SERVER, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
@@ -145,4 +146,4 @@ def generate(reference, label, output, generator, prefix=None):
         cases.append(route(fresh, name, body, full=full))
 
     shutil.rmtree(work)
-    write(output, generator, f"FastAPI chart-coordinates responses for {label}, with named-format curves regenerated from rcpchgrowth 4.6.5.", cases)
+    write(output, generator, f"FastAPI chart-coordinates responses for {label}, with named-format curves regenerated from rcpchgrowth {rcpchgrowth_version()}.", cases)

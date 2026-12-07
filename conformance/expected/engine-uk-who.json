@@ -1,9 +1,9 @@
 {
  "generator": "conformance/generators/engine_cases.py",
  "command": "s/goldens",
- "description": "rcpchgrowth 4.6.5 at every boundary uk-who's rules define: sds_for_measurement and centile at whole-day ages (sds), and the Measurement class from dates and gestation (measurement).",
+ "description": "rcpchgrowth 4.6.6 at every boundary uk-who's rules define: sds_for_measurement and centile at whole-day ages (sds), and the Measurement class from dates and gestation (measurement).",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": null,

@@ -6,7 +6,7 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use crate::store::{FileState, ImportAction, MANIFEST, Terms};
+use crate::store::{FileState, ImportAction, MANIFEST, Superseded, TableSource, Terms};
 use serde::Serialize;
 
 use super::Context;
@@ -40,6 +40,26 @@ pub fn run(context: &Context, command: &DataCommand) -> anyhow::Result<ExitCode>
     }
 }
 
+/// What a warning says about a superseded version of `source` found at `location`.
+fn describe_superseded(source: &TableSource, old: &Superseded, location: &str) -> String {
+    format!(
+        "{location} is a superseded version of {}, from {}: {}",
+        source.id.as_str(),
+        old.origin,
+        old.reason
+    )
+}
+
+/// Warns that calculations use a superseded version of `source`.
+pub fn warn_superseded_in_use(source: &TableSource, old: &Superseded, location: &str) {
+    eprintln!(
+        "warning: {}. Calculations use it until it is replaced: import the current version, \
+         from {}, with `opengrowth data import <DIR>`.",
+        describe_superseded(source, old, location),
+        source.origin
+    );
+}
+
 #[derive(Serialize)]
 struct StatusReport {
     directory: DataDir,
@@ -63,18 +83,25 @@ struct TableStatus {
 
 fn status(context: &Context) -> anyhow::Result<ExitCode> {
     let directory = paths::reference_dir(context.data_dir.as_deref())?;
-    let tables: Vec<TableStatus> = crate::store::inspect(&directory.path)
-        .into_iter()
+    let statuses = crate::store::inspect(&directory.path);
+    let tables: Vec<TableStatus> = statuses
+        .iter()
+        .cloned()
         .map(|status| {
             let (state, found_sha256, detail) = match status.state {
                 FileState::Missing => ("missing", None, None),
                 FileState::Verified => ("verified", Some(status.source.sha256.to_owned()), None),
+                FileState::Superseded(old) => (
+                    "superseded",
+                    Some(old.sha256.to_owned()),
+                    Some(old.reason.to_owned()),
+                ),
                 FileState::ChecksumMismatch { actual } => ("checksum mismatch", Some(actual), None),
                 FileState::Unreadable { message } => ("unreadable", None, Some(message)),
             };
             let embedded = crate::store::embedded_bytes(status.source.id).is_some();
             let in_use = match (state, embedded) {
-                ("verified", _) => "imported",
+                ("verified" | "superseded", _) => "imported",
                 (_, true) => "embedded",
                 _ => "missing",
             };
@@ -93,7 +120,7 @@ fn status(context: &Context) -> anyhow::Result<ExitCode> {
         .collect();
     let all_usable = tables
         .iter()
-        .all(|t| matches!(t.state, "verified" | "missing"));
+        .all(|t| matches!(t.state, "verified" | "superseded" | "missing"));
     let report = StatusReport { directory, tables };
 
     if !context.format.print_structured(&report)? {
@@ -118,6 +145,11 @@ fn status(context: &Context) -> anyhow::Result<ExitCode> {
                 "{:<16} {:<10} {:<20} {:<17} {}",
                 t.table, t.in_use, t.state, t.terms, t.file
             );
+        }
+    }
+    for status in &statuses {
+        if let FileState::Superseded(old) = status.state {
+            warn_superseded_in_use(status.source, old, &status.path.display().to_string());
         }
     }
     if report.tables.iter().any(|t| t.in_use == "missing") {
@@ -159,6 +191,7 @@ fn import(context: &Context, source: &std::path::Path) -> anyhow::Result<ExitCod
                 action: match o.action {
                     ImportAction::Imported => "imported",
                     ImportAction::AlreadyPresent => "already present",
+                    ImportAction::Superseded(_) => "superseded, not imported",
                     ImportAction::NotInSource => "not in source",
                 },
             })
@@ -168,6 +201,16 @@ fn import(context: &Context, source: &std::path::Path) -> anyhow::Result<ExitCod
         println!("importing into {}", report.to.display());
         for t in &report.tables {
             println!("  {:<16} {}", t.table, t.action);
+        }
+    }
+    for outcome in &outcomes {
+        if let ImportAction::Superseded(old) = outcome.action {
+            let location = source.join(outcome.source.file);
+            eprintln!(
+                "warning: {}. It was not imported; the current version is in {}.",
+                describe_superseded(outcome.source, old, &location.display().to_string()),
+                outcome.source.origin
+            );
         }
     }
     eprintln!(
@@ -187,6 +230,15 @@ struct ManifestEntry {
     terms: &'static str,
     owner: Option<&'static str>,
     note: &'static str,
+    /// Earlier versions, which still load, with a warning.
+    superseded: Vec<SupersededEntry>,
+}
+
+#[derive(Serialize)]
+struct SupersededEntry {
+    sha256: &'static str,
+    origin: &'static str,
+    reason: &'static str,
 }
 
 fn manifest(context: &Context) -> anyhow::Result<ExitCode> {
@@ -206,6 +258,15 @@ fn manifest(context: &Context) -> anyhow::Result<ExitCode> {
                 terms: s.terms.label(),
                 owner,
                 note,
+                superseded: s
+                    .superseded
+                    .iter()
+                    .map(|old| SupersededEntry {
+                        sha256: old.sha256,
+                        origin: old.origin,
+                        reason: old.reason,
+                    })
+                    .collect(),
             }
         })
         .collect();
@@ -218,6 +279,12 @@ fn manifest(context: &Context) -> anyhow::Result<ExitCode> {
             match e.owner {
                 Some(owner) => println!("    terms   {}: {} ({})", e.terms, owner, e.note),
                 None => println!("    terms   {} ({})", e.terms, e.note),
+            }
+            for old in &e.superseded {
+                println!(
+                    "    superseded  {}, from {}: {}",
+                    old.sha256, old.origin, old.reason
+                );
             }
         }
     }

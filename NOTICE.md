@@ -3,7 +3,7 @@
 opengrowth is a modified version of `rcpchgrowth`, reimplemented in Rust.
 
 - **Upstream work:** [`rcpchgrowth`](https://github.com/rcpch/rcpchgrowth-python), the Python growth calculation engine published by the Royal College of Paediatrics and Child Health under AGPL-3.0-or-later.
-- **Ported from:** release 4.6.5, as published on PyPI. The upstream repository's `live` branch was at `f6fe5bfc122c6717b35b57ed76e327d127d38de3` when the port began.
+- **Ported from:** release 4.6.5, as published on PyPI, and since brought into line with release 4.6.6. The upstream repository's `live` branch was at `f6fe5bfc122c6717b35b57ed76e327d127d38de3` when the port began.
 - **Modification:** the calculation logic is reimplemented in Rust, with structural and quality changes recorded in `spec/standard.md` section 6. Begun November 2026.
 - **Copyright:** portions derived from `rcpchgrowth` are copyright Royal College of Paediatrics and Child Health. New work is copyright Open Health Technology Foundation contributors.
 
@@ -17,7 +17,7 @@ This notice satisfies AGPL-3.0 section 5(a). opengrowth is not an RCPCH project 
 
 ## Third-party data
 
-The reference tables in `data/` are copied unmodified from `rcpchgrowth` 4.6.5 and verified against the checksums in `src/store/manifest.rs`. Their own terms apply ([`LICENSES/`](LICENSES/)), not the code licence. Every table is embedded unless its owner requires its removal; where terms are not yet recorded, `R2` records them. UK90 is included for research and development only, pending a licence from UKRI. opengrowth does not own it and cannot license it: to use UK-WHO, which depends on it, you need a licence from UKRI.
+The reference tables in `data/` are copied unmodified from `rcpchgrowth` 4.6.6 and verified against the checksums in `src/store/manifest.rs`. Their own terms apply ([`LICENSES/`](LICENSES/)), not the code licence. Every table is embedded unless its owner requires its removal; where terms are not yet recorded, `R2` records them. UK90 is included for research and development only, pending a licence from UKRI. opengrowth does not own it and cannot license it: to use UK-WHO, which depends on it, you need a licence from UKRI.
 
 | Table | Owner | Terms |
 | --- | --- | --- |

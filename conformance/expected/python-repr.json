@@ -3,9 +3,12 @@
  "command": "s/goldens",
  "description": "CPython repr(float). bits is the little-endian IEEE 754 encoding in hex.",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
+  "fastapi": null,
+  "pydantic": null,
+  "starlette": null,
   "python": "3.13.7",
   "platform": "Linux x86_64"
  },

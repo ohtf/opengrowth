@@ -5,4 +5,4 @@
 set -euo pipefail
 venv="${OPENGROWTH_REFERENCE_VENV:-$HOME/.cache/opengrowth/reference-python}"
 uv venv --quiet --allow-existing --python 3.13 "$venv"
-exec uv pip install --quiet --python "$venv/bin/python" "rcpchgrowth==4.6.5" "$@"
+exec uv pip install --quiet --python "$venv/bin/python" "rcpchgrowth==4.6.6" "$@"

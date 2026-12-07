@@ -53,6 +53,9 @@ pub struct Args {
 pub fn run(context: &Context, args: &Args) -> anyhow::Result<ExitCode> {
     let dir = paths::reference_dir(context.data_dir.as_deref())?;
     let store = ReferenceStore::standard(Some(&dir.path))?;
+    for (file, old) in store.superseded() {
+        super::data::warn_superseded_in_use(file.source, old, &file.location());
+    }
     if !crate::server::uk_who_ready(&store) {
         eprintln!(
             "warning: UK-WHO tables are not all present in {} ({}); calculations will return 503. \

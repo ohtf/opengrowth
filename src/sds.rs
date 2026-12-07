@@ -167,6 +167,10 @@ fn who_sds(observation: f64, lms: &Lms) -> f64 {
 /// `youngest_at_boundary` selects the younger table at a join between two
 /// segments, so a chart line runs right up to the join.
 ///
+/// At one of a placeholder's row ages ([`ReferenceData::placeholder_ages`])
+/// the measurement is `None` too: upstream finds the row, fails on its empty
+/// values within `measurement_from_sds`, and returns `None`.
+///
 /// # Errors
 ///
 /// As for [`sds_for_measurement`], when there is no reference data at this age.
@@ -180,7 +184,7 @@ pub fn measurement_from_sds(
     youngest_at_boundary: bool,
 ) -> Result<(Option<PyFloat>, TableId), CalcError> {
     let definition = references::definition(reference);
-    let (table_id, lms, lookup) = lms_for_age(
+    let found = lms_for_age(
         data,
         definition,
         age,
@@ -189,7 +193,17 @@ pub fn measurement_from_sds(
         youngest_at_boundary,
         Interpolation::CubicWherePossible,
         || Ok(()),
-    )?;
+    );
+    let (table_id, lms, lookup) = match found {
+        Err(CalcError::Data(DataError::MissingMeasurement { table, .. }))
+            if data
+                .placeholder_ages(table, method, sex)
+                .is_some_and(|ages| ages.contains(&age)) =>
+        {
+            return Ok((None, table));
+        }
+        other => other?,
+    };
     let z = requested_sds.value();
     if definition.sds.method == SdsMethod::CdcExtendedBmi && method == MeasurementMethod::Bmi {
         let sigma = lms.sigma.ok_or(CalcError::MissingSigma)?;

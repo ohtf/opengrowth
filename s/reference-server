@@ -14,8 +14,8 @@ fi
 git -C "$root/src" fetch --quiet origin "$commit"
 git -C "$root/src" -c advice.detachedHead=false checkout --quiet --force "$commit"
 uv venv --quiet --allow-existing --python 3.13 "$root/venv"
-# The server pins rcpchgrowth 4.6.4; 4.6.5 differs only in _build_info.py, so the
-# goldens use one engine version throughout (conformance/README.md).
+# The server pins rcpchgrowth 4.6.4. The goldens use 4.6.6 throughout, the version
+# opengrowth matches; how it differs from 4.6.4 is in conformance/README.md.
 exec uv pip install --quiet --python "$root/venv/bin/python" \
   "fastapi[all]==0.116.1" "uvicorn[standard]==0.35.0" "pydantic==2.11.7" \
-  "gunicorn==23.0.0" "rcpchgrowth==4.6.5" "$@"
+  "gunicorn==23.0.0" "rcpchgrowth==4.6.6" "$@"

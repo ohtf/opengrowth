@@ -3,7 +3,7 @@
  "command": "s/goldens",
  "description": "CORS responses from the pinned server, as pinned and with allow_credentials=False in front of authorisation (Q8).",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": "0.116.1",
@@ -270,7 +270,7 @@
      "access-control-allow-credentials": "true",
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    },
    "resolved": {
     "status": 200,
@@ -278,7 +278,7 @@
      "access-control-allow-origin": "*",
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    }
   },
   {
@@ -299,7 +299,7 @@
      "vary": "Origin",
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    },
    "resolved": {
     "status": 200,
@@ -308,7 +308,7 @@
      "vary": "Origin",
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    }
   },
   {
@@ -406,14 +406,14 @@
     "headers": {
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    },
    "resolved": {
     "status": 200,
     "headers": {
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    }
   },
   {
@@ -666,7 +666,7 @@
      "access-control-allow-credentials": "true",
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    },
    "resolved": {
     "status": 200,
@@ -674,7 +674,7 @@
      "access-control-allow-origin": "*",
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    }
   },
   {
@@ -696,7 +696,7 @@
      "vary": "Origin",
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    },
    "resolved": {
     "status": 200,
@@ -705,7 +705,7 @@
      "vary": "Origin",
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    }
   },
   {
@@ -802,14 +802,14 @@
     "headers": {
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    },
    "resolved": {
     "status": 200,
     "headers": {
      "content-type": "application/json"
     },
-    "body_sha256": "dc8ff1bb72e4ba9b41602883f054763d8fa94625f2bfc9174e22d1a412b94b6f"
+    "body_sha256": "ea1e21084b6d0b1bcbbe184476432eaa84409f19cb2f8375ca1ecaad8e1e21fe"
    }
   },
   {

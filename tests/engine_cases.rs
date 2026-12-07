@@ -4,7 +4,7 @@
 #![cfg(feature = "embedded-data")]
 
 //! The engine conformance cases (`conformance/expected/engine-*.json`):
-//! rcpchgrowth 4.6.5's own values at every boundary each reference defines,
+//! rcpchgrowth 4.6.6's own values at every boundary each reference defines,
 //! compared with opengrowth's engine directly, not through the HTTP API.
 //! Every value must be identical, floats to the last bit.
 

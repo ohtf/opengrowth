@@ -284,14 +284,36 @@ pub struct ChartCase {
 pub const STALE_CHART_FILES: (&str, &str) = (
     "every named-format chart",
     "upstream serves chart files last regenerated on 2025-01-11, which differ from its own engine; \
-     opengrowth calculates them with rcpchgrowth 4.6.5",
+     opengrowth calculates them with rcpchgrowth 4.6.6",
 );
 
+/// Which of a reference's named-format charts upstream serves from stale
+/// files ([`STALE_CHART_FILES`]).
+#[derive(Debug, Clone, Copy)]
+pub enum StaleFiles {
+    /// Every one.
+    All,
+    /// Those for one measurement method, named as in the request.
+    Method(&'static str),
+    /// None: the stored files are current.
+    None,
+}
+
+impl StaleFiles {
+    fn includes(self, case_name: &str) -> bool {
+        match self {
+            Self::All => true,
+            Self::Method(method) => case_name.ends_with(&format!(" {method}")),
+            Self::None => false,
+        }
+    }
+}
+
 /// Replays a reference's chart golden and fails on any difference outside
-/// provenance. With `stale_files`, also checks that that known difference
-/// still holds: every named-format response from the unmodified server
-/// differs from 4.6.5's. Without it, none may: the stored files are current.
-pub async fn check_chart_golden(golden_file: &str, known: &[(&str, &str)], stale_files: bool) {
+/// provenance. Also checks that [`STALE_CHART_FILES`] holds exactly as
+/// `stale` says: those named-format responses from the unmodified server
+/// differ from the pinned engine's, and every other one matches.
+pub async fn check_chart_golden(golden_file: &str, known: &[(&str, &str)], stale: StaleFiles) {
     use std::sync::Arc;
 
     use opengrowth::server::{AppState, router};
@@ -326,34 +348,33 @@ pub async fn check_chart_golden(golden_file: &str, known: &[(&str, &str)], stale
         }
         // Only responses the route serves from its files can be stale; the
         // others are errors, identical either way.
-        if let Some(stale) = chart_case
+        if let Some(stored) = chart_case
             .stale_masked_sha256
             .as_ref()
             .filter(|_| case.status == 200)
         {
             named += 1;
-            if *stale != case.masked_sha256 {
-                stale_differs += 1;
+            let differs = *stored != case.masked_sha256;
+            stale_differs += usize::from(differs);
+            match (stale.includes(&case.name), differs) {
+                (true, false) => failures.push(format!(
+                    "{}: listed as stale ({}), but the stored file matches",
+                    case.name, STALE_CHART_FILES.1
+                )),
+                (false, true) => failures.push(format!(
+                    "{}: the stored file differs from the pinned engine's, which is not a listed difference",
+                    case.name
+                )),
+                _ => {}
             }
         }
     }
     eprintln!(
-        "{} cases; {} differ. Upstream's stored chart files differ from rcpchgrowth 4.6.5 for {stale_differs} of {named} named formats.",
+        "{} cases; {} differ. Upstream's stored chart files differ from the pinned rcpchgrowth for {stale_differs} of {named} named formats.",
         golden.cases.len(),
         failures.len()
     );
     assert_eq!(seen, known.len(), "a known difference has no case");
-    let (name, reason) = STALE_CHART_FILES;
-    if stale_files && stale_differs != named {
-        failures.push(format!(
-            "{name} is listed as a known difference ({reason}), but only {stale_differs} of {named} differ"
-        ));
-    }
-    if !stale_files && stale_differs != 0 {
-        failures.push(format!(
-            "{stale_differs} of {named} stored chart files differ from 4.6.5, which is not a listed difference"
-        ));
-    }
     assert_no_failures(&failures, golden.cases.len());
 }
 

@@ -10,7 +10,7 @@ opengrowth or to the Open Health Technology Foundation. A licence
 application to UKRI is pending.
 
 These files are copied unmodified from the rcpchgrowth Python package
-(version 4.6.5, published on PyPI by the Royal College of Paediatrics and
+(version 4.6.6, published on PyPI by the Royal College of Paediatrics and
 Child Health), where they are already publicly distributed. They are
 included in opengrowth, and embedded in its release binaries, for pre-alpha
 research and development only, by decision of the project maintainer

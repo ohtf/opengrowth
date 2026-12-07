@@ -15,6 +15,11 @@ EXPECTED = ROOT / "conformance" / "expected"
 INDEPENDENT = ROOT / "conformance" / "independent"
 
 
+def rcpchgrowth_version() -> str:
+    """The installed rcpchgrowth version, which golden descriptions name."""
+    return importlib.metadata.version("rcpchgrowth")
+
+
 def environment() -> dict:
     """Versions that determine the golden values, recorded with every golden."""
     versions = {}

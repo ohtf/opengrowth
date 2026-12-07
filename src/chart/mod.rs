@@ -20,9 +20,12 @@
 //!   collection (upstream's builders for those never use Cole's rounding),
 //!   uses the exact inverse normal.
 //! - At a join between segments, the line for the younger segment is
-//!   calculated from the younger table, so it reaches the join. The test for
-//!   the 42-week join compares against the literal `0.038329911`, which is
-//!   just below the 42-week threshold, so that point stays in UK90 preterm.
+//!   calculated from the younger table, so it reaches the join, and the
+//!   older segment's line starts there from its own table. Since
+//!   `rcpchgrowth` 4.6.6 the grids hold the exact gestational ages, so the
+//!   UK-WHO join is at exactly 42 weeks. The WHO and CDC infant segments
+//!   still test for the earlier rounded `0.038329911`, which no grid age now
+//!   equals; that changes none of their points.
 //! - The requested SDS is rounded to 4 decimal places before use, ages and
 //!   measurements are rounded to 4 places, and the line's SDS to 2.
 //! - That rounding is NumPy's wherever the upstream value is a NumPy float

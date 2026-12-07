@@ -13,7 +13,9 @@
 //!
 //! Either way, the bytes must match the SHA-256 digest in
 //! [`manifest::MANIFEST`] and pass the [`crate::LmsTable`] invariants, or the
-//! table is refused.
+//! table is refused. A file matching a superseded digest loads too, and the
+//! store reports it ([`ReferenceStore::superseded`]) so that callers can
+//! warn; import never copies one.
 
 pub mod manifest;
 mod parse;
@@ -28,7 +30,7 @@ use crate::provenance::TableUsed;
 use crate::{DataError, LmsTable, MeasurementMethod, ReferenceData, Sex, TableId};
 use sha2::{Digest, Sha256};
 
-pub use manifest::{MANIFEST, TableSource, Terms};
+pub use manifest::{MANIFEST, Superseded, TableSource, TableVersion, Terms};
 
 /// A reference-data file could not be used.
 #[derive(Debug, thiserror::Error)]
@@ -72,6 +74,8 @@ pub enum FileState {
     Missing,
     /// Present and matches the manifest digest.
     Verified,
+    /// Present and matches a superseded digest. It will be used, with a warning.
+    Superseded(&'static Superseded),
     /// Present but its digest differs. It will not be used.
     ChecksumMismatch {
         /// Digest of the file found.
@@ -109,10 +113,10 @@ pub fn inspect(dir: &Path) -> Vec<FileStatus> {
                 },
                 Ok(bytes) => {
                     let actual = sha256_hex(&bytes);
-                    if actual == source.sha256 {
-                        FileState::Verified
-                    } else {
-                        FileState::ChecksumMismatch { actual }
+                    match source.version(&actual) {
+                        Some(TableVersion::Current) => FileState::Verified,
+                        Some(TableVersion::Superseded(old)) => FileState::Superseded(old),
+                        None => FileState::ChecksumMismatch { actual },
                     }
                 }
             };
@@ -150,8 +154,27 @@ impl Origin {
 pub struct LoadedFile {
     /// The manifest entry it matched.
     pub source: &'static TableSource,
+    /// Which version of the table it is.
+    pub version: TableVersion,
     /// Where it was loaded from.
     pub origin: Origin,
+}
+
+impl LoadedFile {
+    /// The digest of the file that was loaded.
+    #[must_use]
+    pub const fn sha256(&self) -> &'static str {
+        self.source.sha256_of(self.version)
+    }
+
+    /// Where it was loaded from: the file, or its path in `data/` if embedded.
+    #[must_use]
+    pub fn location(&self) -> String {
+        match &self.origin {
+            Origin::Embedded => format!("embedded:data/{}", self.source.file),
+            Origin::Imported(path) => path.display().to_string(),
+        }
+    }
 }
 
 /// The embedded copy of a manifest file, if this build embeds it.
@@ -193,6 +216,7 @@ pub fn embedded_bytes(id: TableId) -> Option<&'static [u8]> {
 #[derive(Debug, Default)]
 pub struct ReferenceStore {
     tables: BTreeMap<parse::TableKey, LmsTable>,
+    placeholders: BTreeMap<parse::TableKey, Vec<f64>>,
     loaded: Vec<LoadedFile>,
 }
 
@@ -214,11 +238,8 @@ impl ReferenceStore {
         for source in MANIFEST {
             if let Some(bytes) = embedded_bytes(source.id) {
                 let label = PathBuf::from(format!("embedded:data/{}", source.file));
-                store.insert(
-                    source,
-                    Origin::Embedded,
-                    verify_and_parse(source, &label, bytes)?,
-                );
+                let (version, parsed) = verify_and_parse(source, &label, bytes)?;
+                store.insert(source, version, Origin::Embedded, parsed);
             }
         }
         Ok(store)
@@ -250,7 +271,8 @@ impl ReferenceStore {
     }
 
     /// Adds the verified files present in `dir`, each replacing any table
-    /// already loaded with the same identity.
+    /// already loaded with the same identity. A superseded version replaces
+    /// it too, as the deployment chose it; [`Self::superseded`] reports it.
     ///
     /// # Errors
     ///
@@ -265,19 +287,32 @@ impl ReferenceStore {
                 Err(source) => return Err(LoadError::Io { path, source }),
                 Ok(bytes) => bytes,
             };
-            found.push((source, verify_and_parse(source, &path, &bytes)?, path));
+            let (version, parsed) = verify_and_parse(source, &path, &bytes)?;
+            found.push((source, version, parsed, path));
         }
-        for (source, tables, path) in found {
-            self.insert(source, Origin::Imported(path), tables);
+        for (source, version, parsed, path) in found {
+            self.insert(source, version, Origin::Imported(path), parsed);
         }
         Ok(self)
     }
 
-    fn insert(&mut self, source: &'static TableSource, origin: Origin, tables: Vec<parse::Keyed>) {
+    fn insert(
+        &mut self,
+        source: &'static TableSource,
+        version: TableVersion,
+        origin: Origin,
+        parsed: parse::Parsed,
+    ) {
         self.tables.retain(|(id, _, _), _| *id != source.id);
+        self.placeholders.retain(|(id, _, _), _| *id != source.id);
         self.loaded.retain(|f| f.source.id != source.id);
-        self.tables.extend(tables);
-        self.loaded.push(LoadedFile { source, origin });
+        self.tables.extend(parsed.tables);
+        self.placeholders.extend(parsed.placeholders);
+        self.loaded.push(LoadedFile {
+            source,
+            version,
+            origin,
+        });
         self.loaded.sort_by_key(|f| f.source.id);
     }
 
@@ -287,21 +322,30 @@ impl ReferenceStore {
         &self.loaded
     }
 
+    /// The loaded files that are superseded versions of their tables, which
+    /// callers should warn about.
+    pub fn superseded(&self) -> impl Iterator<Item = (&LoadedFile, &'static Superseded)> {
+        self.loaded.iter().filter_map(|file| match file.version {
+            TableVersion::Superseded(old) => Some((file, old)),
+            TableVersion::Current => None,
+        })
+    }
+
     /// The loaded file that provides `id`, if any.
     #[must_use]
     pub fn file_for(&self, id: TableId) -> Option<&LoadedFile> {
         self.loaded.iter().find(|f| f.source.id == id)
     }
 
-    /// How provenance reports `id`: the file it was loaded from, its
-    /// checksum, and whether it was embedded or imported. `None` if it is
-    /// not loaded.
+    /// How provenance reports `id`: the file it was loaded from, the
+    /// checksum of the version loaded, and whether it was embedded or
+    /// imported. `None` if it is not loaded.
     #[must_use]
     pub fn table_used(&self, id: TableId) -> Option<TableUsed> {
         self.file_for(id).map(|file| TableUsed {
             table: file.source.id.as_str(),
             file: file.source.file,
-            sha256: file.source.sha256,
+            sha256: file.sha256(),
             source: file.origin.label(),
         })
     }
@@ -327,6 +371,10 @@ impl ReferenceData for ReferenceStore {
             Err(DataError::Unavailable { table: id })
         }
     }
+
+    fn placeholder_ages(&self, id: TableId, method: MeasurementMethod, sex: Sex) -> Option<&[f64]> {
+        self.placeholders.get(&(id, method, sex)).map(Vec::as_slice)
+    }
 }
 
 /// What import did with one manifest file.
@@ -336,6 +384,9 @@ pub enum ImportAction {
     Imported,
     /// Already present at the destination with the right checksum.
     AlreadyPresent,
+    /// A superseded version, so not imported: import never puts an older
+    /// version in place of the current one. The destination is unchanged.
+    Superseded(&'static Superseded),
     /// Not found in the source directory.
     NotInSource,
 }
@@ -354,7 +405,9 @@ pub struct ImportOutcome {
 /// Every file found in `from` is fully verified (checksum and format) before
 /// anything is written, so a bad file aborts the whole import. Each file is
 /// written to a temporary name beside its destination and renamed into
-/// place, so an interrupted import never leaves a partial table.
+/// place, so an interrupted import never leaves a partial table. A
+/// superseded version is verified but not copied, so an import can never
+/// replace a current table, embedded or imported, with an older one.
 ///
 /// # Errors
 ///
@@ -370,10 +423,13 @@ pub fn import(from: &Path, to: &Path) -> Result<Vec<ImportOutcome>, LoadError> {
                 action: ImportAction::NotInSource,
             }),
             Err(e) => return Err(LoadError::Io { path, source: e }),
-            Ok(bytes) => {
-                verify_and_parse(source, &path, &bytes)?;
-                verified.push((source, bytes));
-            }
+            Ok(bytes) => match verify_and_parse(source, &path, &bytes)?.0 {
+                TableVersion::Current => verified.push((source, bytes)),
+                TableVersion::Superseded(old) => outcomes.push(ImportOutcome {
+                    source,
+                    action: ImportAction::Superseded(old),
+                }),
+            },
         }
     }
 
@@ -396,23 +452,26 @@ pub fn import(from: &Path, to: &Path) -> Result<Vec<ImportOutcome>, LoadError> {
     Ok(outcomes)
 }
 
+/// Checks `bytes` against the current and superseded digests of `source`,
+/// then parses them. Returns which version they are.
 fn verify_and_parse(
     source: &'static TableSource,
     path: &Path,
     bytes: &[u8],
-) -> Result<Vec<parse::Keyed>, LoadError> {
+) -> Result<(TableVersion, parse::Parsed), LoadError> {
     let actual = sha256_hex(bytes);
-    if actual != source.sha256 {
+    let Some(version) = source.version(&actual) else {
         return Err(LoadError::Checksum {
             path: path.to_owned(),
             expected: source.sha256,
             actual,
         });
-    }
-    parse::tables(source.id, bytes).map_err(|message| LoadError::Format {
+    };
+    let parsed = parse::tables(source.id, bytes).map_err(|message| LoadError::Format {
         path: path.to_owned(),
         message,
-    })
+    })?;
+    Ok((version, parsed))
 }
 
 fn write_atomically(dest: &Path, bytes: &[u8]) -> Result<(), LoadError> {
@@ -534,9 +593,134 @@ mod tests {
         assert!(store.loaded().iter().all(|f| f.origin == Origin::Embedded));
         assert!(
             store
+                .loaded()
+                .iter()
+                .all(|f| f.version == TableVersion::Current),
+            "a build embeds only current versions"
+        );
+        assert!(
+            store
                 .table(TableId::Uk90Child, MeasurementMethod::Height, Sex::Female)
                 .is_ok()
         );
+    }
+
+    const WHO_CHILD: &str = "who/who_children.json";
+
+    fn current_who_child() -> Vec<u8> {
+        fs::read(
+            Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("data")
+                .join(WHO_CHILD),
+        )
+        .unwrap()
+    }
+
+    /// The WHO 2006 child table as `rcpchgrowth` 4.6.5 shipped it: the
+    /// current file with the girls' height row at day 1827 given back the
+    /// boys' values. Its digest proves the reconstruction exact.
+    fn superseded_who_child() -> (Vec<u8>, &'static Superseded) {
+        let current = String::from_utf8(current_who_child()).unwrap();
+        let corrected = "\"M\": 109.4362,\n          \"S\": 0.04347";
+        assert_eq!(current.matches(corrected).count(), 1);
+        let old = current
+            .replace(corrected, "\"M\": 109.9773,\n          \"S\": 0.04214")
+            .into_bytes();
+        let superseded = &manifest::source(TableId::Who2006Child).superseded[0];
+        assert_eq!(sha256_hex(&old), superseded.sha256);
+        (old, superseded)
+    }
+
+    fn write_file(dir: &Path, file: &str, bytes: &[u8]) {
+        let path = dir.join(file);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, bytes).unwrap();
+    }
+
+    fn state_of(dir: &Path, id: TableId) -> FileState {
+        inspect(dir)
+            .into_iter()
+            .find(|s| s.source.id == id)
+            .unwrap()
+            .state
+    }
+
+    #[test]
+    fn a_superseded_file_loads_with_its_own_values_and_digest_and_is_reported() {
+        let dir = scratch("superseded-load");
+        let (old, superseded) = superseded_who_child();
+        write_file(&dir, WHO_CHILD, &old);
+
+        assert_eq!(
+            state_of(&dir, TableId::Who2006Child),
+            FileState::Superseded(superseded)
+        );
+        let store = ReferenceStore::load_dir(&dir).unwrap();
+        let reported: Vec<_> = store
+            .superseded()
+            .map(|(file, old)| (file.source.id, old.sha256))
+            .collect();
+        assert_eq!(reported, [(TableId::Who2006Child, superseded.sha256)]);
+        assert_eq!(
+            store.table_used(TableId::Who2006Child).unwrap().sha256,
+            superseded.sha256,
+            "provenance names the version actually read"
+        );
+        let girls = store
+            .table(
+                TableId::Who2006Child,
+                MeasurementMethod::Height,
+                Sex::Female,
+            )
+            .unwrap();
+        let day_1827 = girls.points().iter().find(|p| p.age == 5.0021).unwrap();
+        assert_eq!((day_1827.m, day_1827.s), (109.9773, 0.04214));
+    }
+
+    #[cfg(feature = "embedded-data")]
+    #[test]
+    fn a_superseded_directory_file_still_replaces_the_embedded_table() {
+        let dir = scratch("superseded-overlay");
+        let (old, superseded) = superseded_who_child();
+        write_file(&dir, WHO_CHILD, &old);
+        let store = ReferenceStore::standard(Some(&dir)).unwrap();
+        let file = store.file_for(TableId::Who2006Child).unwrap();
+        assert_eq!(file.version, TableVersion::Superseded(superseded));
+        assert!(matches!(file.origin, Origin::Imported(_)));
+        assert_eq!(store.superseded().count(), 1);
+    }
+
+    #[test]
+    fn import_never_puts_a_superseded_version_in_place_of_a_current_one() {
+        let (old, superseded) = superseded_who_child();
+        let old_source = scratch("superseded-old-src");
+        write_file(&old_source, WHO_CHILD, &old);
+        let new_source = scratch("superseded-new-src");
+        write_file(&new_source, WHO_CHILD, &current_who_child());
+        let dest = scratch("superseded-dest");
+        let action = |outcomes: Vec<ImportOutcome>| {
+            outcomes
+                .into_iter()
+                .find(|o| o.source.id == TableId::Who2006Child)
+                .unwrap()
+                .action
+        };
+
+        // Into an empty directory: verified, reported, not copied.
+        let outcome = action(import(&old_source, &dest).unwrap());
+        assert_eq!(outcome, ImportAction::Superseded(superseded));
+        assert_eq!(state_of(&dest, TableId::Who2006Child), FileState::Missing);
+
+        // Over a superseded copy, imported before an upgrade: replaced.
+        write_file(&dest, WHO_CHILD, &old);
+        let outcome = action(import(&new_source, &dest).unwrap());
+        assert_eq!(outcome, ImportAction::Imported);
+        assert_eq!(state_of(&dest, TableId::Who2006Child), FileState::Verified);
+
+        // Over a current copy: left alone.
+        let outcome = action(import(&old_source, &dest).unwrap());
+        assert_eq!(outcome, ImportAction::Superseded(superseded));
+        assert_eq!(state_of(&dest, TableId::Who2006Child), FileState::Verified);
     }
 
     #[cfg(feature = "embedded-data")]

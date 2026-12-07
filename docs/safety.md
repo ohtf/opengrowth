@@ -21,6 +21,10 @@ opengrowth is pre-alpha:
 - Every reference table is verified against its recorded checksum before use. A table that does not match is refused, and opengrowth never substitutes another reference.
 - Every result names the reference it was calculated against, so that a chart can confirm it is drawn from the same one.
 
+## Corrections
+
+opengrowth 0.1.0 calculates a girl's height against the WHO reference at exactly 1,827 days of age from the boys' values, because a row of the WHO table it copied held them: a girl of 100.0 cm gets SDS -2.1529, where WHO's table gives -1.9836. The centile lines of its WHO girls' height chart are up to 0.24 cm too high at 5 years for the same reason. Versions after 0.1.0 use the corrected table ([hazard 2](https://github.com/ohtf/opengrowth/issues/2), [Reference tables](background/reference-data.md#corrected-tables)).
+
 ## If you deploy opengrowth
 
 Once opengrowth can be used clinically, an organisation that deploys it will be responsible for its own deployment: its configuration and security, independent technical and clinical assurance, and clinical safety under DCB0160, with a clinical safety officer. Its safety case is its own; opengrowth's covers only opengrowth.

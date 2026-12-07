@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Print a directory holding rcpchgrowth 4.6.5's own reference tables, downloading
+# Print a directory holding rcpchgrowth 4.6.6's own reference tables, downloading
 # the package from PyPI on first use. CI checks every file in data/ against it.
 set -euo pipefail
-version=4.6.5
+version=4.6.6
 cache="${OPENGROWTH_REFERENCE_TABLES:-$HOME/.cache/opengrowth/reference-tables/rcpchgrowth-$version}"
 if [[ ! -d "$cache/rcpchgrowth/data_tables" ]]; then
   download="$(mktemp -d)"

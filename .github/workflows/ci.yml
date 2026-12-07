@@ -39,8 +39,8 @@ jobs:
       - run: cargo test --release
       - run: cargo test --no-default-features
       # Every file in data/ must be byte-identical to the same file in the
-      # rcpchgrowth 4.6.5 wheel on PyPI, as NOTICE.md says it is.
-      - name: Embedded tables are rcpchgrowth 4.6.5's own
+      # rcpchgrowth 4.6.6 wheel on PyPI, as NOTICE.md says it is.
+      - name: Embedded tables are rcpchgrowth 4.6.6's own
         run: |
           upstream="$(s/reference-tables)"
           cd data && find . -name '*.json' -print0 | xargs -0 -I{} cmp {} "$upstream/{}"

@@ -10,5 +10,10 @@ mod common;
 
 #[tokio::test]
 async fn turner_chart_coordinates_match_fastapi_byte_for_byte() {
-    common::http::check_chart_golden("expected/http-turner-charts.json", &[], false).await;
+    common::http::check_chart_golden(
+        "expected/http-turner-charts.json",
+        &[],
+        common::http::StaleFiles::None,
+    )
+    .await;
 }

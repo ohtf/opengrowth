@@ -31,7 +31,7 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Open Health Technology Foundation contributors", "Royal College of Paediatrics and Child Health"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
-# Embedded reference tables, copied unmodified from rcpchgrowth 4.6.5.
+# Embedded reference tables, copied unmodified from rcpchgrowth 4.6.6.
 # Their own terms apply, not the code licence. See NOTICE.md and Q1.
 [[annotations]]
 path = ["data/uk90_preterm.json", "data/uk90_child.json"]

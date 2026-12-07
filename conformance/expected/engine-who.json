@@ -1,9 +1,9 @@
 {
  "generator": "conformance/generators/engine_cases.py",
  "command": "s/goldens",
- "description": "rcpchgrowth 4.6.5 at every boundary who's rules define: sds_for_measurement and centile at whole-day ages (sds), and the Measurement class from dates and gestation (measurement).",
+ "description": "rcpchgrowth 4.6.6 at every boundary who's rules define: sds_for_measurement and centile at whole-day ages (sds), and the Measurement class from dates and gestation (measurement).",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": null,
@@ -2214,11 +2214,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 99.78
+     "observation_value": 98.97
     },
     "expected": {
-     "sds": -2.200328943836656,
-     "centile": 1.3891782586359926,
+     "sds": -2.2000795530705313,
+     "centile": 1.3900625647658926,
      "table": "who/who_children.json"
     }
    },
@@ -2230,11 +2230,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 116.0
+     "observation_value": 115.62
     },
     "expected": {
-     "sds": 1.2995519529723583,
-     "centile": 90.31227118632903,
+     "sds": 1.299884575134965,
+     "centile": 90.31797337337187,
      "table": "who/who_children.json"
     }
    },
@@ -16954,11 +16954,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 77.536
+     "observation_value": 76.136
     },
     "expected": {
-     "sds": -7.000042301951314,
-     "centile": 1.2794261845939088e-10,
+     "sds": -6.9999702980221405,
+     "centile": 1.2800838913565827e-10,
      "table": "who/who_children.json"
     }
    },
@@ -16970,11 +16970,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 86.805
+     "observation_value": 85.65
     },
     "expected": {
-     "sds": -5.00001788564288,
-     "centile": 2.8662498213384696e-05,
+     "sds": -5.0000508556349255,
+     "centile": 2.8657597342627375e-05,
      "table": "who/who_children.json"
     }
    },
@@ -16986,11 +16986,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 91.439
+     "observation_value": 90.407
     },
     "expected": {
-     "sds": -4.000113565309162,
-     "centile": 0.0031656046813703783,
+     "sds": -4.000091134441322,
+     "centile": 0.0031659047513059786,
      "table": "who/who_children.json"
     }
    },
@@ -17002,11 +17002,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 93.757
+     "observation_value": 92.786
     },
     "expected": {
-     "sds": -3.4999456295013105,
-     "centile": 0.023267653174373355,
+     "sds": -3.5000061698166443,
+     "centile": 0.02326236948014424,
      "table": "who/who_children.json"
     }
    },
@@ -17018,11 +17018,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 96.028
+     "observation_value": 95.117
     },
     "expected": {
-     "sds": -3.009919148819851,
-     "centile": 0.1306586203909273,
+     "sds": -3.010011191867874,
+     "centile": 0.13061903172460967,
      "table": "who/who_children.json"
     }
    },
@@ -17034,11 +17034,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 96.074
+     "observation_value": 95.165
     },
     "expected": {
-     "sds": -2.999993469334451,
-     "centile": 0.13499269748333606,
+     "sds": -2.9999212051919657,
+     "centile": 0.13502472795513468,
      "table": "who/who_children.json"
     }
    },
@@ -17050,11 +17050,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 96.12
+     "observation_value": 95.212
     },
     "expected": {
-     "sds": -2.9900677898490486,
-     "centile": 0.13945776984201425,
+     "sds": -2.990041426571807,
+     "centile": 0.13946980690414676,
      "table": "who/who_children.json"
     }
    },
@@ -17066,11 +17066,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 123.834
+     "observation_value": 123.66
     },
     "expected": {
-     "sds": 2.989938324464456,
-     "centile": 99.8604831091656,
+     "sds": 2.989957343349509,
+     "centile": 99.86049179566533,
      "table": "who/who_children.json"
     }
    },
@@ -17082,11 +17082,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 123.881
+     "observation_value": 123.708
     },
     "expected": {
-     "sds": 3.0000797795908434,
-     "centile": 99.86504554971143,
+     "sds": 3.0000473300254167,
+     "centile": 99.86503117129766,
      "table": "who/who_children.json"
     }
    },
@@ -17098,11 +17098,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 123.927
+     "observation_value": 123.755
     },
     "expected": {
-     "sds": 3.0100054590762486,
-     "centile": 99.86937850286274,
+     "sds": 3.0099271086455732,
+     "centile": 99.86934480364565,
      "table": "who/who_children.json"
     }
    },
@@ -17114,11 +17114,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 126.198
+     "observation_value": 126.086
     },
     "expected": {
-     "sds": 3.5000319397577027,
-     "centile": 99.97673987926804,
+     "sds": 3.4999220865943435,
+     "centile": 99.9767302918012,
      "table": "who/who_children.json"
     }
    },
@@ -17130,11 +17130,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 128.515
+     "observation_value": 128.465
     },
     "expected": {
-     "sds": 3.999984099924567,
-     "centile": 99.99683266301885,
+     "sds": 4.000007051219022,
+     "centile": 99.99683297018198,
      "table": "who/who_children.json"
     }
    },
@@ -17146,11 +17146,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 133.149
+     "observation_value": 133.222
     },
     "expected": {
-     "sds": 4.999888420258291,
-     "centile": 99.99997131824941,
+     "sds": 4.999966772412632,
+     "centile": 99.9999713299024,
      "table": "who/who_children.json"
     }
    },
@@ -17162,11 +17162,11 @@
      "measurement_method": "height",
      "sex": "female",
      "age": 5.002053388090349,
-     "observation_value": 142.418
+     "observation_value": 142.737
     },
     "expected": {
-     "sds": 6.9999128365667245,
-     "centile": 99.99999999987193,
+     "sds": 7.000096422855584,
+     "centile": 99.9999999998721,
      "table": "who/who_children.json"
     }
    },

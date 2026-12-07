@@ -3,7 +3,7 @@
  "command": "s/goldens",
  "description": "FastAPI fictional-child-data responses for UK-WHO, with every random draw fixed at 0.8125.",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": "0.116.1",
@@ -24,7 +24,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "63f4bd8eaedd18d159ed8045e4bf714b6aef537de3dcd5d639370eef5c3f4d50",
+   "body_sha256": "63498901d4b852ec402fe498c74d3f94a4ba1b064369282f650f1737b67520cd",
    "masked_sha256": "d0f5cb21407327f26952a8ce1245192fc8fb245095a37fb8accf0133b5c82204",
    "count": 12
   },
@@ -38,10 +38,10 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "59494091fe941083862958ca8a5d94c3049da032f117811d233f0643cb782260",
+   "body_sha256": "8de169bae5f15e4bebb51c9292eb2c0643260b8d298162fe7f3fcf1f357f1358",
    "masked_sha256": "56232b3bdccbb6c6dbf7b0191b3fdb84cd621bd17ced4d109ead8e8c880b9313",
    "count": 3,
-   "body": "[{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.5\",\"commit\":\"842463e3c19104efdc7596a4ba8bc7792733f866\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1763-04-11\",\"chronological_decimal_age\":4.0,\"corrected_decimal_age\":4.0,\"chronological_calendar_age\":\"4 years\",\"corrected_calendar_age\":\"4 years\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":102.5,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":0.0024343935799001353,\"corrected_centile\":50.0971,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":0.0024343935799001353,\"chronological_centile\":50.0971,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":4.0,\"y\":102.5,\"b\":null,\"centile\":50.0971,\"sds\":0.0024343935799001353,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.0,\"y\":102.5,\"b\":null,\"centile\":50.0971,\"sds\":0.0024343935799001353,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":4.0,\"y\":0.0024343935799001353,\"b\":null,\"centile\":50.0971,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.0,\"y\":0.0024343935799001353,\"b\":null,\"centile\":50.0971,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}},{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.5\",\"commit\":\"842463e3c19104efdc7596a4ba8bc7792733f866\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1763-06-10\",\"chronological_decimal_age\":4.164271047227926,\"corrected_decimal_age\":4.164271047227926,\"chronological_calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"corrected_calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":103.6,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":-0.005570680332673703,\"corrected_centile\":49.7778,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":-0.005570680332673703,\"chronological_centile\":49.7778,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":4.164271047227926,\"y\":103.6,\"b\":null,\"centile\":49.7778,\"sds\":-0.005570680332673703,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.164271047227926,\"y\":103.6,\"b\":null,\"centile\":49.7778,\"sds\":-0.005570680332673703,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":4.164271047227926,\"y\":-0.005570680332673703,\"b\":null,\"centile\":49.7778,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.164271047227926,\"y\":-0.005570680332673703,\"b\":null,\"centile\":49.7778,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}},{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.5\",\"commit\":\"842463e3c19104efdc7596a4ba8bc7792733f866\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1763-08-09\",\"chronological_decimal_age\":4.328542094455853,\"corrected_decimal_age\":4.328542094455853,\"chronological_calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"corrected_calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":104.8,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":0.007929543416378955,\"corrected_centile\":50.3163,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":0.007929543416378955,\"chronological_centile\":50.3163,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":4.328542094455853,\"y\":104.8,\"b\":null,\"centile\":50.3163,\"sds\":0.007929543416378955,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.328542094455853,\"y\":104.8,\"b\":null,\"centile\":50.3163,\"sds\":0.007929543416378955,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":4.328542094455853,\"y\":0.007929543416378955,\"b\":null,\"centile\":50.3163,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.328542094455853,\"y\":0.007929543416378955,\"b\":null,\"centile\":50.3163,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}}]"
+   "body": "[{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.6\",\"commit\":\"9081a158e7f8ac1681d9a86a871903feabbd7a53\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1763-04-11\",\"chronological_decimal_age\":4.0,\"corrected_decimal_age\":4.0,\"chronological_calendar_age\":\"4 years\",\"corrected_calendar_age\":\"4 years\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":102.5,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":0.0024343935799001353,\"corrected_centile\":50.0971,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":0.0024343935799001353,\"chronological_centile\":50.0971,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":4.0,\"y\":102.5,\"b\":null,\"centile\":50.0971,\"sds\":0.0024343935799001353,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.0,\"y\":102.5,\"b\":null,\"centile\":50.0971,\"sds\":0.0024343935799001353,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":4.0,\"y\":0.0024343935799001353,\"b\":null,\"centile\":50.0971,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.0,\"y\":0.0024343935799001353,\"b\":null,\"centile\":50.0971,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}},{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.6\",\"commit\":\"9081a158e7f8ac1681d9a86a871903feabbd7a53\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1763-06-10\",\"chronological_decimal_age\":4.164271047227926,\"corrected_decimal_age\":4.164271047227926,\"chronological_calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"corrected_calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":103.6,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":-0.005570680332673703,\"corrected_centile\":49.7778,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":-0.005570680332673703,\"chronological_centile\":49.7778,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":4.164271047227926,\"y\":103.6,\"b\":null,\"centile\":49.7778,\"sds\":-0.005570680332673703,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.164271047227926,\"y\":103.6,\"b\":null,\"centile\":49.7778,\"sds\":-0.005570680332673703,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":4.164271047227926,\"y\":-0.005570680332673703,\"b\":null,\"centile\":49.7778,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.164271047227926,\"y\":-0.005570680332673703,\"b\":null,\"centile\":49.7778,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years, 1 month, 4 weeks and 2 days\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}},{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.6\",\"commit\":\"9081a158e7f8ac1681d9a86a871903feabbd7a53\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1763-08-09\",\"chronological_decimal_age\":4.328542094455853,\"corrected_decimal_age\":4.328542094455853,\"chronological_calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"corrected_calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":104.8,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":0.007929543416378955,\"corrected_centile\":50.3163,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":0.007929543416378955,\"chronological_centile\":50.3163,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":4.328542094455853,\"y\":104.8,\"b\":null,\"centile\":50.3163,\"sds\":0.007929543416378955,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.328542094455853,\"y\":104.8,\"b\":null,\"centile\":50.3163,\"sds\":0.007929543416378955,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":4.328542094455853,\"y\":0.007929543416378955,\"b\":null,\"centile\":50.3163,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":4.328542094455853,\"y\":0.007929543416378955,\"b\":null,\"centile\":50.3163,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"4 years, 3 months, 4 weeks and 1 day\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}}]"
   },
   {
    "name": "weight infant monthly",
@@ -53,7 +53,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "a15f01662cd6cb83d7560bde28d66afec366022a0a0e32bad59dc520add5fe82",
+   "body_sha256": "9cafbbd0fc8f77f276a91addc6ae52de0efc0d98186c3003fc59165fe008fe11",
    "masked_sha256": "e1a1c35d158ef4fc89bb9e96c951f85d68e981dbcd4054c178466c603257404f",
    "count": 24
   },
@@ -67,7 +67,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "3aee4e32fa86397ef0feeb8aff660104f4afbffa642ad95ef3065d8c98999db5",
+   "body_sha256": "6eefa00a05e9a7d4d3d8f5182950921ddeebc93774cb62d7dba4d490593f91a4",
    "masked_sha256": "aca00ad51c407c7f0ee9c446c849554d6242dbd97bb87e752b0f2d4d506eeb0f",
    "count": 10
   },
@@ -81,7 +81,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "3e034674511cc9197f42024e0aa6456b5dae3be68c0a05a6ccf9aeaab64b2bf1",
+   "body_sha256": "cb9d1eaeb0df61d895dfe579df75491ccab140fac50e7f6ac84f69d5bf1db7c4",
    "masked_sha256": "5b0b504491150df85d5078c3eedeb44c1ee844df0266a2acc3b2ca463abcf8bd",
    "count": 13
   },
@@ -95,7 +95,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "dc4b7109952443bcd2c74303cbf289e28e6ff30f4e189eaec13bdaea34592928",
+   "body_sha256": "3bc8719c75f28cf5e73584ddfb74a42484dc1a4dfda08fd3aa5e190cada37718",
    "masked_sha256": "273b830945bfc0bd502979549def7c0f7a6b5bee77981e81f18eeb2e0abd5b72",
    "count": 12
   },
@@ -109,7 +109,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "00c9f389de4e004d45b30363e92c6e4d216bba78ec4ba99dc6639d3f29db94be",
+   "body_sha256": "541af5e3d854ac4a50da9a8960906e32d54cf93f45eb11b7145c57b0d848a84e",
    "masked_sha256": "fdcf62835c853ace2db8bb16be5a8fd843b7c8852abf5b065ec20d0b9d124c4d",
    "count": 32
   },
@@ -123,7 +123,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "2421cecb66b00766e6047190a6daeab276e3dc744f520160ccadb6c2f5944503",
+   "body_sha256": "edc33e728d30eb312ea7b4da02f6d99c93134b2d706e2d500ef7bff15100a5dc",
    "masked_sha256": "ccc6ea6d158d7ea567bd9fcff7cdd75a404a0c897d9ce72599dc1579c5d9b057",
    "count": 12
   },
@@ -150,7 +150,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "83534179f25ddaf61c2c22177cffed59a1dc95206c628e44a77f086d28f363ed",
+   "body_sha256": "69ed082331b4e8d3afb8114844985e57001cf1837bbde2cdb32a1ea344d4cd03",
    "masked_sha256": "aa43100555e48171f5586982d10372ba467dc37d179f9aae8ef1c7290789fca6",
    "count": 16
   },
@@ -164,7 +164,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "341b625bb3e2740dae54ea3c8c7c2ecc80d091db3090e6b4f20f659e67a52ad3",
+   "body_sha256": "90c9e45e8425781865d974d65e7cc206e86da08d4a5d3bdcfb5e16fc5d686f98",
    "masked_sha256": "5d3482ac74d97ed412d143730c1a93d84fd693b78f1e4e64fce83abdfb33263a",
    "count": 12
   },
@@ -178,7 +178,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "8f2c553e5b0e19edaa7f1dcba5a5498767be798b1f1b9a8a283bec15b584593b",
+   "body_sha256": "f91a0274c505b063b66f7fb13d895a448a7e262411418792ff27b83f6e41c5f1",
    "masked_sha256": "d853957d5898e1127af0aacc338f0dea070d3fc46a90d68d0d0b294942501986",
    "count": 12
   },
@@ -192,7 +192,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "daf02cdf36fd759e6ab47aba980895d113ccaf42a15f2df800896fe2cc55b91c",
+   "body_sha256": "a31c12cd88be65160a409deef9f1f7a33642e012b5cf23948b64956785cfabc6",
    "masked_sha256": "37447809423f1c9d09c917541df69882441915e8ccd7406e2e79cdb040e4c1c3",
    "count": 12
   },
@@ -206,7 +206,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "43a62aa0e00280eb66127e4e687f2faa7f6f2f2e8df90bf6c46c93f3ce17ef6c",
+   "body_sha256": "1d83ff53f917b4a78ad7619f9565394369bc4dd494505774926ac924d70dc73d",
    "masked_sha256": "0366b69fff3801e0e8f739992d5f8dd3e8d7d15f9e948881fa14996afce95b4a",
    "count": 12
   },
@@ -220,7 +220,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "2361197a347c58de450488a97c93ba80b840706637a13a73fd84baa4a735a908",
+   "body_sha256": "82bdfc88dc1eba6fd404612f341641f293d0c6f85e7279e4eb3572470f630e98",
    "masked_sha256": "ffa1ad4d6e7031cb848f888d6180f3b3678c50de75ddc1d90375b323dd53f9d3",
    "count": 8
   },
@@ -234,7 +234,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "422bcb95329e15da4941bcdf3c00e5f999101160f570de0d8eb8091e79c2835d",
+   "body_sha256": "90d1ef6d01b939c6b20c9e3efb24ec76361bca915816890d5292850de5e99a99",
    "masked_sha256": "96598d7a46ee78a37dc7d9bc0b0a2bc15495104910e3b4dd7f972642c5eac470",
    "count": 12
   },
@@ -248,7 +248,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "17c7e27fd59c48787f6c484a1b5093685c3bc702aa33595b9b6a332d22500379",
+   "body_sha256": "8747c2c7b0be526028a391b2169564f85f684fbadd52cf43948b7484350bfa21",
    "masked_sha256": "2408d32b72d700a67839277d75ea46330ada271235973c4e661f5b93b41b9acb",
    "count": 12
   },
@@ -262,7 +262,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "2933e160dbdba93f229cc3639ddb260804a4a7371f55b3f6f2d2346f19a85327",
+   "body_sha256": "e035a8f0621e303e088da44703a4820895cc1170b127d65504db1b4ff8ded30c",
    "masked_sha256": "6395de34e478f3262d18c8e56751d48b3322e68a0ca85e7f1618a5604fa5f5b0",
    "count": 12
   },
@@ -276,7 +276,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "18e18fbabf8705f873ab3db668eacd2885dd265525a90f83a5a4e20137fee591",
+   "body_sha256": "d5ac5aed3a2fdf96c59c42e195b06f7ff270ecb10d5930d1daf412635a09c8fe",
    "masked_sha256": "dc7a64d94d33872840298cd1fe0bdda1d27960f47dc5f077d8cfb2796197b49b",
    "count": 12
   },
@@ -290,7 +290,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "0f97ebc5f0021a7a48863e8117b8fdc55c2d6aae9a0fbe2c9f5546d01e85ca14",
+   "body_sha256": "ad654e519a88a995936a5711d9ab45d182896b11bfb33e7e4e85bc3b14986aca",
    "masked_sha256": "ac2cd81204da413dbffe76fe1de1053414856aba4d90c9fb50956037b1958706",
    "count": 5
   },
@@ -304,7 +304,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "a2f8201301c78d4f70b8dcf440b0e57db71a17d4bc606beac3d7cb12006d09f9",
+   "body_sha256": "c46165336ba3837ffd44985c459b8f4c528ffcb409abb13888b338e08f703a13",
    "masked_sha256": "f5446b5a28dcad3a3e398a826c3c549aca7113fb9e59086fd48ef8148f2feff1",
    "count": 2
   },
@@ -318,10 +318,10 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "f4bbd4d775dede445fb03815d2bddd68f3523ab3e23b789fc353062126d80327",
+   "body_sha256": "3c9af784f728b81ed525d8066fc955889c998e366929bd3c33c3029dc8549452",
    "masked_sha256": "5537d736eee10eae033d4f75f1a27becde5eff222b9ed417d153413136162434",
    "count": 2,
-   "body": "[{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.5\",\"commit\":\"842463e3c19104efdc7596a4ba8bc7792733f866\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1777-04-10\",\"chronological_decimal_age\":17.998631074606433,\"corrected_decimal_age\":17.998631074606433,\"chronological_calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"corrected_calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":177.1,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":0.0015362247488932424,\"corrected_centile\":50.0613,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":0.0015362247488932424,\"chronological_centile\":50.0613,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":17.998631074606433,\"y\":177.1,\"b\":null,\"centile\":50.0613,\"sds\":0.0015362247488932424,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":17.998631074606433,\"y\":177.1,\"b\":null,\"centile\":50.0613,\"sds\":0.0015362247488932424,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":17.998631074606433,\"y\":0.0015362247488932424,\"b\":null,\"centile\":50.0613,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":17.998631074606433,\"y\":0.0015362247488932424,\"b\":null,\"centile\":50.0613,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}},{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.5\",\"commit\":\"842463e3c19104efdc7596a4ba8bc7792733f866\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1778-12-09\",\"chronological_decimal_age\":19.66324435318275,\"corrected_decimal_age\":19.66324435318275,\"chronological_calendar_age\":\"19 years, 7 months and 4 weeks\",\"corrected_calendar_age\":\"19 years, 7 months and 4 weeks\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":177.3,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":1.8438436191040856e-05,\"corrected_centile\":50.0007,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":1.8438436191040856e-05,\"chronological_centile\":50.0007,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":19.66324435318275,\"y\":177.3,\"b\":null,\"centile\":50.0007,\"sds\":1.8438436191040856e-05,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"19 years, 7 months and 4 weeks\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":19.66324435318275,\"y\":177.3,\"b\":null,\"centile\":50.0007,\"sds\":1.8438436191040856e-05,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"19 years, 7 months and 4 weeks\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":19.66324435318275,\"y\":1.8438436191040856e-05,\"b\":null,\"centile\":50.0007,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"19 years, 7 months and 4 weeks\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":19.66324435318275,\"y\":1.8438436191040856e-05,\"b\":null,\"centile\":50.0007,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"19 years, 7 months and 4 weeks\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}}]"
+   "body": "[{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.6\",\"commit\":\"9081a158e7f8ac1681d9a86a871903feabbd7a53\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1777-04-10\",\"chronological_decimal_age\":17.998631074606433,\"corrected_decimal_age\":17.998631074606433,\"chronological_calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"corrected_calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":177.1,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":0.0015362247488932424,\"corrected_centile\":50.0613,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":0.0015362247488932424,\"chronological_centile\":50.0613,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":17.998631074606433,\"y\":177.1,\"b\":null,\"centile\":50.0613,\"sds\":0.0015362247488932424,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":17.998631074606433,\"y\":177.1,\"b\":null,\"centile\":50.0613,\"sds\":0.0015362247488932424,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":17.998631074606433,\"y\":0.0015362247488932424,\"b\":null,\"centile\":50.0613,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":17.998631074606433,\"y\":0.0015362247488932424,\"b\":null,\"centile\":50.0613,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"17 years, 11 months, 4 weeks and 2 days\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}},{\"provenance\":{\"growth_reference\":\"uk-who\",\"calculation_engine\":{\"name\":\"rcpch/rcpchgrowth-python\",\"version\":\"4.6.6\",\"commit\":\"9081a158e7f8ac1681d9a86a871903feabbd7a53\"},\"api_server\":{\"name\":\"rcpch/digital-growth-charts-server\",\"version\":\"5.1.0\",\"commit\":\"29bb4e9e9d93a850a63d5233b927472f808fb9a8\"}},\"birth_data\":{\"birth_date\":\"1759-04-11\",\"gestation_weeks\":40,\"gestation_days\":0,\"estimated_date_delivery\":\"1759-04-11\",\"estimated_date_delivery_string\":\"Wed 11 April, 1759\",\"sex\":\"male\"},\"measurement_dates\":{\"observation_date\":\"1778-12-09\",\"chronological_decimal_age\":19.66324435318275,\"corrected_decimal_age\":19.66324435318275,\"chronological_calendar_age\":\"19 years, 7 months and 4 weeks\",\"corrected_calendar_age\":\"19 years, 7 months and 4 weeks\",\"corrected_gestational_age\":{\"corrected_gestation_weeks\":null,\"corrected_gestation_days\":null},\"comments\":{\"clinician_corrected_decimal_age_comment\":\"Born at term. No correction has been made for gestation.\",\"lay_corrected_decimal_age_comment\":\"Your child was born on their due date.\",\"clinician_chronological_decimal_age_comment\":\"Born Term. No correction has been made for gestation.\",\"lay_chronological_decimal_age_comment\":\"Your child was born on their due date.\"},\"corrected_decimal_age_error\":null,\"chronological_decimal_age_error\":null},\"child_observation_value\":{\"measurement_method\":\"height\",\"observation_value\":177.3,\"observation_value_error\":null},\"measurement_calculated_values\":{\"corrected_sds\":1.8438436191040856e-05,\"corrected_centile\":50.0007,\"corrected_centile_band\":\"This height measurement is on or near the 50th centile.\",\"chronological_sds\":1.8438436191040856e-05,\"chronological_centile\":50.0007,\"chronological_centile_band\":\"This height measurement is on or near the 50th centile.\",\"corrected_measurement_error\":null,\"chronological_measurement_error\":null,\"corrected_percentage_median_bmi\":null,\"chronological_percentage_median_bmi\":null},\"plottable_data\":{\"centile_data\":{\"chronological_decimal_age_data\":{\"x\":19.66324435318275,\"y\":177.3,\"b\":null,\"centile\":50.0007,\"sds\":1.8438436191040856e-05,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"19 years, 7 months and 4 weeks\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":19.66324435318275,\"y\":177.3,\"b\":null,\"centile\":50.0007,\"sds\":1.8438436191040856e-05,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"19 years, 7 months and 4 weeks\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}},\"sds_data\":{\"chronological_decimal_age_data\":{\"x\":19.66324435318275,\"y\":1.8438436191040856e-05,\"b\":null,\"centile\":50.0007,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"chronological_age\",\"calendar_age\":\"19 years, 7 months and 4 weeks\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born Term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null},\"corrected_decimal_age_data\":{\"x\":19.66324435318275,\"y\":1.8438436191040856e-05,\"b\":null,\"centile\":50.0007,\"sds\":null,\"bone_age_label\":null,\"events_text\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"observation_error\":null,\"age_type\":\"corrected_age\",\"calendar_age\":\"19 years, 7 months and 4 weeks\",\"corrected_gestational_age\":\"\",\"lay_comment\":\"Your child was born on their due date.\",\"clinician_comment\":\"Born at term. No correction has been made for gestation.\",\"age_error\":null,\"centile_band\":\"This height measurement is on or near the 50th centile.\",\"observation_value_error\":null}}},\"bone_age\":{\"bone_age\":null,\"bone_age_type\":null,\"bone_age_sds\":null,\"bone_age_centile\":null,\"bone_age_text\":null},\"events_data\":{\"events_text\":null}}]"
   },
   {
    "name": "unit day",
@@ -333,7 +333,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "6877bc7d8f97a548de44bb3fdbe484b4717214da89889d2cc54057875bfa8619",
+   "body_sha256": "4ee358088fa0a1ff1ebcd256618f29e44dbd833cfee4f0762764d7cf316a2fbd",
    "masked_sha256": "ff497604d73dc9f04719d640e3d76dc1159e74c5d3a5b1f3cf6aeebb8954122a",
    "count": 3
   },
@@ -347,7 +347,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "5d7bcfbcb42097f3d333097065575637ea2bb9b8540de1c54fa32ba1d5e46a45",
+   "body_sha256": "0659ded1d3707bc6cb2cc0015eddde78f227c44c9f23e1f183fb0bd533d1543f",
    "masked_sha256": "e91214c9d0ad9200cc666d7fb13d5807e1531241ef34fe5246493a774bec00af",
    "count": 6
   },
@@ -361,7 +361,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "5587134b8d0cc7cdb4c83dbf7859f4bd1fdd79211ea26cbf543de5754c93c2eb",
+   "body_sha256": "94a2e8fb5eb441d0c52a7f21107f06b8b2a516800bbd762ad006abbbc60dbf34",
    "masked_sha256": "af42b9ed67fb204c599a6169c4e94f0ddab19e5a1d03ea5e86789a2082667ca7",
    "count": 5
   },
@@ -375,7 +375,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "8ea12b821ce486bd7397f3107737d53b1f7de557a6ec86590762607386c720d8",
+   "body_sha256": "ecf65c7e34d24601d4235d293f71fc1bfeee8bd2ebecf267554d8b0fb0c32c21",
    "masked_sha256": "e6c2afcae277652e3cbb423b8b48840ffa8d5168701ce31008d752a08457cd8c",
    "count": 7
   },
@@ -389,7 +389,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "a16d36408572fa10c2c6a5b224bd8ab606fad323ba84909c6bab53ca9cbba32d",
+   "body_sha256": "85ab7df1b2d36c11e176f05e3e5bc66ceb5b3facd5fd1821694024d84ddfc2a4",
    "masked_sha256": "bdcf89bfc610627fd07e63a36c18893e2ade245e6034033c3c82bcb652b041ca",
    "count": 3
   },
@@ -403,7 +403,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "8504105731d93d27a00b834d5a5e00c75244db74a594b83418cbb0272217ea54",
+   "body_sha256": "ce4088a6ca421754da743b03b56456a858cfdb7ae9c2713a95f8ee73a5f15e11",
    "masked_sha256": "03831e43ec27dd0614ea09a3041ce4861e85fc207a2307194287387804d836b6",
    "count": 3
   },
@@ -417,7 +417,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "c23babc890ef8bc6de578a2089c19166c40544e3201b3c4bc4c962589a624e91",
+   "body_sha256": "5e1d540b71562d95dbfe3f04aea9b516d1d49113c276e99ed13288bf5f7dca04",
    "masked_sha256": "65c70f8014d09345ffeb715b95b955f3a71a47ece34b474dd96c65b41fb0a73a",
    "count": 3
   },
@@ -431,7 +431,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "a28ddbf607c060d264286c11d034038b91570a2e831e77f63aaa320e6d82df52",
+   "body_sha256": "c5d90166033675a2f3a184059fdca2c3e911e66f6caf5c279e2ee3962be97698",
    "masked_sha256": "6cb761782501db6d8b306781608fd4ea25df53b285a83b74ce9f58361dbd963b",
    "count": 3
   },
@@ -445,7 +445,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "e0f1235b8d1c271f8c842eb4ec522d4aaf52dd8bbe90454aa5210d2c9afd010d",
+   "body_sha256": "6c35b941f8be617cb7022d6319a83672bc3c0457fa950e6af11df746ba201270",
    "masked_sha256": "b5fc4ce86f4e6b17afc25b06360018c1bc6cd22df6deee93f1a4c9ea0657683b",
    "count": 5
   },
@@ -459,7 +459,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "680a2886f36d774691aba45285158d45b2576c50a1ca22a64ca1363f2f14040f",
+   "body_sha256": "62620eed8d53639598a7c6da51be68cd94d5f10dc8abe8c9a0556872130558ab",
    "masked_sha256": "43e2b6f54f41e91a15c026180737f47201c432d51e5638731761a6ce59cab1ec",
    "count": 3
   },
@@ -473,7 +473,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "bb2008b61180f2edd2da5678fddc91eeaf4b7dba255300ee2bbeaae84e26713f",
+   "body_sha256": "a2e38b3f7b8b8ee49a481c9626b9bda2a7cee54ad1e46404a44afd824a9ecfd9",
    "masked_sha256": "5af47571db00554f01b47c934a54ff5c4b6ef8689b52a2b079fe222eb9626c8f",
    "count": 4
   },
@@ -547,7 +547,7 @@
    "headers": {
     "content-type": "application/json"
    },
-   "body_sha256": "59494091fe941083862958ca8a5d94c3049da032f117811d233f0643cb782260",
+   "body_sha256": "8de169bae5f15e4bebb51c9292eb2c0643260b8d298162fe7f3fcf1f357f1358",
    "masked_sha256": "56232b3bdccbb6c6dbf7b0191b3fdb84cd621bd17ced4d109ead8e8c880b9313",
    "count": 3
   },

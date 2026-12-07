@@ -107,4 +107,12 @@ pub trait ReferenceData {
         method: MeasurementMethod,
         sex: Sex,
     ) -> Result<&LmsTable, DataError>;
+
+    /// The row ages of a placeholder for one source, measurement method, and
+    /// sex: rows present in the source with no values in any of them, which
+    /// [`Self::table`] reports as missing. `None` if there is none.
+    fn placeholder_ages(&self, id: TableId, method: MeasurementMethod, sex: Sex) -> Option<&[f64]> {
+        let _ = (id, method, sex);
+        None
+    }
 }

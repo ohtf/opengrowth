@@ -45,7 +45,7 @@ Any language that can send HTTP requests can drive it from a notebook or a scrip
 - **Bulk input to the command-line tool**, from a file, without a server (`R14`).
 - **Python bindings**, so that notebooks can call the engine directly, with an interface close to `rcpchgrowth`'s (`R18`).
 
-Until then, `rcpchgrowth`, RCPCH's Python package, is the established way to calculate in Python, with notebooks of examples. opengrowth's results are identical to its version 4.6.5's, to the last bit, apart from the [listed differences](../differences.md), so results from the two can be compared directly.
+Until then, `rcpchgrowth`, RCPCH's Python package, is the established way to calculate in Python, with notebooks of examples. opengrowth's results are identical to its version 4.6.6's, to the last bit, apart from the [listed differences](../differences.md), so results from the two can be compared directly.
 
 !!! info "Adapted from the RCPCH Digital Growth Charts documentation"
 

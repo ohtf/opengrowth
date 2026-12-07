@@ -1,9 +1,9 @@
 {
  "generator": "conformance/generators/http_turner_charts.py",
  "command": "s/goldens",
- "description": "FastAPI chart-coordinates responses for Turner's syndrome, with named-format curves regenerated from rcpchgrowth 4.6.5.",
+ "description": "FastAPI chart-coordinates responses for Turner's syndrome, with named-format curves regenerated from rcpchgrowth 4.6.6.",
  "environment": {
-  "rcpchgrowth": "4.6.5",
+  "rcpchgrowth": "4.6.6",
   "scipy": "1.18.1",
   "numpy": "2.5.5",
   "fastapi": "0.116.1",

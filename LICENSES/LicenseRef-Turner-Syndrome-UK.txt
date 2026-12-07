@@ -6,7 +6,7 @@ of Disease in Childhood 1985;60:932-935. The owner of these values has not
 yet been recorded.
 
 This file is copied unmodified from the rcpchgrowth Python package
-(version 4.6.5, published on PyPI by the Royal College of Paediatrics and
+(version 4.6.6, published on PyPI by the Royal College of Paediatrics and
 Child Health), where it is publicly distributed.
 
 opengrowth embeds it under the maintainer decision of 2026-11-18 that every

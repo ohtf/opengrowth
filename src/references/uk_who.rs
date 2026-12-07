@@ -182,7 +182,7 @@ const SEGMENTS: [Segment; 4] = [
     Segment {
         name: "uk90_preterm",
         ages: |_| &ages::UK_90_PRETERM_AGES,
-        youngest_at: |age| age == 0.038_329_911,
+        youngest_at: |age| age == FORTY_TWO_WEEKS_GESTATION,
     },
     Segment {
         name: "uk_who_infant",

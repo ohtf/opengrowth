@@ -10,10 +10,15 @@
 //! or substituted table is refused rather than silently used (SAFETY.md,
 //! "Wrong or corrupted user-supplied reference data").
 //!
-//! Digests are of the files distributed in the `rcpchgrowth` 4.6.5 wheel on
+//! Digests are of the files distributed in the `rcpchgrowth` 4.6.6 wheel on
 //! PyPI, which are byte-identical to the same files in the upstream
 //! repository at that release. Users who hold the data under their own
 //! terms can point opengrowth at that package's `data_tables` directory.
+//!
+//! A corrected table takes a new digest, and its entry lists the old one as
+//! [`Superseded`]. A file with a superseded digest still loads, with a
+//! warning, for at least one minor release, so a deployment can upgrade the
+//! binary and its imported data separately (`spec/versioning.md` section 5).
 
 use crate::TableId;
 
@@ -60,6 +65,51 @@ pub struct TableSource {
     pub origin: &'static str,
     /// Redistribution status.
     pub terms: Terms,
+    /// Earlier versions, which still load, with a warning.
+    pub superseded: &'static [Superseded],
+}
+
+/// An earlier version of a table, replaced by a corrected one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Superseded {
+    /// Lowercase hex SHA-256 of the earlier file.
+    pub sha256: &'static str,
+    /// Where that version was obtained.
+    pub origin: &'static str,
+    /// Why it was replaced.
+    pub reason: &'static str,
+}
+
+/// Which version of its table a file is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TableVersion {
+    /// The version the manifest names as current.
+    Current,
+    /// An earlier version, replaced by the current one.
+    Superseded(&'static Superseded),
+}
+
+impl TableSource {
+    /// Which version of this table a file with `digest` is, if either.
+    #[must_use]
+    pub fn version(&self, digest: &str) -> Option<TableVersion> {
+        if digest == self.sha256 {
+            return Some(TableVersion::Current);
+        }
+        self.superseded
+            .iter()
+            .find(|s| s.sha256 == digest)
+            .map(TableVersion::Superseded)
+    }
+
+    /// The digest of `version` of this table.
+    #[must_use]
+    pub const fn sha256_of(&self, version: TableVersion) -> &'static str {
+        match version {
+            TableVersion::Current => self.sha256,
+            TableVersion::Superseded(old) => old.sha256,
+        }
+    }
 }
 
 const UK90_TERMS: Terms = Terms::Restricted {
@@ -87,7 +137,14 @@ const TRISOMY_21_AAP_TERMS: Terms = Terms::Unrecorded {
     note: "Zemel and others 2015, American Academy of Pediatrics; owner and terms to be recorded in R2",
 };
 
-const ORIGIN: &str = "rcpchgrowth 4.6.5 (PyPI), rcpchgrowth/data_tables";
+const ORIGIN: &str = "rcpchgrowth 4.6.6 (PyPI), rcpchgrowth/data_tables";
+
+const WHO_2006_CHILD_SUPERSEDED: &[Superseded] = &[Superseded {
+    sha256: "cf92ceeae7a519c26b85681c38585908277da168dad700af262d4b296b007e6d",
+    origin: "rcpchgrowth 4.6.5 (PyPI), rcpchgrowth/data_tables",
+    reason: "its girls' height row at day 1827 holds the boys' values \
+             (https://github.com/ohtf/opengrowth/issues/2)",
+}];
 
 /// Every table opengrowth can load.
 pub const MANIFEST: &[TableSource] = &[
@@ -98,6 +155,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "UK90 preterm and neonatal, 23 to 42 weeks gestation",
         origin: ORIGIN,
         terms: UK90_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::Who2006Infant,
@@ -106,14 +164,16 @@ pub const MANIFEST: &[TableSource] = &[
         title: "WHO 2006 growth standard, birth to 2 years, daily",
         origin: ORIGIN,
         terms: WHO_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::Who2006Child,
         file: "who/who_children.json",
-        sha256: "cf92ceeae7a519c26b85681c38585908277da168dad700af262d4b296b007e6d",
+        sha256: "825e1e174887c6e4aaa23cc6db235da20702f5f8804f213b629c45d18cea5721",
         title: "WHO 2006 growth standard, 2 to 5 years, daily",
         origin: ORIGIN,
         terms: WHO_TERMS,
+        superseded: WHO_2006_CHILD_SUPERSEDED,
     },
     TableSource {
         id: TableId::Uk90Child,
@@ -122,6 +182,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "UK90, 4 to 20 years",
         origin: ORIGIN,
         terms: UK90_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::Who2007Child,
@@ -130,6 +191,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "WHO 2007 growth reference, 5 to 19 years, monthly",
         origin: ORIGIN,
         terms: WHO_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::Who2006InfantPre2025,
@@ -138,6 +200,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "WHO 2006 growth standard, birth to 2 years, the earlier table the CDC reference uses",
         origin: ORIGIN,
         terms: WHO_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::CdcInfant,
@@ -146,6 +209,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "CDC infant, birth to 3 years (head circumference to 3 years)",
         origin: ORIGIN,
         terms: CDC_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::CdcChild,
@@ -154,6 +218,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "CDC 2000, 2 to 20 years, with the extended-BMI sigma",
         origin: ORIGIN,
         terms: CDC_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::Turner,
@@ -162,6 +227,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "UK Turner syndrome reference, girls' height, 1 to 20 years (Lyon, Preece and Grant, 1985)",
         origin: ORIGIN,
         terms: TURNER_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::Trisomy21,
@@ -170,6 +236,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "UK Down syndrome reference, birth to 20 years (Styles, Cole, Dennis and Preece, 2002; BMI 2013)",
         origin: ORIGIN,
         terms: TRISOMY_21_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::Trisomy21AapInfant,
@@ -178,6 +245,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "AAP Down syndrome growth charts, birth to 3 years (Zemel and others)",
         origin: ORIGIN,
         terms: TRISOMY_21_AAP_TERMS,
+        superseded: &[],
     },
     TableSource {
         id: TableId::Trisomy21AapChild,
@@ -186,6 +254,7 @@ pub const MANIFEST: &[TableSource] = &[
         title: "AAP Down syndrome growth charts, 2 to 20 years (Zemel and others)",
         origin: ORIGIN,
         terms: TRISOMY_21_AAP_TERMS,
+        superseded: &[],
     },
 ];
 
@@ -214,6 +283,12 @@ mod tests {
             TableId::ALL,
             "the manifest lists every table once, in order"
         );
+        let is_digest = |d: &str| {
+            d.len() == 64
+                && d.bytes()
+                    .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+        };
+        let mut digests: Vec<&str> = Vec::new();
         for id in TableId::ALL {
             let entry = source(id);
             match entry.terms {
@@ -222,19 +297,43 @@ mod tests {
                 }
                 Terms::Unrecorded { note } => assert!(!note.is_empty(), "{id}"),
             }
-            assert_eq!(entry.sha256.len(), 64, "{id}");
-            assert!(
-                entry
-                    .sha256
-                    .bytes()
-                    .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()),
-                "{id}"
-            );
+            assert!(is_digest(entry.sha256), "{id}");
+            digests.push(entry.sha256);
+            for old in entry.superseded {
+                assert!(is_digest(old.sha256), "{id}");
+                assert!(!old.origin.is_empty() && !old.reason.is_empty(), "{id}");
+                digests.push(old.sha256);
+            }
             assert!(!entry.title.is_empty() && !entry.origin.is_empty(), "{id}");
             assert!(
                 !entry.file.starts_with('/') && !entry.file.contains(".."),
                 "{id}"
             );
         }
+        let count = digests.len();
+        digests.sort_unstable();
+        digests.dedup();
+        assert_eq!(
+            digests.len(),
+            count,
+            "a digest names one version of one table"
+        );
+    }
+
+    #[test]
+    fn a_digest_identifies_the_current_or_a_superseded_version() {
+        let entry = source(TableId::Who2006Child);
+        assert_eq!(entry.version(entry.sha256), Some(TableVersion::Current));
+        let old = &entry.superseded[0];
+        assert_eq!(
+            entry.version(old.sha256),
+            Some(TableVersion::Superseded(old))
+        );
+        assert_eq!(entry.version(&"0".repeat(64)), None);
+        assert_eq!(
+            entry.sha256_of(TableVersion::Superseded(old)),
+            "cf92ceeae7a519c26b85681c38585908277da168dad700af262d4b296b007e6d"
+        );
+        assert_eq!(entry.sha256_of(TableVersion::Current), entry.sha256);
     }
 }

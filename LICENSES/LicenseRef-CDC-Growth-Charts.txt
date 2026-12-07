@@ -8,7 +8,7 @@ a work of the United States federal government, they are not subject to
 copyright in the United States (17 U.S.C. 105).
 
 These files are copied unmodified from the rcpchgrowth Python package
-(version 4.6.5, published on PyPI by the Royal College of Paediatrics and
+(version 4.6.6, published on PyPI by the Royal College of Paediatrics and
 Child Health), which transcribed them, including the extended BMI-for-age
 sigma values, from the CDC's published tables.
 

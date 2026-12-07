@@ -46,7 +46,7 @@ Nothing in a contract is removed without notice:
 
 ## 5. Reference data versions
 
-Reference tables are identified by checksum, not by name. A corrected or updated table is a new manifest entry with its own checksum; the old entry stays loadable for at least one minor release with a warning, so a deployment can upgrade the binary and the data separately. Every result lists the tables it read in `provenance.reference_data`, so a change of data is always visible in the output.
+Reference tables are identified by checksum, not by name. A corrected or updated table takes a new checksum in its manifest entry, which keeps the old one as superseded. A superseded file stays loadable for at least one minor release, with a warning from `data status`, `calculate`, and `serve`, so a deployment can upgrade the binary and the data separately; `data import` never copies one, so it cannot replace a current table with an older one. Every result lists the tables it read, with the checksum of the file actually read, in `provenance.reference_data`, so a change of data is always visible in the output.
 
 ## 6. Differences from the upstream API
 

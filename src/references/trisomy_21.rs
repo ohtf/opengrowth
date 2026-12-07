@@ -58,9 +58,9 @@ pub const BELOW_TERM: Absence = absent("No reference data exists below 40 weeks 
 /// Above 20 years.
 pub const ABOVE_TWENTY_YEARS: Absence =
     absent("Trisomy 21 reference data does not exist over the age of 20y.");
-/// BMI above 18.82 years. The table runs to 18.92, so two rows per sex are
-/// unreachable (`spec/standard.md` section 6.2).
-pub const BMI_ABOVE_LIMIT: Absence = absent("Trisomy BMI reference data does not exist > 18.82 y.");
+/// BMI above 18.92 years, the table's last BMI row. The limit was 18.82,
+/// leaving two rows per sex unreachable, before `rcpchgrowth` 4.6.6.
+pub const BMI_ABOVE_LIMIT: Absence = absent("Trisomy BMI reference data does not exist > 18.92 y.");
 /// Head circumference above 18 years.
 pub const OFC_ABOVE_EIGHTEEN_YEARS: Absence =
     absent("Trisomy head circumference reference data does not exist > 18 y");
@@ -84,7 +84,7 @@ pub fn trisomy_21(age: f64, method: MeasurementMethod) -> Result<TableId, Absenc
         Err(BELOW_TERM)
     } else if age > 20.0 {
         Err(ABOVE_TWENTY_YEARS)
-    } else if method == MeasurementMethod::Bmi && age > 18.82 {
+    } else if method == MeasurementMethod::Bmi && age > 18.92 {
         Err(BMI_ABOVE_LIMIT)
     } else if method == MeasurementMethod::Ofc && age > 18.0 {
         Err(OFC_ABOVE_EIGHTEEN_YEARS)
@@ -106,7 +106,9 @@ mod tests {
 
     #[test]
     fn trisomy_21_limits_follow_upstream() {
-        assert_eq!(trisomy_21(18.9, Bmi), Err(BMI_ABOVE_LIMIT));
+        assert_eq!(trisomy_21(18.9, Bmi), Ok(TableId::Trisomy21));
+        assert_eq!(trisomy_21(18.92, Bmi), Ok(TableId::Trisomy21));
+        assert_eq!(trisomy_21(18.92_f64.next_up(), Bmi), Err(BMI_ABOVE_LIMIT));
         assert_eq!(trisomy_21(18.5, Ofc), Err(OFC_ABOVE_EIGHTEEN_YEARS));
         assert_eq!(trisomy_21(17.0, Weight), Ok(TableId::Trisomy21));
     }

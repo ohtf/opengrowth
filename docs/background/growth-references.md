@@ -15,7 +15,7 @@ Each reference has its own operations in the API, under its own path, and its ow
 | UK-WHO | `/uk-who` | `uk-who`, the default | Children in the UK | Height, weight, BMI, head circumference | 23 weeks' gestation to 20 years |
 | WHO | `/who` | `who` | The WHO growth standards and reference | Height, weight, BMI, head circumference | Term to 19 years; weight to 10 years, head circumference to 5 years |
 | CDC | `/cdc` | `cdc` | Children in the US, as the CDC growth charts describe them | Height, weight, BMI, head circumference | Term to 20 years; BMI from 2 years, head circumference to 3 years |
-| Trisomy 21 (UK) | `/trisomy-21` | `trisomy-21` | Children with Down syndrome in the UK and Ireland | Height, weight, BMI, head circumference | Term to 20 years; BMI to 18.82 years, head circumference to 18 years |
+| Trisomy 21 (UK) | `/trisomy-21` | `trisomy-21` | Children with Down syndrome in the UK and Ireland | Height, weight, BMI, head circumference | Term to 20 years; BMI to 18.92 years, head circumference to 18 years |
 | Trisomy 21 (AAP) | `/trisomy-21-aap` | `trisomy-21-aap` | Children with Down syndrome in the US | Height, weight, BMI, head circumference | Term to 20 years; height and head circumference from 1 month, BMI from 2 years |
 | Turner syndrome | `/turner` | `turners-syndrome` | Girls with Turner syndrome in the UK | Height only | 1 to 20 years |
 
@@ -48,7 +48,7 @@ The WHO reference joins the WHO 2006 growth standard, daily from birth to 1,856 
 
 ## Where the data come from
 
-Every table opengrowth uses is compiled into it, as published in `rcpchgrowth` 4.6.5, and checked against its recorded SHA-256 checksum before it is first used. `opengrowth data manifest` lists each table with its source, file, checksum, and terms, and every result's provenance names the tables it read.
+Every table opengrowth uses is compiled into it, as published in `rcpchgrowth` 4.6.6, and checked against its recorded SHA-256 checksum before it is first used. `opengrowth data manifest` lists each table with its source, file, checksum, and terms, and every result's provenance names the tables it read.
 
 Each table keeps its owner's terms, which [Licences](../about/licences.md) sets out. The UK90 tables, which UK-WHO uses before 42 weeks and after 4 years, are included for research and development only, while a licence application to UK Research and Innovation is pending.
 

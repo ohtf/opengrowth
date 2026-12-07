@@ -37,7 +37,7 @@ Still open: UKRI's answer. If it is a refusal, or a licence that does not permit
 **Resolved by:** `R4`.
 **Blocks:** the affected parts of `R10` and `R12`.
 
-The Category 2 list in `standard.md` section 6.2 contains behaviour that is probably wrong but changes clinical output, so it cannot be corrected during a port without clinical sign-off. (The `chronological_percentage_median_bmi` item turned out not to apply to the pinned 4.6.5; see `standard.md` section 6.2.)
+The Category 2 list in `standard.md` section 6.2 contains behaviour that is probably wrong but changes clinical output, so it cannot be corrected during a port without clinical sign-off. (The `chronological_percentage_median_bmi` item turned out not to apply to 4.6.5, the version pinned then, nor to 4.6.6; see `standard.md` section 6.2.)
 
 Needed: a clinical decision per item, and an owner. If any is corrected, it is a behaviour change requiring a version bump, migration notes, and a hazard-log entry.
 

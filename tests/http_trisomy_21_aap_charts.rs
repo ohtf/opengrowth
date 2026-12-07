@@ -10,5 +10,10 @@ mod common;
 
 #[tokio::test]
 async fn trisomy_21_aap_chart_coordinates_match_fastapi_byte_for_byte() {
-    common::http::check_chart_golden("expected/http-trisomy-21-aap-charts.json", &[], false).await;
+    common::http::check_chart_golden(
+        "expected/http-trisomy-21-aap-charts.json",
+        &[],
+        common::http::StaleFiles::None,
+    )
+    .await;
 }
