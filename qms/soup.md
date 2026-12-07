@@ -74,7 +74,7 @@ Licences, security advisories, and sources are checked on every push by `cargo d
 | serde | 1.0.229 | MIT OR Apache-2.0 | crates.io | https://github.com/serde-rs/serde |
 | serde_core | 1.0.229 | MIT OR Apache-2.0 | crates.io | https://github.com/serde-rs/serde |
 | serde_derive | 1.0.229 | MIT OR Apache-2.0 | crates.io | https://github.com/serde-rs/serde |
-| serde_json | 1.0.154 | MIT OR Apache-2.0 | crates.io | https://github.com/serde-rs/json |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 | crates.io | https://github.com/serde-rs/json |
 | sha2 | 0.11.1 | MIT OR Apache-2.0 | crates.io | https://github.com/RustCrypto/hashes |
 | signal-hook-registry | 1.4.8 | MIT OR Apache-2.0 | crates.io | https://github.com/vorner/signal-hook |
 | slab | 0.4.12 | MIT | crates.io | https://github.com/tokio-rs/slab |

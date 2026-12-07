@@ -46,7 +46,7 @@ required-features = ["cli"]
 # The engine: always present, and all that `default-features = false` brings in.
 jiff = { version = "1.0.0", default-features = false, features = ["std"] }
 serde = { version = "1.0", features = ["derive"] }
-serde_json = { version = "1.0.154", features = ["float_roundtrip", "preserve_order"] }
+serde_json = { version = "1.0.157", features = ["float_roundtrip", "preserve_order"] }
 sha2 = "0.11.1"
 thiserror = "2.0.21"
 
