@@ -14,8 +14,9 @@
 # builds the binaries and publishes the GitHub Release.
 #
 # A clinical change needs at least a minor release, and its own section in the
-# changelog entry (spec/versioning.md section 3). Needs cargo-edit (for
-# `cargo set-version`), git-cliff, and gh.
+# changelog entry (spec/versioning.md section 3), which a `Clinical-change:`
+# trailer on its commit produces; a patch release is refused while one is
+# unreleased. Needs cargo-edit (for `cargo set-version`), git-cliff, and gh.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -44,6 +45,13 @@ cargo set-version --help >/dev/null 2>&1 || { echo "cargo set-version not found:
 git fetch --quiet origin main
 [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] \
   || { echo "main is not the same as origin/main: pull or push first" >&2; exit 1; }
+
+last="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)"
+if [[ "$bump" == patch ]] \
+  && git log --format='%(trailers:key=Clinical-change,valueonly)' ${last:+"$last..HEAD"} | grep -q .; then
+  echo "a commit since ${last:-the first} has a Clinical-change trailer, so this needs at least a minor release (spec/versioning.md section 3)" >&2
+  exit 1
+fi
 
 if [[ "$mode" == auto ]]; then
   repo="$(gh repo view --json nameWithOwner -q .nameWithOwner)"

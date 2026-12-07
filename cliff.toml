@@ -5,6 +5,11 @@
 # commits, in Keep a Changelog form, inside each release commit. The release
 # workflow uses the version's section as the GitHub Release notes, so each
 # release also states the terms of the UK90 tables it contains.
+#
+# A commit with a `Clinical-change:` trailer is listed under Clinical changes,
+# first in its version's entry, with each trailer's worked example beneath it
+# (spec/versioning.md section 3). The HTML comment in that group's name sorts
+# it first, and the template strips it.
 
 [changelog]
 header = """
@@ -22,12 +27,15 @@ body = """
 ## [Unreleased]
 {% endif %}\
 {% for group, commits in commits | group_by(attribute="group") %}
-### {{ group | upper_first }}
+### {{ group | striptags | trim | upper_first }}
 
 {% for commit in commits -%}
 - {% if commit.scope %}**{{ commit.scope }}**: {% endif %}{{ commit.message | upper_first }}\
     {% if commit.breaking %} **[breaking]**{% endif %}\
     {% if commit.id %} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/ohtf/opengrowth/commit/{{ commit.id }})){% endif %}
+{% for footer in commit.footers | filter(attribute="token", value="Clinical-change") -%}
+{{ "  - " ~ footer.value }}
+{% endfor -%}
 {% endfor %}\
 {% endfor %}\
 {% if version %}
@@ -47,6 +55,7 @@ commit_preprocessors = [
     { pattern = '\(#([0-9]+)\)', replace = "([#${1}](https://github.com/ohtf/opengrowth/issues/${1}))" },
 ]
 commit_parsers = [
+    { footer = "^Clinical-change", group = "<!-- 0 -->Clinical changes" },
     { message = "^feat", group = "Added" },
     { message = "^fix", group = "Fixed" },
     { message = "^perf", group = "Performance" },

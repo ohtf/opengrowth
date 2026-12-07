@@ -30,7 +30,7 @@ A clinical change:
 
 - goes through the clinical safety process in [SAFETY.md](../SAFETY.md), with a hazard log entry and the evidence for it;
 - is released in at least a minor version (a major version after 1.0.0 if integrators would need to act);
-- is listed in its own **Clinical changes** section at the top of the changelog entry, with before and after values for a worked example;
+- is listed in its own **Clinical changes** section at the top of the changelog entry, with before and after values for a worked example: its commit carries a `Clinical-change:` trailer giving them, one trailer per change, which puts the commit in that section;
 - is announced to known integrators before release where it could change a value they show clinicians.
 
 A change that keeps every output identical, such as a performance improvement proven against the conformance suite, is not a clinical change.
