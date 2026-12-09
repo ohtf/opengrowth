@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Check every row of the WHO tables in data/ against WHO's own published
+# tables, downloading WHO's files on first use (R62, CAPA #3). Pass
+# --data DIR to check another copy, such as an rcpchgrowth data_tables directory.
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec python3 -I "$root/conformance/sources/who.py" "$@"
