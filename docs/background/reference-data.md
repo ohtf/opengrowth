@@ -15,6 +15,8 @@ opengrowth data manifest    # every table's source, file, checksum, and terms
 
 opengrowth records the SHA-256 checksum of every table file. Each table is checked against it the first time it is read: a table that does not match is refused, and opengrowth never substitutes another table or another reference. Every result's provenance lists the tables it read, with their checksums, and whether each was embedded or imported ([Persisting results](../integrating/persisting-results.md)).
 
+A checksum shows that a table is the file it should be, not that the file is right. So the tables themselves are checked too, on every change: every row of the WHO tables against WHO's own published tables, and every table for rows copied from the other sex or out of line with their neighbours.
+
 ## Importing tables
 
 ```sh
