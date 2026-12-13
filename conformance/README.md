@@ -22,10 +22,21 @@ The R vectors are fictional and contain no patient data. They are AGPL-3.0-or-la
 
 Every check above compares calculated results, so a table copied wrongly upstream, such as `rcpchgrowth` 4.5.0 to 4.6.5's WHO girls' height row at day 1,827, passes them all as long as opengrowth copies it too. Two checks look at the tables themselves (CAPA [#3](https://github.com/ohtf/opengrowth/issues/3)):
 
-- **Against the owner's published tables** (`R62`). `s/check-who-tables` (`sources/who.py`) compares every row of the four WHO tables with WHO's own: the daily tables with WHO's `anthro` software, to 1,826 days, and its expanded tables, to 1,856; the earlier infant table, which the CDC reference uses, with WHO's weekly and monthly tables; and the 2007 reference with WHO's `anthroplus` software. Every row must equal WHO's, and every WHO row in a table's range must be there once. WHO's 31 files are pinned by SHA-256 and downloaded on first use. A self-test first gives the day-1827 row the boys' values again and requires exactly that finding. CI runs it on every change. UK90, CDC, Trisomy 21, and Turner are next.
+- **Against their sources** (`R62`). `s/check-table-sources` (`sources/check.py`) compares every row of the WHO, CDC, and UK90 tables with their sources, and CI runs it on every change:
+  - **WHO** (`sources/who.py`): WHO's own publications. The daily tables against WHO's `anthro` software, to 1,826 days, and its expanded tables, to 1,856; the earlier infant table, which the CDC reference uses, against WHO's weekly and monthly tables; and the 2007 reference against WHO's `anthroplus` software.
+  - **CDC** (`sources/cdc.py`): CDC's own 2000 LMS files, and its 2022 extended BMI file for each BMI row's sigma, from the Internet Archive's copies, because cdc.gov refuses automated downloads. As a second copy, the CDC table in Tim Cole's `sitar` R package, transcribed separately from CDC's spreadsheets.
+  - **UK90** (`sources/uk90.py`): Tim Cole's own copy, the British 1990 rows of the UK-WHO table in `sitar`, from 26 weeks' gestation to 20 years. The preterm rows from 23 to 25 weeks, which `sitar` lacks, are checked only against RCPCH's own UK-WHO file in its `growth-references` repository, which is not independent of `rcpchgrowth`.
+
+  Every row must equal its owner's values, or agree with a second copy to the places opengrowth gives, and every source row in a table's range must be there once. Every source is pinned by SHA-256 and downloaded on first use; `sources/rdata.py` reads R's data files without R. Each owner's check first runs a self-test that changes a row and requires exactly that finding; for WHO, it gives the day-1827 row the boys' values again. Trisomy 21 and Turner are next.
 - **Without a source** (`R61`). `tests/table_invariants.rs` checks all 79 tables for a row identical to the other sex's at the same age, and for an interior row whose L, M, or S strays from the curve through its neighbours by an amount that would change an SDS by more than 0.05, more than the table's own rounding allows, and more than six times the rows three away, which it cannot influence. Each would have caught the day-1827 row, and the test shows it.
 
-At this commit, WHO's publications agree with each other in all 14,728 rows where they overlap, and all 15,958 rows of opengrowth's WHO tables equal WHO's, apart from 6 known differences: in `who/pre_2025/who_infants.json`, head circumference S at birth and 1 week is given to 4 places where WHO gives 5 (0.0369 for boys at birth, where WHO gives 0.03686). No calculation reads those rows: the CDC reference, the only one that uses the table, takes head circumference to 3 years from its own infant table. The source-free checks find nothing in any table.
+At this commit, every row of the WHO, CDC, and UK90 tables matches its sources, apart from 6 known rows that no calculation reads:
+
+- **WHO**: 15,958 rows, and WHO's publications agree with each other in all 14,728 rows where they overlap. In `who/pre_2025/who_infants.json`, head circumference S at birth and 1 week is given to 4 places where WHO gives 5 (0.0369 for boys at birth, where WHO gives 0.03686): 4 rows. The CDC reference, the only one that uses the table, takes head circumference to 3 years from its own infant table.
+- **CDC**: 1,490 rows, 1,472 of them also against `sitar`, which stops at 239.5 months. In `cdc_infants.json`, the length row at 24 months is not CDC's, whose infant file goes from 23.5 to 24.5 months, and its source is unknown: 2 rows. The CDC reference takes length from WHO before 2 years.
+- **UK90**: 1,586 rows against Tim Cole's copy, and all 116 preterm rows equal RCPCH's file, 14 of them checked against it alone.
+
+The source-free checks find nothing in any table.
 
 ## Goldens
 
@@ -105,7 +116,7 @@ One difference is deliberate and enumerated in `tests/engine_cases.rs`: for an o
 s/reference-python   # once: create the pinned Python environment
 s/goldens            # only when regenerating goldens
 s/conformance        # run the suites with their reports
-s/check-who-tables   # every WHO table row against WHO's own
+s/check-table-sources   # every WHO, CDC, and UK90 table row against its sources
 ```
 
 `cargo test` runs every suite against the embedded tables, in CI too; set `$OPENGROWTH_REFERENCE_DATA_DIR` to layer imported files over them. `s/conformance` runs the same suites with their agreement reports.

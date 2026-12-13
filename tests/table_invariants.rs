@@ -25,7 +25,7 @@
 //! errors: a 1% error in M is caught at 94% or more of interior rows, and a
 //! 5% error in S at 95% or more. Errors smaller than 0.05 SD, and the first
 //! and last two rows, where the curve is an extrapolation, are left to the
-//! checks against each table's published source (`s/check-who-tables`).
+//! checks against each table's published source (`s/check-table-sources`).
 
 use std::fs;
 use std::path::{Path, PathBuf};

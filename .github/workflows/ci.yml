@@ -44,10 +44,10 @@ jobs:
         run: |
           upstream="$(s/reference-tables)"
           cd data && find . -name '*.json' -print0 | xargs -0 -I{} cmp {} "$upstream/{}"
-      # Every row of the WHO tables must equal WHO's own published values,
+      # Every row of the WHO, CDC, and UK90 tables must match its sources,
       # apart from the listed known differences (R62, CAPA #3).
-      - name: WHO tables are WHO's own
-        run: s/check-who-tables
+      - name: Reference tables match their sources
+        run: s/check-table-sources
       # The register lists every platform's crates, so s/soup needs them all
       # downloaded, but a Linux build downloads only Linux's.
       - name: SOUP register is current
