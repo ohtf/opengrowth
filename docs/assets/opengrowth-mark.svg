@@ -1,0 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Marcus Baw
+     SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" color="#0d4a3b"><title>opengrowth: a measurement on the middle centile</title>
+<path fill="none" stroke="currentColor" stroke-width="5.75" stroke-linecap="round" d="M5 33 Q18 12.0 59 5 M5 46 Q18 26.5 59 21 M5 59 Q18 41.0 59 37"/><circle cx="40.25" cy="24.625" r="7.4" fill="currentColor"/>
+</svg>
