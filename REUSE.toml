@@ -10,7 +10,7 @@ SPDX-FileCopyrightText = "2026 Open Health Technology Foundation contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 [[annotations]]
-path = [".gitignore", ".editorconfig", "Cargo.lock", "conformance/expected/**", "conformance/independent/anthroplus.json", "conformance/independent/sitar.json", "data/sources/*/SHA256SUMS"]
+path = [".gitignore", ".editorconfig", "Cargo.lock", "conformance/expected/**", "conformance/independent/anthro.json", "conformance/independent/anthroplus.json", "conformance/independent/sitar.json", "data/sources/*/SHA256SUMS"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Open Health Technology Foundation contributors"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
