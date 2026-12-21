@@ -4,13 +4,14 @@
 
     s/check-calculations                  build opengrowth, download the results on first use, then check
     s/check-calculations --binary PATH    check this opengrowth binary, without building one
-    s/check-calculations --only cdc       one comparison (repeatable): audit, cdc, or charts
+    s/check-calculations --only cdc       one comparison (repeatable): audit, cdc, cdcanthro, or charts
     s/check-calculations --data DIR       with the reference tables in DIR in place of the embedded ones
 
 Runs opengrowth on other implementations' cases and compares its SDS with
 theirs: so far, the external audit's 26,122 cases against WHO's own anthro
-software (audit.py), and 10,000 children against CDC's own SAS program
-(cdc_sas.py). Also compares opengrowth's CDC and WHO chart lines with the
+software (audit.py), 10,000 children against CDC's own SAS program
+(cdc_sas.py), and rcpchgrowth's 910 CDC test children against cdcanthro
+(cdcanthro.py). Also compares opengrowth's CDC and WHO chart lines with the
 lines CDC and WHO publish (charts.py). opengrowth is asked through its HTTP
 API, with its embedded tables, and through its CLI for what the API refuses
 (client.py). Each comparison's tolerance comes from the two
@@ -37,12 +38,13 @@ sys.path.insert(1, str(HERE.parent / "sources"))
 
 import audit  # noqa: E402
 import cdc_sas  # noqa: E402
+import cdcanthro  # noqa: E402
 import charts  # noqa: E402
 from client import Opengrowth  # noqa: E402
 from common import ROOT, fetch  # noqa: E402
 
 CACHE = Path(os.environ.get("OPENGROWTH_INDEPENDENT_SOURCES") or Path.home() / ".cache" / "opengrowth" / "independent")
-CHECKS = {"audit": audit, "cdc": cdc_sas, "charts": charts}
+CHECKS = {"audit": audit, "cdc": cdc_sas, "cdcanthro": cdcanthro, "charts": charts}
 
 
 def run(module, og):

@@ -4,8 +4,8 @@
 # Check opengrowth's calculations against independent implementations (R63),
 # downloading their pinned results on first use: so far, the external audit's
 # 26,122 cases against WHO's anthro, 10,000 children against CDC's own SAS
-# program, and the CDC and WHO chart lines against the lines CDC and WHO
-# publish. Builds target/release/opengrowth unless given --binary PATH;
+# program, rcpchgrowth's 910 CDC test children against cdcanthro, and the CDC
+# and WHO chart lines against the lines CDC and WHO publish. Builds target/release/opengrowth unless given --binary PATH;
 # --only NAME runs one comparison.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

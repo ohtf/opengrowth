@@ -187,16 +187,19 @@ def sigma_at(sex, years):
     return round(0.8334 + 0.3712 * years - 0.0011 * years**2, 8)
 
 
-def program_sds(measurement, child, tables):
-    """CDC's program's SDS, as cdcanthro reproduces it, and why it differs from opengrowth's method, if it does."""
+def program_sds(measurement, child, tables, log_below=0.01):
+    """CDC's program's SDS, as cdcanthro reproduces it, and why it differs
+    from opengrowth's method, if it does. The program uses log(X / M) / S
+    where |L| < 0.01; cdcanthro 0.1.2 uses the LMS formula at every L, as
+    log_below=0 does (cdcanthro.py)."""
     L, M, S = interpolate(tables[measurement, child.sex], child.months, cubic=False)
-    z = lms_sds(child.values[measurement], L, M, S, log_below=0.01)
+    z = lms_sds(child.values[measurement], L, M, S, log_below=log_below)
     if measurement == "bmi" and NORMAL.cdf(z) >= 0.95:
         p95 = M * (1 + L * S * NORMAL.inv_cdf(0.95)) ** (1 / L)
         sigma = sigma_at(child.sex, child.months / 12)
         centile = 90 + 10 * NORMAL.cdf((child.values[measurement] - p95) / sigma)
         return (NORMAL.inv_cdf(centile / 100) if centile < 100 else 8.21), "95th centile"
-    if measurement == "height" and abs(L) < 0.01:
+    if measurement == "height" and abs(L) < log_below:
         return z, "log form"
     if measurement == "weight" and child.months > 239.5:
         return z, "240 months"

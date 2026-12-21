@@ -7,7 +7,7 @@ vectors, lists, pairlists, attributes, references, and the ALTREP compact
 sequences R writes for row names. Anything else, such as functions,
 raises an error. Only files pinned by SHA-256 are read with it.
 
-    frames = read_rda(path)       # {name: {column: [values]}}
+    frames = read_rda(path)       # {name: {column: [values]}}, from a path or the file's bytes
 """
 
 import bz2
@@ -190,9 +190,9 @@ def altrep(info, state):
     raise ValueError(f"unsupported ALTREP class {name}")
 
 
-def load(path):
-    """Every object in an .rda file, by name."""
-    raw = open(path, "rb").read()
+def load(source):
+    """Every object in an .rda file, given its path or its bytes, by name."""
+    raw = source if isinstance(source, bytes) else open(source, "rb").read()
     for decompress in (gzip.decompress, bz2.decompress, lzma.decompress):
         try:
             raw = decompress(raw)
@@ -200,7 +200,7 @@ def load(path):
         except (OSError, EOFError, ValueError, lzma.LZMAError):
             continue
     if raw[:5] not in (b"RDX2\n", b"RDX3\n") or raw[5:7] != b"X\n":
-        raise ValueError(f"{path}: not an XDR .rda file")
+        raise ValueError(f"{'data' if isinstance(source, bytes) else source}: not an XDR .rda file")
     reader = Reader(raw)
     reader.at = 7
     version = reader.int()
@@ -226,10 +226,10 @@ def column(vector):
     return list(vector.values)
 
 
-def read_rda(path):
-    """The data frames in an .rda file: {name: {column: [values]}}."""
+def read_rda(source):
+    """The data frames in an .rda file, given its path or its bytes: {name: {column: [values]}}."""
     frames = {}
-    for name, value in load(path).items():
+    for name, value in load(source).items():
         if isinstance(value, Vector) and value.kind == VECSXP and "names" in value.attributes:
             names = strings(value.attributes["names"])
             frames[name] = {n: column(v) for n, v in zip(names, value.values)}
