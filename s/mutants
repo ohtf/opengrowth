@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Mutation testing (R67): cargo-mutants over one pinned revision, default
+# HEAD, in batches, clinical code first. It takes hours, so queue it:
+#   overnight add -n "opengrowth mutants" -- s/mutants REV
+# Run it again to resume. A batch has finished once its baseline passed and
+# every mutant it planned has an outcome; a finished batch is not run again,
+# and any other, such as one stopped at the end of a night, runs again from
+# its start. Once every batch has finished, it prints their counts.
+# Each mutant's diff, log, and outcome are kept in .private/mutants/REV/
+# BATCH/mutants.out, with the mutants no test caught in missed.txt; delete
+# .private/mutants/REV to start again. Extra arguments go to cargo-mutants;
+# it runs a quarter as many jobs as there are CPUs unless given --jobs, each
+# building in about 3 GB under ~/.cache/opengrowth/mutants, or
+# $OPENGROWTH_MUTANTS_WORK, with the pinned copy of the revision. Mutants
+# that cannot change a result are excluded in .cargo/mutants.toml.
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+command -v cargo-mutants >/dev/null || { echo "cargo-mutants not found; cargo install --locked cargo-mutants" >&2; exit 1; }
+rev=HEAD
+if (($#)) && [[ $1 != -* ]]; then
+  rev=$1
+  shift
+fi
+commit="$(git -C "$root" rev-parse --verify --quiet "$rev^{commit}")" || { echo "s/mutants: no commit $rev" >&2; exit 1; }
+short=${commit:0:12}
+results="$root/.private/mutants/$short"
+work="${OPENGROWTH_MUTANTS_WORK:-$HOME/.cache/opengrowth/mutants}/$short"
+export CARGO_MUTANTS_JOBS="${CARGO_MUTANTS_JOBS:-$((($(nproc) + 3) / 4))}"
+
+# In the order of roadmap R67: a batch's name, then globs for its files. A
+# file belongs to the first batch whose globs match it, and "rest" takes
+# every file that no earlier batch does.
+batches=(
+  "lms src/lms.rs"
+  "sds src/sds.rs"
+  "interpolation src/interpolation.rs"
+  "rounding src/round.rs src/pyfmt.rs"
+  "ages src/dates.rs"
+  "references src/references/*.rs"
+  "centiles src/normal.rs src/normal/*.rs src/advice.rs"
+  "measurements src/measurement.rs src/mid_parental_height.rs"
+  "tables src/table.rs src/data.rs src/store/*.rs src/provenance.rs src/vocabulary.rs"
+  "charts src/chart/*.rs src/fictional_child.rs"
+  "validation src/server/validate.rs"
+  "api src/server/*.rs"
+  "rest"
+)
+
+mkdir -p "$work" "$results"
+# A stopped run's cargo-mutants can take a few seconds to finish stopping.
+exec 9>"$work/lock"
+flock -w 60 9 || { echo "s/mutants: a sweep of $short is already running" >&2; exit 1; }
+
+# The revision is exported once, so every batch tests the same code however
+# the checkout changes between nights.
+if [[ ! -d $work/tree ]]; then
+  rm -rf "$work/tree.partial"
+  mkdir "$work/tree.partial"
+  git -C "$root" archive "$commit" | tar -x -C "$work/tree.partial"
+  mv "$work/tree.partial" "$work/tree"
+fi
+# cargo-mutants builds each mutant in a copy under TMPDIR: put the copies on
+# disk, not in a tmpfs /tmp, and clear any that a stopped run left behind.
+rm -rf "$work/tmp"
+mkdir "$work/tmp"
+export TMPDIR="$work/tmp"
+
+# Prints a batch's counts and succeeds if it has finished.
+finished() {
+  python3 -I - "$1" "$2/mutants.out" <<'EOF'
+import json, sys
+from pathlib import Path
+name, out = sys.argv[1], Path(sys.argv[2])
+try:
+    lab = json.loads((out / "outcomes.json").read_text())
+    planned = len(json.loads((out / "mutants.json").read_text()))
+except (OSError, ValueError):
+    sys.exit(1)
+counts = {k: lab[k] for k in ("caught", "missed", "timeout", "unviable")}
+baseline = [o["summary"] for o in lab["outcomes"] if o["scenario"] == "Baseline"]
+if not (lab.get("end_time") and baseline == ["Success"] and sum(counts.values()) == lab["total_mutants"] == planned):
+    sys.exit(1)
+print(f"{name}: {planned} mutants: {counts['caught']} caught, {counts['missed']} missed, {counts['timeout']} timed out, {counts['unviable']} unviable")
+EOF
+}
+
+excluded=()
+for batch in "${batches[@]}"; do
+  read -r -a words <<<"$batch"
+  name=${words[0]}
+  globs=("${words[@]:1}")
+  args=()
+  for glob in "${globs[@]}"; do args+=(--file "$glob"); done
+  for glob in "${excluded[@]}"; do args+=(--exclude "$glob"); done
+  excluded+=("${globs[@]}")
+  out="$results/$name"
+  finished "$name" "$out" && continue
+  listed="$(cargo mutants --dir "$work/tree" --list "${args[@]}" "$@")"
+  if [[ -z $listed ]]; then
+    echo "$name: no mutants"
+    continue
+  fi
+  echo "== $name: $(wc -l <<<"$listed") mutants, from $(date -Iseconds)"
+  code=0
+  cargo mutants --dir "$work/tree" --output "$out" "${args[@]}" "$@" || code=$?
+  case $code in
+    0 | 2 | 3) finished "$name" "$out" || { echo "s/mutants: $name ended without an outcome for every mutant; see $out/mutants.out" >&2; exit 1; } ;;
+    4) echo "s/mutants: $name's baseline failed, so no batch can run; see $out/mutants.out/log/baseline.log" >&2; exit 1 ;;
+    *) echo "s/mutants: cargo-mutants stopped $name with exit $code" >&2; exit "$code" ;;
+  esac
+done
+echo "Every batch of $short has finished: $results"

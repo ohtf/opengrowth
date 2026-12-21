@@ -17,6 +17,10 @@ __pycache__/
 /blob-report
 /test-results
 
+# cargo-mutants' output when run directly; s/mutants keeps its own in .private
+/mutants.out
+/mutants.out.old
+
 # Private workspace
 # Intentionally retained local-only artefacts that must not be committed.
 /.private

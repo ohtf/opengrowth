@@ -50,6 +50,7 @@ See [s/README.md](s/README.md). The main ones:
 - `s/reference-python` and `s/goldens` - the pinned Python reference environment, and regenerating goldens from it
 - `s/reference-tables` - `rcpchgrowth` 4.6.6's own tables, from PyPI; CI checks that every file in `data/` is identical to them
 - `s/check-table-sources` - every row of the reference tables against their sources; run it after any change to `data/`
+- `s/mutants [REV]` - mutation testing (`R67`), which takes hours: queue it with `overnight add -- s/mutants REV` rather than running it in a session, and it resumes where it stopped. For each mutant it reports missed, add a test that catches it, citing the published method rather than the code, or record in `.cargo/mutants.toml` why it cannot change a result
 
 ## Before every commit
 
