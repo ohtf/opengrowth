@@ -57,6 +57,18 @@ jobs:
       # apart from the listed known differences (R62, CAPA #3).
       - name: Reference tables match their sources
         run: s/check-table-sources
+      # The same for the other implementations' results.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: independent-${{ hashFiles('conformance/independent/*.py') }}
+          path: ~/.cache/opengrowth/independent
+          restore-keys: |
+            independent-
+      # opengrowth's results must agree with independent implementations',
+      # apart from the listed known differences (R63, CAPA #3). The binary
+      # is the one cargo test --release built.
+      - name: Calculations agree with independent implementations
+        run: s/check-calculations --binary target/release/opengrowth
       # The register lists every platform's crates, so s/soup needs them all
       # downloaded, but a Linux build downloads only Linux's.
       - name: SOUP register is current

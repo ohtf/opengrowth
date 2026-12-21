@@ -83,9 +83,9 @@ def download(url):
         time.sleep(wait)
 
 
-def fetch(owner, sources):
-    """The cache directory holding an owner's sources, downloading any missing."""
-    directory = CACHE / owner
+def fetch(owner, sources, cache=CACHE):
+    """The directory in `cache` holding an owner's sources, downloading any missing."""
+    directory = cache / owner
     directory.mkdir(parents=True, exist_ok=True)
     for source in sources:
         path = directory / source.name
