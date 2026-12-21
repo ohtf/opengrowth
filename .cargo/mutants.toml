@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# cargo-mutants settings, for s/mutants (R67).
+
+# Mutants that cannot change any result, each with the reason. A listed
+# mutant is not tested; if its code moves, it no longer matches, and is
+# tested and reviewed again.
+exclude_re = [
+    # 1 / L is zero only for an infinite L, and then 1 + L S z is infinite or
+    # NaN, never zero, so `exponent` is never zero where it is compared, the
+    # only value at which < and <= differ.
+    'src/lms\.rs:58:63: replace < with <= in measurement_from_lms',
+]

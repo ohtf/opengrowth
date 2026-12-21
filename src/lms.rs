@@ -91,9 +91,14 @@ mod tests {
 
     #[test]
     fn zero_l_uses_the_log_form() {
+        // With L = 0, the measurement is M e^(S z) (Cole and Green, 1992).
+        // z = 1 alone could not tell S z from S / z.
         let lms = Lms { l: 0.0, ..LMS };
-        let x = measurement_from_lms(1.0, &lms).unwrap();
-        assert!((sds_from_lms(x, &lms) - 1.0).abs() < 1e-12);
+        for z in [-2.5, 0.5, 3.0] {
+            let x = measurement_from_lms(z, &lms).unwrap();
+            assert!((x - LMS.m * (LMS.s * z).exp()).abs() < 1e-12, "z = {z}");
+            assert!((sds_from_lms(x, &lms) - z).abs() < 1e-12, "z = {z}");
+        }
     }
 
     #[test]
@@ -108,5 +113,17 @@ mod tests {
             sigma: None,
         };
         assert_eq!(measurement_from_lms(2.0, &lms), None);
+    }
+
+    #[test]
+    fn a_zero_base_with_a_positive_exponent_is_zero() {
+        // 1 + L S z == 0 with L > 0: 0^(1/L) is 0, as in Python, not None.
+        let lms = Lms {
+            l: 1.0,
+            m: 1.0,
+            s: 0.5,
+            sigma: None,
+        };
+        assert_eq!(measurement_from_lms(-2.0, &lms), Some(0.0));
     }
 }
