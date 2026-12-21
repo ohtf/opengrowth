@@ -21,7 +21,7 @@ each column, and the check reports the largest change they make to an SDS.
 
 import copy
 
-from common import COLUMNS, MEASUREMENTS, SEXES, Finding, Rounding, Source, compare, row_key, rows, xlsx_rows
+from common import COLUMNS, MEASUREMENTS, SEXES, Finding, Rounding, Source, age_finding, compare, row_key, rows, xlsx_rows
 
 OWNER = "trisomy-21"
 TITLE = "UK Down syndrome table against RCPCH's workbook of it"
@@ -94,6 +94,10 @@ def check(tables, directory):
                 if theirs is None:
                     findings.append(Finding(TABLE, measurement, sex, age, f"{where}: {WORKBOOK} has no such row"))
                     continue
+                # The workbook gives its ages to 2 places, so its age is the row's key.
+                moved = age_finding(TABLE, measurement, sex, row["decimal_age"], age, None, where, f"{WORKBOOK}'s age")
+                if moved:
+                    findings.append(moved)
                 compared += 1
                 outcomes = [compare(row[c], v) for c, v in zip(COLUMNS, theirs)]
                 if "different" in outcomes:

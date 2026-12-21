@@ -19,7 +19,7 @@ package, transcribed separately from CDC's spreadsheets.
 import copy
 import csv
 
-from common import COLUMNS, SEXES, Finding, Source, row_key, rows, text_lines, within_rounding
+from common import COLUMNS, SEXES, Finding, Source, age_finding, row_key, rows, text_lines, within_rounding
 from rdata import read_rda
 
 OWNER = "cdc"
@@ -106,12 +106,16 @@ def check(tables, directory):
         for sex in SEXES:
             seen = {}
             for row in rows(tables[name], measurement, sex):
-                months = round(row["decimal_age"] * 12, 6)
+                months = round(row["decimal_age"] * 12, 4)
                 where = f"{name} {measurement} {sex}s, {months:g} months"
 
                 def finding(message):
                     findings.append(Finding(name, measurement, sex, row_key(row["decimal_age"]), message))
 
+                # The tables give ages in years to 8 places, or 9 below 10 years.
+                moved = age_finding(name, measurement, sex, row["decimal_age"], months / 12, 8, where, f"{months:g} months")
+                if moved:
+                    findings.append(moved)
                 source, theirs = primary, files[primary].get((sex, months))
                 if theirs is None and fallback:
                     source, theirs = fallback, files[fallback].get((sex, months))

@@ -15,12 +15,14 @@ publications of the 2006 growth standard and the 2007 growth reference:
 
 Every row is matched to WHO's row for the same sex and day, week, or month,
 and its L, M, and S must equal WHO's; every WHO row within a table's range
-must be there, once. WHO's publications must agree where they overlap.
+must be there, once. Its age must be that day's, week's, or month's in
+years, to the places its table gives ages to. WHO's publications must agree
+where they overlap.
 """
 
 import copy
 
-from common import COLUMNS, MEASUREMENTS, SEXES, Finding, Source, row_key, rows, text_lines, xlsx_rows
+from common import COLUMNS, MEASUREMENTS, SEXES, Finding, Source, age_finding, row_key, rows, text_lines, xlsx_rows
 
 OWNER = "who"
 ANTHRO = "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/"
@@ -81,6 +83,10 @@ TABLES = {
     "who/who_2007_children.json": "2007",
 }
 TABLE_NAMES = list(TABLES)
+# The decimal places to which each kind of table gives its rows' ages.
+AGE_PLACES = {"daily": 10, "weekly and monthly": 9, "2007": 10}
+# The length of each of WHO's units of age, in years.
+UNITS = {"day": 1 / 365.25, "week": 7 / 365.25, "month": 1 / 12}
 
 ROUNDED_HEAD_CIRCUMFERENCE = (
     "S given to 4 places where WHO gives 5, at birth and 1 week; no calculation "
@@ -95,6 +101,15 @@ KNOWN = {
     ("who/pre_2025/who_infants.json", "ofc", "female", 0.0): ROUNDED_HEAD_CIRCUMFERENCE,
     ("who/pre_2025/who_infants.json", "ofc", "female", 0.0192): ROUNDED_HEAD_CIRCUMFERENCE,
 }
+
+DAY_1827_AGE = (
+    "day 1827's age given to 4 places, as 5.0021 years, where the table's other rows give 10; a lookup at a "
+    "whole day matches the row at 4 places, as rcpchgrowth's does, so no SDS changes, but chart lines at 5.0 "
+    "years interpolate through the row, which moves them by up to 0.00011 cm (spec/standard.md section 6.2)"
+)
+# Rows whose age differs from WHO's, by (table, measurement, sex, the age
+# exactly as the table gives it). Their values are still checked.
+KNOWN_AGES = {("who/who_children.json", measurement, sex, 5.0021): DAY_1827_AGE for measurement in MEASUREMENTS for sex in SEXES}
 
 AGE_HEADERS = {"expanded": "Day", "weekly": "Week", "monthly": "Month"}
 
@@ -182,6 +197,10 @@ def check_table(name, kind, doc, who):
                     finding(f"{where} at {age} years: not a whole {kind} age")
                     continue
                 compared += 1
+                _, unit, n = matches[0]
+                moved = age_finding(name, measurement, sex, age, n * UNITS[unit], AGE_PLACES[kind], f"{where}, {unit} {n}", f"{unit} {n}")
+                if moved:
+                    findings.append(moved)
                 for publication, unit, n in matches:
                     counts = seen.setdefault((publication, unit), {})
                     counts[n] = counts.get(n, 0) + 1
@@ -241,7 +260,7 @@ def self_test(tables, directory):
     row = next(r for r in girls if round(r["decimal_age"] * 365.25) == 1827)
     row["M"], row["S"] = 109.9773, 0.04214
     findings, _ = check(mutated, directory)
-    messages = [f.message for f in findings if f.row not in KNOWN]
+    messages = [f.message for f in findings if f.row not in (KNOWN_AGES if f.kind == "age" else KNOWN)]
     expected = [
         "who/who_children.json height females, day 1827: M 109.9773, where WHO's expanded table gives 109.4362",
         "who/who_children.json height females, day 1827: S 0.04214, where WHO's expanded table gives 0.04347",

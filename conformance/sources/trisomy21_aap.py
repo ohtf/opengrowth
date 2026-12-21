@@ -37,7 +37,7 @@ import re
 from statistics import NormalDist
 
 import pdftext
-from common import COLUMNS, Finding, Source, compare, measurement_at, row_key, rows
+from common import COLUMNS, Finding, Source, age_finding, compare, measurement_at, row_key, rows
 
 OWNER = "trisomy-21-aap"
 TITLE = "AAP Down syndrome tables against the paper's supplement"
@@ -149,7 +149,7 @@ def locate(table, measurement, row):
     if table == INFANTS:
         months = row["decimal_age"] * 12
         whole = round(months)
-        return (whole if abs(months - whole) < 1e-6 else months), years, f"{months:g} months"
+        return (whole if abs(months - whole) < 1e-3 else months), years, f"{months:g} months"
     return years, years, f"{row['decimal_age']} years"
 
 
@@ -185,6 +185,14 @@ def check(tables, directory, supplement=None):
                 findings.append(Finding(name, measurement, sex, key, f"{where}: {message}"))
 
             seen[at] = seen.get(at, 0) + 1
+            if measurement != "weight_height":
+                # The infants' table gives ages in years to 9 places, and the
+                # supplement gives the children's to 1.
+                months = round(row["decimal_age"] * 12)
+                exact, places, source = (months / 12, 9, f"{months} months") if name == INFANTS else (float(at), None, "the supplement's age")
+                moved = age_finding(name, measurement, sex, row["decimal_age"], exact, places, where, source)
+                if moved:
+                    findings.append(moved)
             if replaced:
                 theirs = erratum.get(at)
                 if theirs is None:

@@ -20,7 +20,7 @@ copied faithfully.
 import copy
 import csv
 
-from common import COLUMNS, MEASUREMENTS, SEXES, Finding, Source, row_key, rows, text_lines, within_rounding
+from common import COLUMNS, MEASUREMENTS, SEXES, Finding, Source, age_finding, row_key, rows, text_lines, within_rounding
 from rdata import read_rda
 
 OWNER = "uk90"
@@ -43,7 +43,7 @@ KNOWN = {}
 
 
 def tim_cole(directory):
-    """{(sex, measurement, years): (L, M, S)}: the British 1990 rows of sitar's ukwhopt."""
+    """{(sex, measurement, years to 4 places): (years, (L, M, S))}: the British 1990 rows of sitar's ukwhopt."""
     frame = read_rda(directory / "ukwhopt.rda")["ukwhopt"]
     out = {}
     for i, years in enumerate(frame["years"]):
@@ -57,12 +57,13 @@ def tim_cole(directory):
             key = (sex, measurement, row_key(years))
             if key in out:
                 raise ValueError(f"ukwhopt: two British 1990 rows for {key}")
-            out[key] = lms
+            out[key] = (years, lms)
     return out
 
 
 def rcpch_archive(directory):
-    """{(sex, measurement, years): (L, M, S)}: the British 1990 rows of RCPCH's UK-WHO file."""
+    """{(sex, measurement, years to 4 places): (years, (L, M, S))}: the British 1990 rows of RCPCH's UK-WHO file,
+    which gives its ages to 9 places."""
     lines = text_lines(directory / "UK_WHO_0_20_preterm.csv")
     header = next(csv.reader(lines[:1]))
     at = {name: i for i, name in enumerate(header) if name}
@@ -74,7 +75,8 @@ def rcpch_archive(directory):
             for sex, label in (("male", "Male"), ("female", "Female")):
                 values = [fields[at[f"{prefix}{label}{k}"]] for k in COLUMNS]
                 if all(v.strip() for v in values):
-                    out[(sex, measurement, row_key(float(fields[at["Years"]])))] = tuple(float(v) for v in values)
+                    years = float(fields[at["Years"]])
+                    out[(sex, measurement, row_key(years))] = (years, tuple(float(v) for v in values))
     return out
 
 
@@ -96,13 +98,21 @@ def check(tables, directory):
                     if key[2] in seen:
                         finding(f"{where}: two rows at this age")
                     seen.add(key[2])
-                    theirs = cole.get(key)
+                    years, theirs = cole.get(key, (None, None))
+                    copied_years, copied = archive.get(key, (None, None)) if name == PRETERM else (None, None)
+                    if years is not None:
+                        moved = age_finding(name, measurement, sex, row["decimal_age"], years, None, where, "ukwhopt's age")
+                    elif copied_years is not None:
+                        moved = age_finding(name, measurement, sex, row["decimal_age"], copied_years, 9, where, "RCPCH's UK-WHO file's age")
+                    else:
+                        moved = None
+                    if moved:
+                        findings.append(moved)
                     if theirs is not None:
                         counts["cole"] += 1
                         if not all(within_rounding(row[c], v) for c, v in zip(COLUMNS, theirs)):
                             finding(f"{where}: {tuple(row[c] for c in COLUMNS)}, where Tim Cole's ukwhopt gives {theirs}")
                     if name == PRETERM:
-                        copied = archive.get(key)
                         if copied is None:
                             finding(f"{where}: RCPCH's UK-WHO file has no such row")
                         else:

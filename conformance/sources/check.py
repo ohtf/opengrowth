@@ -18,15 +18,20 @@ into $OPENGROWTH_TABLE_SOURCES, or ~/.cache/opengrowth/table-sources. A
 source that has changed fails its checksum, and needs reviewing before its
 digest is updated.
 
-Each owner's check first runs a self-test: it changes a row in a copy of
-the tables and requires exactly that finding, so that it cannot pass by
-comparing nothing. A difference from a source fails the check unless its
-row is listed, with the reason, in that module's KNOWN; a listed row that
-no longer differs fails it too, so the lists cannot go stale. Standard
-library only.
+Each owner's check first runs two self-tests, each on a copy of the tables:
+the owner's own, which changes a row's values, and one that moves a row's
+age by 1e-6 years. Each requires exactly the finding its change makes, so
+that the check cannot pass by comparing nothing. A difference from a source
+fails the check unless its row is listed, with the reason, in that module's
+KNOWN, or, for an age, in its KNOWN_AGES; a listed row that no longer
+differs fails it too, so the lists cannot go stale. A row listed in KNOWN is
+excused every difference in its values, so only rows no calculation reads
+are listed there; a row listed in KNOWN_AGES still has its values checked.
+Standard library only.
 """
 
 import argparse
+import copy
 import sys
 from pathlib import Path
 
@@ -38,9 +43,32 @@ import trisomy21_aap  # noqa: E402
 import turner  # noqa: E402
 import uk90  # noqa: E402
 import who  # noqa: E402
-from common import ROOT, fetch, load_tables  # noqa: E402
+from common import MEASUREMENTS, ROOT, SEXES, fetch, load_tables, rows  # noqa: E402
 
 OWNERS = {"who": who, "cdc": cdc, "uk90": uk90, "trisomy-21": trisomy21, "trisomy-21-aap": trisomy21_aap, "turner": turner}
+MOVE = 1e-6
+
+
+def listed(owner, finding):
+    """The known differences that would excuse a finding."""
+    return getattr(owner, "KNOWN_AGES", {}) if finding.kind == "age" else owner.KNOWN
+
+
+def age_self_test(owner, tables, directory):
+    """Moving the middle row of an owner's first table by 1e-6 years must
+    give exactly that row's age finding: none of the tables gives its ages
+    to fewer than 8 places, unless as its source gives them."""
+    mutated = copy.deepcopy(tables)
+    name = owner.TABLE_NAMES[0]
+    measurement, sex = next((m, s) for m in MEASUREMENTS for s in SEXES if rows(mutated[name], m, s))
+    found = rows(mutated[name], measurement, sex)
+    row = found[len(found) // 2]
+    row["decimal_age"] += MOVE
+    findings, _ = owner.check(mutated, directory)
+    unknown = [f for f in findings if f.row not in listed(owner, f)]
+    if [(f.kind, f.row) for f in unknown] != [("age", (name, measurement, sex, row["decimal_age"]))]:
+        return f"moving {name} {measurement} {sex}s at {row['decimal_age'] - MOVE} years by 1e-6 years should give exactly its age finding, but gave\n  " + "\n  ".join(f.message for f in unknown or [])
+    return None
 
 
 def run(owner, data):
@@ -48,21 +76,24 @@ def run(owner, data):
     directory = fetch(owner.OWNER, owner.SOURCES)
     count = len(owner.SOURCES)
     print(f"{owner.TITLE}: " + ("1 source, matching its" if count == 1 else f"{count} sources, each matching its") + " pinned SHA-256")
-    problem = owner.self_test(load_tables(ROOT / "data", owner.TABLE_NAMES), directory)
-    if problem:
-        print(f"  self-test failed: {problem}")
-        return 1
-    print(f"  self-test: {owner.SELF_TEST}")
+    ours = load_tables(ROOT / "data", owner.TABLE_NAMES)
+    for problem in (owner.self_test(ours, directory), age_self_test(owner, ours, directory)):
+        if problem:
+            print(f"  self-test failed: {problem}")
+            return 1
+    print(f"  self-test: {owner.SELF_TEST}; a row's age moved by 1e-6 years is found")
     findings, lines = owner.check(load_tables(data, owner.TABLE_NAMES), directory)
     for line in lines:
         print(f"  {line}")
-    known = [f for f in findings if f.row in owner.KNOWN]
-    unknown = [f for f in findings if f.row not in owner.KNOWN]
-    stale = [row for row in owner.KNOWN if row not in {f.row for f in known}]
-    for reason in dict.fromkeys(owner.KNOWN[f.row] for f in known):
+    known = [f for f in findings if f.row in listed(owner, f)]
+    unknown = [f for f in findings if f.row not in listed(owner, f)]
+    ages = getattr(owner, "KNOWN_AGES", {})
+    stale = [row for row in owner.KNOWN if row not in {f.row for f in known if f.kind != "age"}]
+    stale += [row for row in ages if row not in {f.row for f in known if f.kind == "age"}]
+    for reason in dict.fromkeys(listed(owner, f)[f.row] for f in known):
         print(f"  known differences, {reason}:")
         for finding in known:
-            if owner.KNOWN[finding.row] == reason:
+            if listed(owner, finding)[finding.row] == reason:
                 print(f"    {finding.message}")
     for finding in unknown:
         print(f"  {finding.message}")
@@ -72,7 +103,8 @@ def run(owner, data):
     if problems:
         print(f"  {problems} problems")
     else:
-        print("  OK: every row matches its sources" + (f", apart from {len(owner.KNOWN)} known rows" if owner.KNOWN else ""))
+        apart = [f"{len(owner.KNOWN)} known rows"] * bool(owner.KNOWN) + [f"{len(ages)} known ages"] * bool(ages)
+        print("  OK: every row matches its sources" + (", apart from " + " and ".join(apart) if apart else ""))
     return problems
 
 

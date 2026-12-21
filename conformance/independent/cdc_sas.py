@@ -179,17 +179,21 @@ def lms_sds(x, L, M, S, log_below=0.0):
     return ((x / M) ** L - 1) / (L * S)
 
 
+def sigma_at(sex, years):
+    """CDC's sigma for its extended BMI method at an age in years, from the
+    quadratic in age that cdcanthro uses (R/cdc_z.R), rounded as it rounds it."""
+    if sex == "male":
+        return round(0.3728 + 0.5196 * years - 0.0091 * years**2, 8)
+    return round(0.8334 + 0.3712 * years - 0.0011 * years**2, 8)
+
+
 def program_sds(measurement, child, tables):
     """CDC's program's SDS, as cdcanthro reproduces it, and why it differs from opengrowth's method, if it does."""
     L, M, S = interpolate(tables[measurement, child.sex], child.months, cubic=False)
     z = lms_sds(child.values[measurement], L, M, S, log_below=0.01)
     if measurement == "bmi" and NORMAL.cdf(z) >= 0.95:
         p95 = M * (1 + L * S * NORMAL.inv_cdf(0.95)) ** (1 / L)
-        years = child.months / 12
-        if child.sex == "male":
-            sigma = round(0.3728 + 0.5196 * years - 0.0091 * years**2, 8)
-        else:
-            sigma = round(0.8334 + 0.3712 * years - 0.0011 * years**2, 8)
+        sigma = sigma_at(child.sex, child.months / 12)
         centile = 90 + 10 * NORMAL.cdf((child.values[measurement] - p95) / sigma)
         return (NORMAL.inv_cdf(centile / 100) if centile < 100 else 8.21), "95th centile"
     if measurement == "height" and abs(L) < 0.01:

@@ -63,9 +63,11 @@ These concern the engine called directly, not the API, which refuses such reques
 
 Some of the RCPCH server's behaviour looks unintended but changes calculated values, so opengrowth reproduces it exactly until clinicians have reviewed it:
 
-- The WHO chart age grid from 2 to 5 years lists 3.083 years twice, so it is out of order at that point.
 - The Cole nine-centile collection is drawn at SDS rounded to two-thirds only for UK-WHO; for the other references each line is at its centile's exact SDS.
 - WHO SDS lookups interpolate linearly, but WHO's measurement at an SDS does not, so between table ages the two directions are not exact inverses.
+- WHO weight and BMI lines asked for by SDS beyond 3 SD use the LMS formula, as WHO's centile tables do, where WHO's SD tables and its SDS calculation use its restricted rule: by up to 10.4 kg/m² for BMI at 4 SD ([The WHO reference](background/who.md#beyond-3-sd)).
+- WHO's table from 2 to 5 years gives day 1,827's age to 4 decimal places, as 5.0021 years, which moves chart lines at 5.0 years by up to 0.00011 cm.
+- CDC's extended BMI method takes the 95th centile at SDS 1.645, where CDC takes it at 1.6449, so a BMI above the 95th centile gets an SDS up to 0.0002 below CDC's, and the lines above it are up to 0.0018 kg/m² from CDC's.
 - A `null` `gestation_weeks` or `gestation_days` gets a 422 whose message is Python `TypeError` text, which opengrowth repeats until a clearer message is agreed.
 
 The full record, with the reasoning for each, is in section 6 of the [standard](https://github.com/ohtf/opengrowth/blob/main/spec/standard.md), and the evidence is in the [conformance suite](https://github.com/ohtf/opengrowth/blob/main/conformance/README.md).

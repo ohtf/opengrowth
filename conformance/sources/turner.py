@@ -30,7 +30,7 @@ workbook, for anyone checking the reading, though nothing here reads it.
 import copy
 import math
 
-from common import COLUMNS, MEASUREMENTS, SEXES, Finding, Source, compare, row_key, rows, xlsx_rows
+from common import COLUMNS, MEASUREMENTS, SEXES, Finding, Source, age_finding, compare, row_key, rows, xlsx_rows
 
 OWNER = "turner"
 TITLE = "Turner table against the paper it comes from"
@@ -151,6 +151,9 @@ def check(tables, directory, means=LYON_1985):
         if age not in fitted:
             finding(f"{where}: the paper has no mean at this age")
             continue
+        moved = age_finding(TABLE, "height", "female", row["decimal_age"], float(age), None, where, "the paper's age")
+        if moved:
+            findings.append(moved)
         if (float(row["L"]), float(row["S"])) != (L, S):
             finding(f"{where}: L {row['L']} and S {row['S']}, where the paper gives {L} and {S}")
         if compare(row["M"], fitted[age], M_PLACES) == "different":

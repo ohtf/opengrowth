@@ -41,7 +41,10 @@ class Source:
 
 @dataclass(frozen=True)
 class Finding:
-    """A difference, keyed by the row of opengrowth's table it concerns.
+    """A difference, keyed by the row of opengrowth's table it concerns, and
+    of one of two kinds: "values", and "age", where a row's age is not its
+    source's. A values finding names the row's age to 4 places, and an age
+    finding names it exactly, so that a known age excuses only that age.
 
     Differences between the sources themselves have the table "sources"."""
 
@@ -50,6 +53,7 @@ class Finding:
     sex: str
     age: float
     message: str
+    kind: str = "values"
 
     @property
     def row(self):
@@ -59,6 +63,20 @@ class Finding:
 def row_key(age):
     """A row's age as findings and known differences name it: years, to 4 places."""
     return round(age, 4)
+
+
+def age_finding(table, measurement, sex, age, theirs, places, where, source):
+    """An age finding if a row's age is not `theirs`, its source's, either
+    exactly or, with `places`, to the decimal places its table gives ages to;
+    otherwise None. The checks match rows to their sources at 4 places, as
+    rcpchgrowth's lookups match ages, so this is what finds a row whose age is
+    given to fewer places than its table's others, which moves every
+    interpolation through it."""
+    noise = 4 * sys.float_info.epsilon * max(1.0, abs(theirs))
+    if abs(age - theirs) <= (0.0 if places is None else 0.5 * 10.0 ** -places) + noise:
+        return None
+    shown = repr(theirs) if places is None else f"{theirs:.{places}f}, to the table's {places} places"
+    return Finding(table, measurement, sex, age, f"{where}: age {age!r} years, where {source} is {shown}", kind="age")
 
 
 def download(url):
