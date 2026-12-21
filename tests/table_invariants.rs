@@ -308,15 +308,32 @@ fn both_checks_catch_errors_injected_into_every_table() {
     assert_none(&missed, "injected errors missed");
 }
 
-/// A fresh, empty scratch directory unique to this test.
-fn scratch(name: &str) -> PathBuf {
+/// A scratch directory, removed when the test ends, whether it passes or
+/// fails.
+struct Scratch(PathBuf);
+
+impl std::ops::Deref for Scratch {
+    type Target = Path;
+    fn deref(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+/// A fresh scratch directory unique to this test, with a `who` directory.
+fn scratch(name: &str) -> Scratch {
     let dir = std::env::temp_dir().join(format!(
         "opengrowth-invariants-{name}-{}",
         std::process::id()
     ));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(dir.join("who")).expect("scratch directory");
-    dir
+    Scratch(dir)
 }
 
 /// CAPA #3's test of effectiveness: `rcpchgrowth` 4.6.5's WHO 2006 child
@@ -354,5 +371,4 @@ fn both_checks_find_the_row_that_held_the_boys_values_in_rcpchgrowth_4_6_5() {
     let copies = copy_findings(&store);
     assert_eq!(copies.len(), 1, "{copies:#?}");
     assert!(copies[0].contains("height at 5.0021 years"), "{copies:#?}");
-    let _ = fs::remove_dir_all(&dir);
 }
