@@ -197,7 +197,7 @@ RCPCH may continue to change `rcpchgrowth`, freeze it, or deprecate it. opengrow
 
 Needed: which upstream version the goldens are pinned to; how upstream changes are reviewed (adopt, decline, or record as divergence); and what becomes the reference if upstream stops being maintained.
 
-**Working assumption:** pin goldens to the latest released `rcpchgrowth` version at the time of `R3`. Review each later upstream release for clinical changes and adopt them through the normal clinical safety process, recording any declined change as an intentional divergence. If upstream stops, the pinned version plus the independent vectors remain the reference, and opengrowth becomes the maintained implementation. The Python bindings (`R18`) are published as `opengrowth` on PyPI, not under the `rcpchgrowth` name.
+**Working assumption:** pin goldens to the latest released `rcpchgrowth` version at the time of `R3`. Review each later upstream release for clinical changes and adopt them through the normal clinical safety process, recording any declined change as an intentional divergence. The review follows the upstream releases procedure in `qms/procedures.md`: `s/upstream-diff` lists every change, and the table checks and independent checks must pass on the new release before the goldens are regenerated from it (`R65`). If upstream stops, the pinned version plus the independent vectors remain the reference, and opengrowth becomes the maintained implementation. The Python bindings (`R18`) are published as `opengrowth` on PyPI, not under the `rcpchgrowth` name.
 
 ---
 

@@ -194,7 +194,7 @@ The other values opengrowth calculates:
 
 ## Goldens
 
-All are produced by `s/goldens` from `rcpchgrowth==4.6.6` installed from PyPI by `s/reference-python`, or, for `http_*`, by `s/reference-server`, which checks out the upstream server at a pinned commit and installs its pinned dependencies with `rcpchgrowth` 4.6.6 in place of the 4.6.4 it pins. Besides `_build_info.py`, 4.6.6 differs from 4.6.4 in three clinical fixes: the WHO girls' height row at day 1,827, the UK Trisomy 21 BMI limit, and exact gestational ages in the chart age grids (`spec/standard.md` section 6.2). Each file records its generator and the exact Python, SciPy, NumPy, and `rcpchgrowth` versions.
+All are produced by `s/goldens` from `rcpchgrowth==4.6.6` installed from PyPI by `s/reference-python`, or, for `http_*`, by `s/reference-server`, which checks out the upstream server at a pinned commit and installs its pinned dependencies with `rcpchgrowth` 4.6.6 in place of the 4.6.4 it pins. Besides `_build_info.py`, and the tests and unused resource files that 4.6.5 stopped shipping, none of them a table opengrowth embeds, 4.6.6 differs from 4.6.4 in three clinical fixes: the WHO girls' height row at day 1,827, the UK Trisomy 21 BMI limit, and exact gestational ages in the chart age grids (`spec/standard.md` section 6.2; `s/upstream-diff 4.6.4 4.6.6`). The goldens are regenerated for a new release only once the table checks and the independent checks pass on it (`qms/procedures.md`, Upstream releases). Each file records its generator and the exact Python, SciPy, NumPy, and `rcpchgrowth` versions.
 
 | File | Generator | Contents |
 | --- | --- | --- |
