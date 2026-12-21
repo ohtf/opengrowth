@@ -3,14 +3,17 @@
 
 #![cfg(feature = "embedded-data")]
 
-//! UK-WHO SDS against both oracles (`spec/standard.md` sections 5.2 and 8):
+//! UK-WHO ages and SDS against both oracles (`spec/standard.md` sections 5.2
+//! and 8):
 //!
 //! 1. The independent R vectors: about 4,000 fictional children computed by
 //!    Tim Cole's R implementation, at 1e-3 absolute SDS, the gate the Python
-//!    engine passes.
+//!    engine passes, and with his chronological and corrected ages, to the
+//!    places his file gives them.
 //! 2. The Python reference engine's output for the same inputs, at 1e-9,
 //!    with the bit-exact agreement rate reported because a byte-identical
-//!    API (Profile B) needs bit-identical SDS.
+//!    API (Profile B) needs bit-identical SDS. Ages must be bit-identical:
+//!    each is a whole number of days divided by 365.25.
 //!
 //! Uses the embedded tables, or the files in `$OPENGROWTH_REFERENCE_DATA_DIR`
 //! layered over them if it is set.
@@ -28,6 +31,9 @@ use opengrowth::{
 
 /// The independent oracle's tolerance, as in rcpchgrowth's test_uk_who.py.
 const R_TOLERANCE: f64 = 1e-3;
+/// Tim Cole's ages are rounded to 9 decimal places and then to 10
+/// significant figures, so each is within 5.5e-9 years of the exact age.
+const R_AGE_TOLERANCE: f64 = 5.5e-9;
 /// The Python goldens' tolerance for SDS (`spec/standard.md` section 5.2).
 const PYTHON_TOLERANCE: f64 = 1e-9;
 /// Where the platform maths library is the one the goldens were made with,
@@ -43,6 +49,8 @@ struct RVector {
     sex: Sex,
     measurement_method: MeasurementMethod,
     observation_value: f64,
+    chronological_age: f64,
+    corrected_age: f64,
     corrected_sds: Option<f64>,
     chronological_sds: Option<f64>,
 }
@@ -109,6 +117,7 @@ fn uk_who_sds_matches_r_vectors_and_python() {
     let mut vs_python_libm_pow = Agreement::default();
     let mut centiles = Agreement::default();
     let mut ages = Agreement::default();
+    let mut ages_vs_r = Agreement::default();
     let mut both_absent = 0;
 
     for (vector, python) in vectors.iter().zip(&golden.cases) {
@@ -120,8 +129,29 @@ fn uk_who_sds_matches_r_vectors_and_python() {
         let chronological_age = chronological_decimal_age(birth, observed);
         let corrected_age =
             corrected_decimal_age(birth, observed, gestation).expect("dates in order");
-        ages.record(chronological_age, python.chronological_decimal_age);
-        ages.record(corrected_age, python.corrected_decimal_age);
+        for (kind, ours, r, py) in [
+            (
+                "chronological",
+                chronological_age,
+                vector.chronological_age,
+                python.chronological_decimal_age,
+            ),
+            (
+                "corrected",
+                corrected_age,
+                vector.corrected_age,
+                python.corrected_decimal_age,
+            ),
+        ] {
+            ages_vs_r.record(ours, r);
+            ages.record(ours, py);
+            if (ours - r).abs() > R_AGE_TOLERANCE {
+                failures.push(format!("case {i} {kind} age: R {r}, Rust {ours}"));
+            }
+            if ours.to_bits() != py.to_bits() {
+                failures.push(format!("case {i} {kind} age: Python {py}, Rust {ours}"));
+            }
+        }
 
         let calculate = |age| {
             sds_for_measurement(
@@ -215,6 +245,7 @@ fn uk_who_sds_matches_r_vectors_and_python() {
         }
     }
 
+    eprintln!("ages vs R (tol 5.5e-9):    {}", ages_vs_r.summary());
     eprintln!("ages vs Python:            {}", ages.summary());
     eprintln!("SDS vs R (tolerance 1e-3): {}", vs_r.summary());
     eprintln!("SDS vs Python (std pow):   {}", vs_python.summary());
