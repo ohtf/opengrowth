@@ -44,6 +44,10 @@ jobs:
         run: |
           upstream="$(s/reference-tables)"
           cd data && find . -name '*.json' -print0 | xargs -0 -I{} cmp {} "$upstream/{}"
+      # The tool that lists an upstream release's changes for review must
+      # still find each of the 4.6.5 to 4.6.6 upgrade's (R65).
+      - name: Upstream release diff finds the 4.6.6 changes
+        run: s/upstream-diff --self-test
       # The sources are pinned by SHA-256 and checked on every run, so a
       # cached copy is safe, and spares the hosts that serve them: the
       # Internet Archive refuses bursts of downloads.

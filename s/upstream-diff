@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# List every change between two rcpchgrowth releases, classed for review, as
+# Markdown on stdout (R65): s/upstream-diff OLD NEW, each a version on PyPI or
+# a wheel, or each a checkout. --self-test checks that the 4.6.5 to 4.6.6
+# upgrade gives its known changes, as CI does.
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec python3 -I "$root/qms/tools/upstream.py" "$@"
