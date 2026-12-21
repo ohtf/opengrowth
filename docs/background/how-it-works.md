@@ -78,7 +78,7 @@ Mid-parental height uses UK-WHO, WHO, or CDC. Each parent's height is converted 
 
 ## How opengrowth is checked
 
-- Against Tim Cole's independent test vectors, the R vectors: all 7,721 UK-WHO SDS agree within 0.001, and every value the vectors leave out, opengrowth leaves out too.
+- Against Tim Cole's independent test vectors, the R vectors: all 7,721 UK-WHO SDS agree within 0.001, every value the vectors leave out, opengrowth leaves out too, and every child's chronological and corrected age agrees with his, at gestations from 22 to 44 weeks.
 - Against Tim Cole's `sitar` R package, over UK-WHO from 26 weeks' gestation to 20 years, on every day to 13 weeks after term and every half month after that: all 25,175 SDS that both calculate agree to within 10⁻¹² once two known differences are allowed for, chiefly that from 2 weeks to 4 years opengrowth reads WHO's daily rows, where `sitar` interpolates between weekly and monthly rows, which moves SDS by up to 0.014.
 - Against WHO's own `anthro` software, on an external audit's 26,122 WHO test cases: all 92,315 SDS that both calculate for a child measured in the position WHO expects at their age agree to the 2 decimal places `anthro` gives, and the others agree once converted by 0.7 cm, which opengrowth cannot do.
 - Against WHO's own `anthro` software, unrounded, at every day from birth to 5 years: all 14,616 SDS agree to within 10⁻¹².
@@ -90,6 +90,8 @@ Mid-parental height uses UK-WHO, WHO, or CDC. Each parent's height is converted 
 - Against the RCPCH server: every captured request, more than 34,000, gets the same response outside provenance, apart from the listed differences.
 
 The [conformance suite](https://github.com/ohtf/opengrowth/blob/main/conformance/README.md) has the details, and CI runs it on every change.
+
+Some results have no independent check. No other implementation of the Trisomy 21 and Turner references has been found, so their results are checked against `rcpchgrowth`, and their tables against their papers or RCPCH's own files. For CDC under 2 years, and for CDC head circumference, no other implementation's SDS have been compared: their tables and chart lines are checked against WHO's and CDC's own. On days 1,827 to 1,856, the last 30 of the WHO 2006 standard, no other implementation calculates SDS from the standard, so opengrowth's are checked against WHO's method, calculated from WHO's own tables. UK-WHO's chart lines, and the correction for gestation that WHO and CDC apply, are checked only against `rcpchgrowth`. The conformance suite's [coverage matrix](https://github.com/ohtf/opengrowth/blob/main/conformance/README.md#what-the-independent-checks-cover) shows what each check covers.
 
 ## Further reading
 
