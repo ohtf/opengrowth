@@ -44,7 +44,7 @@ jobs:
         run: |
           upstream="$(s/reference-tables)"
           cd data && find . -name '*.json' -print0 | xargs -0 -I{} cmp {} "$upstream/{}"
-      # Every row of the WHO, CDC, and UK90 tables must match its sources,
+      # Every row of the reference tables must match its sources,
       # apart from the listed known differences (R62, CAPA #3).
       - name: Reference tables match their sources
         run: s/check-table-sources

@@ -9,7 +9,7 @@
 | `s/deny` | `cargo deny check`: dependency licences, advisories, bans, and sources (`deny.toml`). |
 | `s/conformance` | The conformance suites with their agreement reports: R vectors, Python goldens, SciPy, NumPy, CPython, the engine conformance cases, and the FastAPI HTTP replays (every operation of every reference). |
 | `s/reference-python` | Creates the pinned Python reference environment (`rcpchgrowth==4.6.6` from PyPI) with `uv`, in `~/.cache/opengrowth/reference-python` or `$OPENGROWTH_REFERENCE_VENV`. |
-| `s/check-table-sources` | Checks every row of the WHO, CDC, and UK90 tables in `data/` against their sources, downloading the pinned sources on first use (`conformance/sources/check.py`). `--only who` checks one owner's tables; `--data DIR` checks another copy. CI runs it. |
+| `s/check-table-sources` | Checks every row of the reference tables in `data/` against their sources, downloading the pinned sources on first use (`conformance/sources/check.py`). `--only who` checks one owner's tables; `--data DIR` checks another copy. CI runs it. |
 | `s/reference-tables` | Prints a directory of `rcpchgrowth` 4.6.6's own reference tables, downloading the wheel from PyPI on first use. CI checks every file in `data/` against them. |
 | `s/goldens` | Regenerates `conformance/expected/` from the reference environments. Pass generator names to run only some. |
 | `s/reference-server` | Checks out the upstream FastAPI server at a pinned commit and installs its dependencies, in `~/.cache/opengrowth/reference-server` or `$OPENGROWTH_REFERENCE_SERVER`. Used by `s/goldens http_uk_who` and `s/bench`. |

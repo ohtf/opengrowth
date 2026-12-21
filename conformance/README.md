@@ -22,19 +22,25 @@ The R vectors are fictional and contain no patient data. They are AGPL-3.0-or-la
 
 Every check above compares calculated results, so a table copied wrongly upstream, such as `rcpchgrowth` 4.5.0 to 4.6.5's WHO girls' height row at day 1,827, passes them all as long as opengrowth copies it too. Two checks look at the tables themselves (CAPA [#3](https://github.com/ohtf/opengrowth/issues/3)):
 
-- **Against their sources** (`R62`). `s/check-table-sources` (`sources/check.py`) compares every row of the WHO, CDC, and UK90 tables with their sources, and CI runs it on every change:
+- **Against their sources** (`R62`). `s/check-table-sources` (`sources/check.py`) compares every row of every reference table with its sources, and CI runs it on every change:
   - **WHO** (`sources/who.py`): WHO's own publications. The daily tables against WHO's `anthro` software, to 1,826 days, and its expanded tables, to 1,856; the earlier infant table, which the CDC reference uses, against WHO's weekly and monthly tables; and the 2007 reference against WHO's `anthroplus` software.
   - **CDC** (`sources/cdc.py`): CDC's own 2000 LMS files, and its 2022 extended BMI file for each BMI row's sigma, from the Internet Archive's copies, because cdc.gov refuses automated downloads. As a second copy, the CDC table in Tim Cole's `sitar` R package, transcribed separately from CDC's spreadsheets.
   - **UK90** (`sources/uk90.py`): Tim Cole's own copy, the British 1990 rows of the UK-WHO table in `sitar`, from 26 weeks' gestation to 20 years. The preterm rows from 23 to 25 weeks, which `sitar` lacks, are checked only against RCPCH's own UK-WHO file in its `growth-references` repository, which is not independent of `rcpchgrowth`.
+  - **UK Trisomy 21** (`sources/trisomy21.py`): RCPCH's workbook of the 2002 reference, `LMS_Downs.xlsx`, in `growth-references`. The paper gives no LMS values, and no other copy of them has been found, so this shows only that the table was copied faithfully.
+  - **AAP Trisomy 21** (`sources/trisomy21_aap.py`): the 2015 paper's own supplement, Supplemental Tables 4 to 19, read from its PDF. The exception is boys' head circumference from 2 to 20 years, whose table a 2022 erratum replaced: the erratum cannot be downloaded automatically, so those rows are checked against the pedi-growth project's copy of its values, transcribed independently of RCPCH. The supplement's centiles must also agree with its own L, M, and S, which checks the reading of every row.
+  - **Turner** (`sources/turner.py`): the 1985 paper's mean heights, transcribed from its Table 1 and refitted with the natural cubic spline that RCPCH's notes describe. Every M must equal the refit to the 2 places given, and every L and S the paper's; every row must also equal RCPCH's workbook. A mean misread by 0.1 cm at any age fails the refit, so the refit checks the transcription too.
 
-  Every row must equal its owner's values, or agree with a second copy to the places opengrowth gives, and every source row in a table's range must be there once. Every source is pinned by SHA-256 and downloaded on first use; `sources/rdata.py` reads R's data files without R. Each owner's check first runs a self-test that changes a row and requires exactly that finding; for WHO, it gives the day-1827 row the boys' values again. Trisomy 21 and Turner are next.
+  Every row must equal its owner's values, or agree with a second copy to the places opengrowth gives, and every source row in a table's range must be there once. Every source is pinned by SHA-256 and downloaded on first use; `sources/rdata.py` reads R's data files without R, and `sources/pdftext.py` reads a PDF's tables without a PDF library. Each owner's check first runs a self-test that changes a row and requires exactly that finding; for WHO, it gives the day-1827 row the boys' values again.
 - **Without a source** (`R61`). `tests/table_invariants.rs` checks all 79 tables for a row identical to the other sex's at the same age, and for an interior row whose L, M, or S strays from the curve through its neighbours by an amount that would change an SDS by more than 0.05, more than the table's own rounding allows, and more than six times the rows three away, which it cannot influence. Each would have caught the day-1827 row, and the test shows it.
 
-At this commit, every row of the WHO, CDC, and UK90 tables matches its sources, apart from 6 known rows that no calculation reads:
+At this commit, every row of every table matches its sources, apart from 6 known rows that no calculation reads:
 
 - **WHO**: 15,958 rows, and WHO's publications agree with each other in all 14,728 rows where they overlap. In `who/pre_2025/who_infants.json`, head circumference S at birth and 1 week is given to 4 places where WHO gives 5 (0.0369 for boys at birth, where WHO gives 0.03686): 4 rows. The CDC reference, the only one that uses the table, takes head circumference to 3 years from its own infant table.
 - **CDC**: 1,490 rows, 1,472 of them also against `sitar`, which stops at 239.5 months. In `cdc_infants.json`, the length row at 24 months is not CDC's, whose infant file goes from 23.5 to 24.5 months, and its source is unknown: 2 rows. The CDC reference takes length from WHO before 2 years.
 - **UK90**: 1,586 rows against Tim Cole's copy, and all 116 preterm rows equal RCPCH's file, 14 of them checked against it alone.
+- **UK Trisomy 21**: 1,854 rows against RCPCH's workbook. 277 BMI values are given to 6 significant figures where the workbook gives 7 (`ROUNDED` counts them by column); the largest change they make to an SDS is 0.00004.
+- **AAP Trisomy 21**: 561 rows equal the supplement, and the 37 rows of boys' head circumference from 2 to 20 years agree with pedi-growth's copy of the erratum to opengrowth's 3 places; the 2015 table differs from the erratum in all 37. The supplement's 5,382 centiles agree with its L, M, and S if the columns headed 10th and 90th are taken at SDS -4/3 and 4/3, which are the 9th and 91st centiles, and those headed 2nd, 25th, 75th, and 98th at SDS -2, -2/3, 2/3, and 2, as in Cole's nine-centile format. opengrowth calculates centiles from L, M, and S, so the headings do not affect it.
+- **Turner**: 20 rows. The refit reproduces every M to 2 places, with a residual SD of 1.07 cm, where RCPCH's notes give 1.1.
 
 The source-free checks find nothing in any table.
 
@@ -116,7 +122,7 @@ One difference is deliberate and enumerated in `tests/engine_cases.rs`: for an o
 s/reference-python   # once: create the pinned Python environment
 s/goldens            # only when regenerating goldens
 s/conformance        # run the suites with their reports
-s/check-table-sources   # every WHO, CDC, and UK90 table row against its sources
+s/check-table-sources   # every reference table row against its sources
 ```
 
 `cargo test` runs every suite against the embedded tables, in CI too; set `$OPENGROWTH_REFERENCE_DATA_DIR` to layer imported files over them. `s/conformance` runs the same suites with their agreement reports.

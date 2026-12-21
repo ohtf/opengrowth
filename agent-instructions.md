@@ -49,7 +49,7 @@ See [s/README.md](s/README.md). The main ones:
 - `s/conformance` - the differential suite against the R vectors, Python goldens, and SciPy grid
 - `s/reference-python` and `s/goldens` - the pinned Python reference environment, and regenerating goldens from it
 - `s/reference-tables` - `rcpchgrowth` 4.6.6's own tables, from PyPI; CI checks that every file in `data/` is identical to them
-- `s/check-table-sources` - every row of the WHO, CDC, and UK90 tables against their sources; run it after any change to `data/`
+- `s/check-table-sources` - every row of the reference tables against their sources; run it after any change to `data/`
 
 ## Before every commit
 

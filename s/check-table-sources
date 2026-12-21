@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Check every row of the WHO, CDC, and UK90 tables in data/ against their
-# sources, downloading the pinned sources on first use (R62, CAPA #3).
-# --only who|cdc|uk90 checks one owner; --data DIR checks another copy.
+# Check every row of the reference tables in data/ against their sources,
+# downloading the pinned sources on first use (R62, CAPA #3). --only OWNER
+# checks one owner's tables (who, cdc, uk90, trisomy-21, trisomy-21-aap, or
+# turner); --data DIR checks another copy.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 exec python3 -I "$root/conformance/sources/check.py" "$@"
