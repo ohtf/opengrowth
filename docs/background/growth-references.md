@@ -46,6 +46,8 @@ The WHO reference joins the WHO 2006 growth standard, daily from birth to 1,856 
 
 [The WHO reference](who.md) explains how opengrowth calculates WHO results beyond 3 SD and between the table's ages.
 
+opengrowth's CDC results are checked on every change against CDC's own SAS program, on the 10,000 children aged 3.6 to 20 years whose results CDC's R package `cdcanthro` keeps as test data. Where the two calculate the same way, they agree to within 10⁻⁸. Elsewhere they differ by up to 0.0015 SD, for known reasons: CDC's program interpolates linearly between its tables' half-month ages, where opengrowth interpolates cubically, and for BMI above the 95th centile opengrowth, like `rcpchgrowth`, takes that centile at an SDS of 1.645, where CDC takes it at 1.6449 ([conformance](https://github.com/ohtf/opengrowth/blob/main/conformance/README.md#calculations-against-independent-implementations)).
+
 ## Where the data come from
 
 Every table opengrowth uses is compiled into it, as published in `rcpchgrowth` 4.6.6, and checked against its recorded SHA-256 checksum before it is first used. `opengrowth data manifest` lists each table with its source, file, checksum, and terms, and every result's provenance names the tables it read.

@@ -80,6 +80,7 @@ Mid-parental height uses UK-WHO, WHO, or CDC. Each parent's height is converted 
 
 - Against Tim Cole's independent test vectors, the R vectors: all 7,721 UK-WHO SDS agree within 0.001, and every value the vectors leave out, opengrowth leaves out too.
 - Against WHO's own `anthro` software, on an external audit's 26,122 WHO test cases: all 92,315 SDS that both calculate for a child measured in the position WHO expects at their age agree to the 2 decimal places `anthro` gives, and the others agree once converted by 0.7 cm, which opengrowth cannot do.
+- Against CDC's own SAS program, on 10,000 children from 3.6 to 20 years: all 30,000 SDS agree to within 10⁻⁸ once four known differences in method are allowed for, chiefly that CDC's program interpolates linearly between ages, where opengrowth interpolates cubically.
 - Against `rcpchgrowth` 4.6.6: the same 7,721 SDS and centiles, and thousands of other cases, are identical to the last bit.
 - Against the RCPCH server: every captured request, more than 34,000, gets the same response outside provenance, apart from the listed differences.
 

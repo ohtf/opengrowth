@@ -248,7 +248,9 @@ def check(og, directory):
     cases = load_cases(directory / "cases.csv")
     anthro = load_results(directory / "r-anthro.csv")
     rcpch = load_results(directory / "py-rcpchgrowth.csv")
+    refused = og.refused
     ours, conv = run(og, cases)
+    refused = og.refused - refused
     problems = []
     problem = self_test(cases, ours, conv, anthro, rcpch)
     if problem:
@@ -256,11 +258,11 @@ def check(og, directory):
     lines = ["self-test: one SDS changed by 0.01 gives exactly that finding against each implementation"] if not problem else []
     lines.append(
         f"{len(cases):,} cases: {len(ours):,} measurements, and {len(conv):,} with the length or height converted as anthro "
-        f"would; opengrowth gave {sum(o is not None for o in ours.values()):,} SDS. The API refused {og.refused:,}, as "
+        f"would; opengrowth gave {sum(o is not None for o in ours.values()):,} SDS. The API refused {refused:,}, as "
         "more than 8 SD from the mean (15 for BMI), zero or less, or beyond the tables, and the CLI answered them"
     )
-    if og.refused != REFUSED:
-        problems.append(f"the API refused {og.refused:,} requests, where REFUSED expects {REFUSED:,}")
+    if refused != REFUSED:
+        problems.append(f"the API refused {refused:,} requests, where REFUSED expects {REFUSED:,}")
     by_anthro, by_rcpch = compare(cases, ours, conv, anthro, rcpch)
     lines.append(f"against WHO's anthro 1.1.0, as the audit ran it, to its 2 decimal places: {by_anthro.agree:,} agree, differing by at most {by_anthro.largest:.8f}")
     lines += known_lines(by_anthro)
