@@ -29,7 +29,8 @@ THREADS = 8
 
 @dataclass(frozen=True)
 class Request:
-    """One measurement, as the API and the CLI take it, at term."""
+    """One measurement, as the API and the CLI take it, at term unless a
+    gestation is given, as (weeks, days)."""
 
     reference: str
     sex: str
@@ -37,6 +38,17 @@ class Request:
     observation_date: str
     measurement: str
     value: float
+    gestation: tuple = (40, 0)
+
+
+@dataclass(frozen=True)
+class Result:
+    """opengrowth's answer to a request: each SDS, or None where it gives
+    none, and the corrected age it calculated, in years."""
+
+    chronological_sds: float | None
+    corrected_sds: float | None
+    corrected_age: float | None
 
 
 class Opengrowth:
@@ -101,6 +113,10 @@ class Opengrowth:
 
     def sds(self, requests):
         """Each request's chronological SDS, or None where opengrowth gives none."""
+        return [result.chronological_sds for result in self.results(requests)]
+
+    def results(self, requests):
+        """Each request's Result."""
         with ThreadPoolExecutor(THREADS) as pool:
             return list(pool.map(self._one, requests, chunksize=64))
 
@@ -113,15 +129,17 @@ class Opengrowth:
             "observation_date": request.observation_date,
             "observation_value": request.value,
             "sex": request.sex,
-            "gestation_weeks": 40,
-            "gestation_days": 0,
+            "gestation_weeks": request.gestation[0],
+            "gestation_days": request.gestation[1],
             "measurement_method": request.measurement,
         }
         connection.request("POST", f"/{request.reference}/calculation", body=json.dumps(body), headers={"Content-Type": "application/json"})
         response = connection.getresponse()
         payload = response.read()
         if response.status == 200:
-            return json.loads(payload)["measurement_calculated_values"]["chronological_sds"]
+            doc = json.loads(payload)
+            values = doc["measurement_calculated_values"]
+            return Result(values["chronological_sds"], values["corrected_sds"], doc["measurement_dates"]["corrected_decimal_age"])
         if response.status != 422:
             sys.exit(f"POST /{request.reference}/calculation {body}: {response.status} {payload[:300]!r}")
         with self.lock:
@@ -133,12 +151,13 @@ class Opengrowth:
             self.binary, "--data-dir", self.data, "calculate",
             "--reference", request.reference, "--sex", request.sex,
             "--birth-date", request.birth_date, "--observation-date", request.observation_date,
-            "--gestation", "40+0", "--measurement", request.measurement,
+            "--gestation", "{}+{}".format(*request.gestation), "--measurement", request.measurement,
             # With "=", a negative value is not read as an option.
             f"--value={request.value!r}", "--format", "json",
         ]
         done = subprocess.run(argv, capture_output=True, text=True, env=self.env)
         try:
-            return json.loads(done.stdout)["chronological"]["sds"]
+            doc = json.loads(done.stdout)
+            return Result(doc["chronological"]["sds"], doc["corrected"]["sds"], doc["corrected"]["decimal_age"])
         except ValueError:
             sys.exit(f"{' '.join(argv)}: exit {done.returncode}: {done.stderr.strip()}")

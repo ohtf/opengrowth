@@ -4,16 +4,17 @@
 
     s/check-calculations                  build opengrowth, download the results on first use, then check
     s/check-calculations --binary PATH    check this opengrowth binary, without building one
-    s/check-calculations --only cdc       one comparison (repeatable): audit, cdc, cdcanthro, anthroplus, or charts
+    s/check-calculations --only cdc       one comparison (repeatable): audit, cdc, cdcanthro, anthroplus, sitar, or charts
     s/check-calculations --data DIR       with the reference tables in DIR in place of the embedded ones
 
 Runs opengrowth on other implementations' cases and compares its SDS with
 theirs: so far, the external audit's 26,122 cases against WHO's own anthro
 software (audit.py), 10,000 children against CDC's own SAS program
 (cdc_sas.py), rcpchgrowth's 910 CDC test children against cdcanthro
-(cdcanthro.py), and every month of the WHO 2007 reference against WHO's
-anthroplus (anthroplus.py). Also compares opengrowth's CDC and WHO chart lines with the
-lines CDC and WHO publish (charts.py). opengrowth is asked through its HTTP
+(cdcanthro.py), every month of the WHO 2007 reference against WHO's
+anthroplus (anthroplus.py), and UK-WHO from 26 weeks' gestation to 20 years
+against Tim Cole's sitar (sitar.py). Also compares opengrowth's CDC and WHO
+chart lines with the lines CDC and WHO publish (charts.py). opengrowth is asked through its HTTP
 API, with its embedded tables, and through its CLI for what the API refuses
 (client.py). Each comparison's tolerance comes from the two
 implementations' precision and interpolation, and its module says why.
@@ -44,11 +45,12 @@ import audit  # noqa: E402
 import cdc_sas  # noqa: E402
 import cdcanthro  # noqa: E402
 import charts  # noqa: E402
+import sitar  # noqa: E402
 from client import Opengrowth  # noqa: E402
 from common import ROOT, fetch  # noqa: E402
 
 CACHE = Path(os.environ.get("OPENGROWTH_INDEPENDENT_SOURCES") or Path.home() / ".cache" / "opengrowth" / "independent")
-CHECKS = {"audit": audit, "cdc": cdc_sas, "cdcanthro": cdcanthro, "anthroplus": anthroplus, "charts": charts}
+CHECKS = {"audit": audit, "cdc": cdc_sas, "cdcanthro": cdcanthro, "anthroplus": anthroplus, "sitar": sitar, "charts": charts}
 
 
 def run(module, og):

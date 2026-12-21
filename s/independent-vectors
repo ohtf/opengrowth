@@ -4,7 +4,7 @@
 # Regenerate an independent implementation's results (R63): runs
 # conformance/independent/generators/NAME.R in a pinned R container, which
 # installs the implementation from a dated package snapshot and writes
-# conformance/independent/NAME.json. Needs Docker. So far: anthroplus.
+# conformance/independent/NAME.json. Needs Docker. So far: anthroplus and sitar.
 # A regenerated file is committed only with its new SHA-256 in its check
 # module, and the reason it changed.
 set -euo pipefail
