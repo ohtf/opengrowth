@@ -77,13 +77,14 @@ def run(owner, data):
 
 
 def main():
+    # So that a log shows how far the check got, in order with any errors.
+    sys.stdout.reconfigure(line_buffering=True)
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--data", type=Path, default=ROOT / "data", help="directory to check, in rcpchgrowth's data_tables layout (default: data/)")
     parser.add_argument("--only", choices=sorted(OWNERS), action="append", help="check only this owner's tables")
     args = parser.parse_args()
     problems = sum(run(OWNERS[key], args.data) for key in (args.only or OWNERS))
     if problems:
-        sys.stdout.flush()
         print(f"{problems} problems: these tables do not match their sources", file=sys.stderr)
         return 1
     print("Reference tables OK: every row matches its sources, apart from the known differences")

@@ -44,6 +44,15 @@ jobs:
         run: |
           upstream="$(s/reference-tables)"
           cd data && find . -name '*.json' -print0 | xargs -0 -I{} cmp {} "$upstream/{}"
+      # The sources are pinned by SHA-256 and checked on every run, so a
+      # cached copy is safe, and spares the hosts that serve them: the
+      # Internet Archive refuses bursts of downloads.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: table-sources-${{ hashFiles('conformance/sources/*.py') }}
+          path: ~/.cache/opengrowth/table-sources
+          restore-keys: |
+            table-sources-
       # Every row of the reference tables must match its sources,
       # apart from the listed known differences (R62, CAPA #3).
       - name: Reference tables match their sources

@@ -13,6 +13,8 @@ import json
 import math
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -24,6 +26,8 @@ CACHE = Path(os.environ.get("OPENGROWTH_TABLE_SOURCES") or Path.home() / ".cache
 MEASUREMENTS = ("height", "weight", "bmi", "ofc")
 SEXES = ("male", "female")
 COLUMNS = ("L", "M", "S")
+# Seconds to wait before each further try at a download that failed.
+RETRY_WAITS = (15, 60, 180)
 
 
 @dataclass(frozen=True)
@@ -57,6 +61,28 @@ def row_key(age):
     return round(age, 4)
 
 
+def download(url):
+    """The body at `url`. A refused connection, a timeout, or a busy server
+    is tried again, with a growing wait, since the Internet Archive refuses
+    bursts of requests for a few minutes."""
+    # Some hosts refuse Python's default user agent.
+    request = urllib.request.Request(url, headers={"User-Agent": "table-check"})
+    for wait in (*RETRY_WAITS, None):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if (error.code != 429 and error.code < 500) or wait is None:
+                sys.exit(f"{url}: {error}; cannot download this source")
+            problem = error
+        except OSError as error:
+            if wait is None:
+                sys.exit(f"{url}: {error}; cannot download this source")
+            problem = error
+        print(f"{url}: {problem}; trying again in {wait} seconds", file=sys.stderr, flush=True)
+        time.sleep(wait)
+
+
 def fetch(owner, sources):
     """The cache directory holding an owner's sources, downloading any missing."""
     directory = CACHE / owner
@@ -65,10 +91,7 @@ def fetch(owner, sources):
         path = directory / source.name
         if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == source.sha256:
             continue
-        # Some hosts refuse Python's default user agent.
-        request = urllib.request.Request(source.url, headers={"User-Agent": "table-check"})
-        with urllib.request.urlopen(request, timeout=180) as response:
-            body = response.read()
+        body = download(source.url)
         digest = hashlib.sha256(body).hexdigest()
         if digest != source.sha256:
             sys.exit(f"{source.url} now has SHA-256 {digest}, not the pinned {source.sha256}: it has changed; review the change before updating the digest")
